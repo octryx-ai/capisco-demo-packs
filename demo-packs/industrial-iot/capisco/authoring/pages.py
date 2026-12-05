@@ -13,18 +13,6 @@ from layout_kit import (badge_column, chart, column_config, grid, heading, page,
 HEALTH = f"SELECT * FROM ({model.ASSET_HEALTH_SQL}) h"
 
 
-def filter_options(api, datasets: dict) -> dict:
-    """Select options for the filter bars, read once at authoring time through Capisco's dataset query."""
-    def rows(sql):
-        return api.post(f"/api/datasets/{datasets['Plant hierarchy']}/query", {"query": sql, "limit": 200})["rows"]
-    return {"sites": [(r["site_id"], r["site_name"]) for r in rows(
-                "SELECT site_id, name AS site_name FROM industrial.sites ORDER BY site_id")],
-            "rules": [(r["rule_id"], r["rule_id"]) for r in rows(
-                "SELECT DISTINCT rule_id FROM industrial.alerts ORDER BY rule_id")],
-            "kinds": [(r["kind"], r["kind"].replace("_", " ")) for r in rows(
-                "SELECT DISTINCT kind FROM industrial.work_orders WHERE origin = 'rule' ORDER BY kind")]}
-
-
 def overview(ds: dict, ids: dict) -> dict:
     health = ds["Asset health (latest)"]
     queries = [
@@ -86,8 +74,8 @@ def overview(ds: dict, ids: dict) -> dict:
     return page("Plant overview", containers, queries)
 
 
-def layouts(datasets: dict, page_ids: dict, options: dict) -> dict:
+def layouts(datasets: dict, page_ids: dict) -> dict:
     built = {"Plant cockpit": page_cockpit.cockpit(datasets, page_ids),
              "Machine 360": page_machine360.machine_360(datasets, page_ids),
-             "Plant overview": overview(datasets, page_ids), **pages_lists.build(datasets, page_ids, options)}
+             "Plant overview": overview(datasets, page_ids), **pages_lists.build(datasets, page_ids)}
     return {name: json.dumps(layout, indent=1, ensure_ascii=False) for name, layout in built.items()}

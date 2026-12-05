@@ -5,7 +5,7 @@ install command. It shows what Capisco does with real-looking industrial data: a
 Machine 360 page, alert and work-order pages, and an approval workflow that writes a decision back to the
 database through a role that may change nothing else.
 
-Status: **ready** (pack 0.1.0). Needs [Capisco 0.0.2](https://github.com/octryx-ai/capisco/releases/tag/v0.0.2) or newer.
+Status: **ready** (pack 0.1.1). Needs [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
 
 ![Plant cockpit](docs/screenshots/01-cockpit.webp)
 

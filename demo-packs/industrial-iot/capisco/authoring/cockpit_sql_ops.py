@@ -77,10 +77,15 @@ LEFT JOIN open_orders o ON o.status = s.status AND o.age_days >= b.from_days
      AND (b.to_days IS NULL OR o.age_days < b.to_days)
 GROUP BY b.bucket_order, b.age_bucket, s.status_order, s.status"""
 
-ORDERS_DAILY = f"""SELECT {utc_day('w.created_at')} AS day, replace(w.status, '_', ' ') AS status, count(*)::int AS work_orders
+# One column per status, so every status keeps its colour (ORDER_STATUSES) whatever the filter leaves.
+ORDER_STATUSES = (("proposed", "Proposed", "#3b6fb6"), ("approved", "Approved", "#3f8f6b"),
+                  ("rejected", "Rejected", "#c0392b"), ("planned", "Planned", "#9db8d9"),
+                  ("in_progress", "In progress", "#e0b13a"), ("completed", "Completed", "#8a94a3"))
+ORDERS_DAILY = f"""SELECT {utc_day('w.created_at')} AS day,
+       {", ".join(f"count(*) FILTER (WHERE w.status = '{s}')::int AS {s}" for s, _, _ in ORDER_STATUSES)}
 FROM industrial.work_orders w JOIN {SCOPED_MACHINES} m USING (asset_id)
 WHERE w.created_at <= (SELECT as_of FROM {FLEET}.clock) AND {in_period(utc_day('w.created_at'))}
-GROUP BY 1, 2 ORDER BY 1, 2"""
+GROUP BY 1 ORDER BY 1"""
 
 # People are filtered by their home site only; line and type do not apply to a person.
 APPROVERS = f"""SELECT a.name || ' (' || coalesce(a.site_id, 'demo') || ')' AS person, a.approved::int AS approved,

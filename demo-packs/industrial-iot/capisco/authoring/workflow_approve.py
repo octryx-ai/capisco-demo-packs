@@ -10,6 +10,12 @@ WRITE_APPROVED = ("UPDATE industrial.work_orders SET status = 'approved', approv
                   "WHERE work_order_id = ? AND status = 'proposed'")
 WRITE_REJECTED = ("UPDATE industrial.work_orders SET status = 'rejected' "
                   "WHERE work_order_id = ? AND status = 'proposed'")
+# Open approvals name the order: the placeholders are the fields of the selected grid row.
+APPROVAL_TITLE = "Approve ${work_order_id} on ${asset_id}"
+APPROVAL_DESCRIPTION = "${kind|Work order}, priority ${priority|-}, proposed after alert ${alert_id|-}"
+SUMMARY_FIELDS = [{"label": "Work order", "path": "work_order_id"}, {"label": "Machine", "path": "asset_id"},
+                  {"label": "Kind", "path": "kind"}, {"label": "Priority", "path": "priority"},
+                  {"label": "Alert", "path": "alert_id"}]
 
 
 def node(node_id: str, kind: str, label: str, x: int, y: int, configuration: dict | None = None) -> dict:
@@ -40,15 +46,10 @@ def definition(writer_source_id: int) -> dict:
              {"dataSourceId": writer_source_id, "query": READ_ORDER, "parameters": ["${work_order_id}"],
               "maxRows": 1}),
         node("still_proposed", "conditionalNode", "Still proposed?", 480, 120,
-             # Variables are read through `input.`: bare names are not resolved (see the pack README).
              {"branches": [{"label": "proposed",
-                            "condition": "input.load_order.rowCount === 1 && "
-                                         "input.load_order.data[0].status === 'proposed'"}]}),
+                            "condition": "load_order.rowCount === 1 && load_order.data[0].status === 'proposed'"}]}),
         node("decide", "approvalNode", "Maintenance planner decides", 720, 40,
-             {"title": "Approve a proposed work order",
-              "description": "A failure-risk rule proposed this maintenance work order. Approve to schedule it, "
-                             "reject to drop it. The order is the one selected on the Work orders page; its "
-                             "evidence is on the Alerts page.",
+             {"title": APPROVAL_TITLE, "description": APPROVAL_DESCRIPTION, "summaryFields": SUMMARY_FIELDS,
               "approvalType": "REVIEW", "allowSelfApproval": True, "expirationHours": 72}),
         node("write_approved", "dataQueryNode", "Set approved", 980, -40,
              {"dataSourceId": writer_source_id, "mode": "write", "query": WRITE_APPROVED,

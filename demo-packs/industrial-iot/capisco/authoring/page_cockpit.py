@@ -9,7 +9,7 @@ import page_cockpit_tabs
 from layout_kit import (badge_column, chart, column_config, filterbar, footnote, grid, heading, page, page_link, query,
                         record, row, scale_column, select_filter)
 from page_cockpit_tabs import AMBER, GREEN, RED
-from widget_kit import (TILE_HEIGHT, bignumber, gauge, heatmap, histogram, kpi, lazy, place, sankey, sized,
+from widget_kit import (STATE_COLORS, bignumber, gauge, heatmap, histogram, kpi, lazy, place, sankey, sized,
                         state_timeline, tabbed, treemap)
 
 TABS = [("cockpit", "Cockpit"), ("health", "Health"), ("failures", "Failures"), ("rules", "Rule quality"),
@@ -69,21 +69,21 @@ def cockpit_tab(ds: dict, ids: dict) -> tuple:
                   "open_alerts_day", "day", "integer", compare_label="vs 7 d ago", invert=True),
         bignumber("pc-k-decide", "Orders to decide", "kpi_days", 2, "to_decide_now", "to_decide_week_ago",
                   "to_decide_day", "day", "integer", compare_label="vs 7 d ago", invert=True),
-        sized(kpi("pc-k-failures", "Failures 28 d", "kpi_days", 2, "failures_28d", "failures_week_change_pct",
-                  icon="Wrench", invert=True, suffix="% w/w"), TILE_HEIGHT),
+        bignumber("pc-k-failures", "Failures", "kpi_days", 2, "failures_7d", "failures_prev_7d", "failures_day",
+                  "day", "integer", compare_label=week, invert=True),
         bignumber("pc-k-mtbf", "MTBF", "kpi_days", 2, "mtbf_7d", "mtbf_prev_7d", "mtbf_day", "day", "decimal",
                   unit="h", compare_label=week),
     ]
-    trend = chart("pc-trend", "Daily activity", "daily_trend", 0, 7, "day",
+    trend = chart("pc-trend", "Daily activity", "daily_trend", 0, 6, "day",
                   "measurements", "bar", y2Fields="failures,alerts", y2ChartType="line", xFormat="date",
                   colors="#9db8d9,#c2410c,#d99a1e", height="410", tooltipTotal="false",
                   seriesLabels=json.dumps({"measurements": "Measurements", "failures": "Failures",
                                            "alerts": "Alerts"}))
-    week_grid = grid("pc-week", "Week over week", "week_table", 0, 5, {
-        "metric": column_config("Metric", width=150), "this_week": column_config("Last 7 d", "number", 82, decimals=1),
-        "previous_week": column_config("Prior 7 d", "number", 82, decimals=1),
-        "change_pct": column_config("Change %", "number", 82, decimals=1),
-        "verdict": badge_column("Verdict", ["better", "worse", "flat"], 96),
+    week_grid = grid("pc-week", "Week over week", "week_table", 0, 6, {
+        "metric": column_config("Metric", width=190), "this_week": column_config("Last 7 d", "number", 95, decimals=1),
+        "previous_week": column_config("Prior 7 d", "number", 100, decimals=1),
+        "change_pct": column_config("Change %", "number", 105, decimals=1),
+        "verdict": badge_column("Verdict", ["better", "worse", "flat"], 100),
         "metric_order": {"title": "Order", "audience": "internal", "hidden": True}},
         page_size=10, max_height=380, pagination="false", rowHeight="32", headerHeight="34", enableFilter="false")
     flow = sankey("pc-flow", "Failure flow", "failure_flow", 7)
@@ -108,8 +108,9 @@ def health_tab(ds: dict, ids: dict) -> tuple:
              kpi("ph-normal", "Normal", "fleet_health", 3, "normal_now", icon="CircleCheck"),
              kpi("ph-down", "Down hours 7 d", "fleet_health", 3, "down_hours", icon="PowerOff")]
     fleet = gauge("ph-gauge", "Fleet health", "fleet_health", 4, "healthy_hours_pct", target="90", unit="%")
-    spread = histogram("ph-risk", "Risk distribution", "risk_values", 8,
-                       "risk", group="outcome", bin_width="0.05", log=True, height=250)
+    spread = histogram("ph-risk", "Risk distribution", "risk_values", 8, "risk", group="outcome", bin_width="0.05",
+                       log=True, height=250, colors={"failure on the record": STATE_COLORS["down"],
+                                                     "no failure": "#9db8d9"})
     grid_map = heatmap("ph-grid", "Health by machine and day", "health_grid",
                        12, "day_label", "machine", "health_loss", 640, x_sort="day_order", agg="avg")
     timeline = state_timeline("ph-states", "Machine states",
@@ -118,8 +119,9 @@ def health_tab(ds: dict, ids: dict) -> tuple:
     worst = grid("ph-degrading", "Degrading machines",
                  "degrading", 0, 12, {
                      "asset_id": column_config("Machine", width=100, sticky=True),
-                     "asset_name": column_config("Name", width=210), "line_id": column_config("Line", width=95),
-                     "machine_type": column_config("Type", width=60),
+                     "asset_name": {"title": "Name", "audience": "optional", "hidden": True},
+                     "line_id": column_config("Line", width=115),
+                     "machine_type": column_config("Type", width=72),
                      "health_change": scale_column("Change", [(-20, RED), (-5, AMBER), (0, GREEN)], 90),
                      "health_7d": column_config("Health 7 d", "number", 100, decimals=1),
                      "health_prev_7d": column_config("Prior 7 d", "number", 95, decimals=1),

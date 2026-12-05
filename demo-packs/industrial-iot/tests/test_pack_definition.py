@@ -30,7 +30,7 @@ def schema_columns() -> dict:
 
 def test_manifest_lists_existing_components_and_profiles():
     manifest = read_yaml("manifest.yaml")
-    assert manifest["id"] == "industrial-iot" and manifest["version"] == "0.1.0"
+    assert manifest["id"] == "industrial-iot" and manifest["version"] == "0.1.1"
     assert manifest["status"] == "active"
     assert manifest["profiles"] == {"quickstart": {"records": 10000}, "standard": {"records": 1000000},
                                     "full": {"records": "all"}}

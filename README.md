@@ -10,7 +10,7 @@ dashboards, workflows and agents. Packs use only public or synthetic data.
 | [industrial-iot](demo-packs/industrial-iot) | **ready**: data, plant cockpit, Machine 360, approval workflow, one-command install into Capisco | AI4I 2020 (UCI, CC BY 4.0, downloaded by you) + synthetic plant |
 
 More packs (other industries) will follow in the same layout. The [industrial-iot](demo-packs/industrial-iot) README walks from an empty Capisco to the finished
-cockpit and explains where every piece of data comes from. The packs need Capisco 0.0.2 or newer.
+cockpit and explains where every piece of data comes from. The packs need [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
 
 ## Pack layout
 

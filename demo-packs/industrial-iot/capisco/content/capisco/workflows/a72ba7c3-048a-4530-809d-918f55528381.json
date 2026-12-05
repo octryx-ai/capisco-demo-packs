@@ -1,6 +1,6 @@
 {
   "active" : true,
-  "current_version" : 3,
+  "current_version" : 6,
   "description" : "Human approval of a rule-proposed maintenance work order. Writes only status and approved_by of industrial.work_orders through the writer data source.",
   "entry_point" : "start",
   "name" : "Approve work order",

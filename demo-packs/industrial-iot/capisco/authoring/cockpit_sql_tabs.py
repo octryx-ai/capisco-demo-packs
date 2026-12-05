@@ -150,7 +150,7 @@ FROM records r CROSS JOIN modes x
 LEFT JOIN counted c ON c.machine_type = r.machine_type AND c.failure_type = x.failure_type"""
 
 TORQUE_SPEED = f"""SELECT s.speed_rpm::float8 AS speed_rpm, s.torque_nm::float8 AS torque_nm,
-       coalesce(split_part(s.failure_modes, ',', 1) || ' failure', 'no failure') AS outcome
+       coalesce({mode_label("nullif(split_part(s.failure_modes, ',', 1), '')")}, 'no failure') AS outcome
 FROM {FLEET}.torque_speed_sample s JOIN {SCOPED_MACHINES} m USING (asset_id)
 WHERE {in_period(utc_day('s.event_time'))}"""
 

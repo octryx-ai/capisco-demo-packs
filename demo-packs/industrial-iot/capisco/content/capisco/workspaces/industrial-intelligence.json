@@ -1,0 +1,10 @@
+{
+  "applications" : [ "Plant Operations" ],
+  "color" : "#0e7490",
+  "description" : "Machine health, alerts and maintenance decisions of the fictional demo plant",
+  "icon" : "Factory",
+  "key" : "industrial-intelligence",
+  "name" : "Industrial Intelligence",
+  "sortOrder" : 40,
+  "startPath" : "/appbuilder/10ea36d2-17bd-436d-b41c-128d7b3d42b9/view"
+}

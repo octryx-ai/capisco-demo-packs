@@ -1,8 +1,9 @@
-"""Exports the authored content with Capisco's staging export and stores it in the pack.
+"""Exports the authored content with Capisco's scoped staging export and stores it in the pack.
 
-Capisco exports a whole installation; this keeps only the objects of this pack (built-in roles, menus, languages
-and translations would overwrite those of the installation it is imported into), checks that no secret is inside,
-and writes ../industrial-intelligence.zip plus an identical unpacked copy under ../content/.
+The export is scoped to the workspace: Capisco brings its application, pages, menu, the workflow the Request approval
+button runs by name, the datasets, data sources and variable registrations they use, and nothing of the rest of the
+installation. This script checks that nothing foreign or secret is inside and writes ../industrial-intelligence.zip
+plus an identical unpacked copy under ../content/. Needs Capisco 0.0.3 or newer.
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ import shutil
 import sys
 import zipfile
 from pathlib import Path
+from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 PACK_CAPISCO = HERE.parent
@@ -29,26 +31,27 @@ FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 SECRET_KEYS = ("password", "apiKey", "apiSecret", "secretValue", "token")
 
 
-def keep(path: str, document: dict, ours: dict) -> bool:
-    """True for the files that belong to the Industrial Intelligence content."""
-    kind = path.split("/")[0]
-    if kind == "applications":
-        return document.get("name") == model.APPLICATION["name"]
-    if kind == "datasets":
-        return document.get("name") in {d["name"] for d in model.DATASETS}
-    if kind == "datasources":
-        return document.get("name") in model.DATA_SOURCES
-    if kind == "environment":
-        return document.get("name") in model.ENVIRONMENT
-    if kind in ("menu", "pages") and path.count("/") == 1:
-        return document.get("applicationName") == model.APPLICATION["name"]
-    if path.startswith("pages/layout/"):
-        return document.get("pageUuid") in ours["pages"]
-    if path.startswith("workflows/graph/"):
-        return Path(path).stem in ours["workflows"]
-    if kind == "workflows":
-        return document.get("name") == model.WORKFLOW_NAME
-    return False
+def expected_names() -> dict:
+    """Per folder, the names this content may contain (folders not listed here must not appear at all)."""
+    return {"workspaces": {model.WORKSPACE["name"]}, "applications": {model.APPLICATION["name"]},
+            "datasets": {d["name"] for d in model.DATASETS}, "datasources": set(model.DATA_SOURCES),
+            "environment": set(model.ENVIRONMENT), "workflows": {model.WORKFLOW_NAME}}
+
+
+def foreign(documents: dict) -> list:
+    """Files the scope brought along that do not belong to this content."""
+    names, problems = expected_names(), []
+    for path, document in documents.items():
+        folder = path.split("/")[0]
+        if path.startswith(("pages/layout/", "workflows/graph/")):
+            continue
+        if folder in ("menu", "pages"):
+            owner = document.get("applicationName")
+            if owner not in (None, model.APPLICATION["name"]) or (folder == "pages" and owner is None):
+                problems.append(path)
+        elif folder not in names or document.get("name") not in names[folder]:
+            problems.append(path)
+    return problems
 
 
 def secret_problems(files: dict, secrets: list) -> list:
@@ -74,25 +77,13 @@ def secret_problems(files: dict, secrets: list) -> list:
     return problems
 
 
-def narrow(raw: bytes) -> dict:
+def unpack(raw: bytes) -> dict:
+    """The files of the scoped export below capisco/; the manifest pretty-printed for review."""
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        everything = {n[len(PREFIX):]: archive.read(n).decode("utf-8") for n in archive.namelist()
-                      if n.startswith(PREFIX) and not n.endswith("/")}
-    documents = {path: json.loads(text) for path, text in everything.items() if path != "manifest.json"}
-    ours = {"pages": {d["uuid"] for p, d in documents.items() if p.count("/") == 1 and p.startswith("pages/")
-                      and d.get("applicationName") == model.APPLICATION["name"]},
-            "workflows": {d["uuid"] for p, d in documents.items() if p.startswith("workflows/") and p.count("/") == 1
-                          and d.get("name") == model.WORKFLOW_NAME}}
-    kept = {path: everything[path] for path, doc in documents.items() if keep(path, doc, ours)}
-    manifest = json.loads(everything["manifest.json"])
-    counts = {}
-    for path in kept:
-        kind = path.rsplit("/", 1)[0] if path.startswith(("pages/layout", "workflows/graph")) else path.split("/")[0]
-        if "/" not in kind:
-            counts[kind] = counts.get(kind, 0) + 1
-    manifest.update(counts=dict(sorted(counts.items())), kinds=sorted(counts))
-    kept["manifest.json"] = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
-    return kept
+        files = {n[len(PREFIX):]: archive.read(n).decode("utf-8") for n in archive.namelist()
+                 if n.startswith(PREFIX) and not n.endswith("/")}
+    files["manifest.json"] = json.dumps(json.loads(files["manifest.json"]), indent=2, sort_keys=True) + "\n"
+    return files
 
 
 def write(files: dict) -> None:
@@ -115,18 +106,20 @@ def write(files: dict) -> None:
 
 def main() -> None:
     api = from_env()
-    preview = api.get("/api/staging/preview")
-    if preview.get("failed") or preview.get("idLeaks"):
-        raise SystemExit(f"export not clean: {preview}")
-    raw, _ = api.download("/api/staging/export")
-    files = narrow(raw)
+    raw, _ = api.download("/api/staging/export?workspace=" + quote(model.WORKSPACE["key"]))
+    files = unpack(raw)
+    manifest = json.loads(files["manifest.json"])
+    if manifest.get("failed"):
+        raise SystemExit(f"export not complete, failed kinds: {manifest['failed']}")
+    documents = {path: json.loads(text) for path, text in files.items() if path != "manifest.json"}
+    problems = [f"{path}: not part of this content" for path in foreign(documents)]
     secrets = [os.environ.get(name) for name in ("IIOT_READER_PASSWORD", "IIOT_WRITER_PASSWORD",
                                                  "CAPISCO_ADMIN_PASSWORD")]
-    problems = secret_problems(files, secrets)
+    problems += secret_problems(files, secrets)
     if problems:
-        raise SystemExit("secret check failed:\n" + "\n".join(problems))
+        raise SystemExit("export check failed:\n" + "\n".join(problems))
     write(files)
-    print(f"{len(files)} files -> {ZIP_PATH.name} and content/; kinds: {json.loads(files['manifest.json'])['counts']}")
+    print(f"{len(files)} files -> {ZIP_PATH.name} and content/; kinds: {manifest['counts']}")
 
 
 if __name__ == "__main__":

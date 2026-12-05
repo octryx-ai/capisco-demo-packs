@@ -32,8 +32,8 @@ def set_environment(api: Capisco, values: dict) -> None:
 
 def data_source_body(name: str, password: str | None) -> dict:
     spec = model.DATA_SOURCES[name]
-    body = {"name": name, "sourceType": "DATABASE", "driverClass": "org.postgresql.Driver",
-            "host": "${IIOT_DB_HOST}", "port": 5432, "database": "${IIOT_DB_NAME}", "schema": "industrial",
+    # The custom URL names host, port and database; Capisco needs no separate port with it.
+    body = {"name": name, "sourceType": "DATABASE", "driverClass": "org.postgresql.Driver", "schema": "industrial",
             "username": "${" + spec["user_variable"] + "}", "useCustomUrl": True, "connectionUrl": model.JDBC_URL,
             "additionalParameters": {}}
     if password:
@@ -153,9 +153,11 @@ def ensure_menu(api: Capisco, application_id: int, page_ids: dict) -> None:
         api.put(f"/api/menu/admin/{entry['id']}", {**entry, **body}) if entry else api.post("/api/menu/admin", body)
 
 
-def ensure_workspace(api: Capisco, application_id: int) -> int:
+def ensure_workspace(api: Capisco, application_id: int, start_page_id: int) -> int:
+    """The workspace travels in the staging export, its start page by page uuid."""
     existing = next((w for w in api.get("/api/workspaces") if w["key"] == model.WORKSPACE["key"]), None)
-    body = {**model.WORKSPACE, "applicationIds": [application_id]}
+    body = {**model.WORKSPACE, "applicationIds": [application_id],
+            "startPath": f"/appbuilder/{start_page_id}/view"}
     if existing:
         return api.put(f"/api/workspaces/{existing['id']}", body)["id"]
     return api.post("/api/workspaces", body)["id"]
@@ -177,14 +179,13 @@ def main() -> None:
     workflow = upsert_workflow(api, writer)
     retired = retire_pages(api, application)
     page_ids = ensure_pages(api, application)
-    options = pages.filter_options(api, datasets)
-    for name, layout_json in pages.layouts(datasets, page_ids, options).items():
+    for name, layout_json in pages.layouts(datasets, page_ids).items():
         publish_layout(api, page_ids[name], layout_json)
     ensure_menu(api, application, page_ids)
     api.put(f"/api/applications/{application}",
             {**api.find("/api/applications", id=application),
              "startPath": f"/appbuilder/{page_ids[model.START_PAGE]}/view"})
-    workspace = ensure_workspace(api, application)
+    workspace = ensure_workspace(api, application, page_ids[model.START_PAGE])
     print({"datasources": [reader, writer], "datasets": datasets, "application": application,
            "workflow": workflow, "pages": page_ids, "retired": retired, "workspace": workspace})
 

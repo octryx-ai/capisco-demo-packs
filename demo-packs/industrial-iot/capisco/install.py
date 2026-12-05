@@ -1,7 +1,8 @@
 """Installs (or removes) the Industrial Intelligence content into a running Capisco.
 
-install:   demo DB roles -> import preview -> staging import of industrial-intelligence.zip -> connection values and
-           data source credentials -> workflow active -> workspace -> page check through the viewer path.
+install:   demo DB roles -> import preview -> staging import of industrial-intelligence.zip (workspace included) ->
+           connection values and data source credentials -> workflow active -> page check through the viewer path.
+           Needs Capisco 0.0.3 or newer.
 uninstall: removes the workspace, application, pages, menu, workflow, datasets, data sources and variables
            (--drop-db-roles also drops the two database roles).
 check:     only the page check.
@@ -42,8 +43,8 @@ def explicit_passwords() -> dict:
     return {role: value for role, value in given.items() if value}
 
 
-def import_content(api: Capisco, force: bool) -> set:
-    """Previews and imports the ZIP; returns the names of data sources that existed here before."""
+def import_content(api: Capisco, force: bool) -> None:
+    """Previews and imports the ZIP (workspace, application, pages, menu, workflow, datasets, data sources)."""
     payload = ZIP_PATH.read_bytes()
     preview = api.upload("/api/staging/import/preview", ZIP_PATH.name, payload, {"mirror": "false"})
     summary = preview.get("summary", {})
@@ -62,11 +63,10 @@ def import_content(api: Capisco, force: bool) -> set:
     if isinstance(result, dict) and result.get("error"):
         raise SystemExit("import failed: " + str(result["error"]))
     say("import", json.dumps({k: result.get(k) for k in ("created", "updated", "skipped", "notes") if k in result}))
-    return {i["name"] for i in preview.get("items", []) if i.get("kind") == "datasources" and i.get("verdict") != "new"}
 
 
-def set_connection(api: Capisco, db: dict, known: dict, existed: set) -> None:
-    """Connection values as variables, then per data source: port, a known password, a working connection."""
+def set_connection(api: Capisco, db: dict, known: dict) -> None:
+    """Connection values as variables, then per data source: a known password and a working connection."""
     values = {"IIOT_DB_HOST": db["host"], "IIOT_DB_PORT": str(db["port"]), "IIOT_DB_NAME": db["database"],
               "IIOT_READER_USER": install_db.READER, "IIOT_WRITER_USER": install_db.WRITER}
     for name, description in model.ENVIRONMENT.items():
@@ -77,7 +77,7 @@ def set_connection(api: Capisco, db: dict, known: dict, existed: set) -> None:
         if not source:
             raise SystemExit(f"data source '{name}' missing after the import")
         body = {key: value for key, value in source.items() if key not in ("id", "createdAt", "updatedAt")}
-        body.update(port=int(db["port"]), sourceType="DATABASE", password=known.get(spec["role"]))
+        body.update(sourceType="DATABASE", password=known.get(spec["role"]))
         api.put(f"/api/datasources/{source['id']}", body)
         test = api.post(f"/api/datasources/{source['id']}/test-connection", {})
         if not test.get("success") and spec["role"] not in known:
@@ -85,9 +85,6 @@ def set_connection(api: Capisco, db: dict, known: dict, existed: set) -> None:
             body["password"] = known[spec["role"]] = install_db.rotate_password(spec["role"])
             api.put(f"/api/datasources/{source['id']}", body)
             test = api.post(f"/api/datasources/{source['id']}/test-connection", {})
-        if name in existed and spec["role"] in known:
-            say("note", f"'{name}' has a new password; Capisco keeps the write connection of a data source until "
-                        "it restarts, so restart Capisco before approving work orders")
         if not test.get("success"):
             raise SystemExit(f"connection test of '{name}' failed: {test.get('message') or test}")
         say("data source", f"{name} -> {spec['role']} (connection test ok)")
@@ -104,14 +101,14 @@ def activate_workflow(api: Capisco) -> int:
     return workflow["id"]
 
 
-def ensure_workspace(api: Capisco) -> int:
-    application = api.find("/api/applications", name=model.APPLICATION["name"])
-    if not application:
-        raise SystemExit("application missing after the import")
-    body = {**model.WORKSPACE, "applicationIds": [application["id"]]}
-    existing = next((w for w in api.get("/api/workspaces") if w["key"] == model.WORKSPACE["key"]), None)
-    saved = api.put(f"/api/workspaces/{existing['id']}", body) if existing else api.post("/api/workspaces", body)
-    return saved["id"]
+def check_workspace(api: Capisco) -> int:
+    """The import brings the workspace with its start page; Capisco before 0.0.3 cannot carry the start page."""
+    workspace = next((w for w in api.get("/api/workspaces") if w["key"] == model.WORKSPACE["key"]), None)
+    start = our_pages(api).get(model.START_PAGE)
+    if not workspace or not start or workspace.get("startPath") != f"/appbuilder/{start}/view":
+        raise SystemExit(f"workspace '{model.WORKSPACE['name']}' or its start page did not arrive with the import; "
+                         "this content needs Capisco 0.0.3 or newer")
+    return workspace["id"]
 
 
 def our_pages(api: Capisco) -> dict:
@@ -153,14 +150,14 @@ def install(args) -> int:
         raise SystemExit("role boundary check failed: " + "; ".join(problems))
     say("role boundaries", "reader is read-only, writer limited to work_orders.status/approved_by")
     api = from_env()
-    existed = import_content(api, args.force)
-    set_connection(api, target, roles["passwords"], existed)
+    import_content(api, args.force)
+    set_connection(api, target, roles["passwords"])
     application = api.find("/api/applications", name=model.APPLICATION["name"])
     retired = retire_pages(api, application["id"]) if application else []
     if retired:
         say("retired pages removed", ", ".join(retired) + " (replaced by Machine 360)")
     say("workflow", f"'{model.WORKFLOW_NAME}' active (id {activate_workflow(api)})")
-    say("workspace", f"'{model.WORKSPACE['name']}' (id {ensure_workspace(api)})")
+    say("workspace", f"'{model.WORKSPACE['name']}' opens {model.START_PAGE} (id {check_workspace(api)})")
     ok = run_page_check(api)
     say("done" if ok else "done with page check failures", f"open {api.base} -> workspace {model.WORKSPACE['name']}")
     return 0 if ok else 1
@@ -213,10 +210,8 @@ def uninstall(args) -> int:
     say("removed", "workspace, application, pages, menu, workflow, datasets, variables"
                    + ("" if kept else ", data sources"))
     if kept:
-        # Capisco keeps a query log per data source and refuses the delete while entries exist.
-        say("kept", f"{', '.join(kept)}: Capisco refuses to delete a data source with query-log entries; its "
-                    "housekeeping removes them after 14 days, then run uninstall again"
-                    + ("; with the database roles dropped they cannot connect." if args.drop_db_roles else "."))
+        # Capisco refuses (HTTP 409) while a dataset, workflow or module binding still uses the data source.
+        say("kept", f"{', '.join(kept)}: still used by other Capisco objects; remove those, then run uninstall again")
     if args.drop_db_roles:
         say("database roles dropped", ", ".join(install_db.drop_roles()) or "none present")
     else:

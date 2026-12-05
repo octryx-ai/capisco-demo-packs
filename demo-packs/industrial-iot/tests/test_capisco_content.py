@@ -44,7 +44,11 @@ def test_zip_and_unpacked_copy_are_identical():
 def test_export_holds_only_this_pack():
     files = zip_files()
     assert {path.split("/")[0] for path in files} <= {"manifest.json", "applications", "datasets", "datasources",
-                                                      "environment", "menu", "pages", "workflows"}
+                                                      "environment", "menu", "pages", "workflows", "workspaces"}
+    documents_by_path = {path: json.loads(text) for path, text in files.items() if path != "manifest.json"}
+    assert export_content.foreign(documents_by_path) == []
+    # A scoped export: its manifest covers no kind, so even a mirroring import deletes nothing in the target.
+    assert json.loads(files["manifest.json"])["kinds"] == []
     assert [d["name"] for d in documents("applications")] == [model.APPLICATION["name"]]
     assert sorted(d["name"] for d in documents("datasets")) == sorted(d["name"] for d in model.DATASETS)
     assert sorted(d["name"] for d in documents("pages")) == sorted(model.PAGES)
@@ -52,12 +56,21 @@ def test_export_holds_only_this_pack():
     assert [d["name"] for d in documents("workflows")] == [model.WORKFLOW_NAME]
 
 
+def test_workspace_travels_with_its_start_page():
+    cockpit = next(p["uuid"] for p in documents("pages") if p["name"] == model.START_PAGE)
+    [workspace] = documents("workspaces")
+    assert workspace["key"] == model.WORKSPACE["key"] and workspace["applications"] == [model.APPLICATION["name"]]
+    assert workspace["startPath"] == f"/appbuilder/{cockpit}/view"
+
+
 def test_no_secrets_travel():
     assert export_content.secret_problems(zip_files(), []) == []
     for source in documents("datasources"):
         assert source["_secretsTravel"] is False and "password" not in source
-        for field in ("host", "database", "username", "connectionUrl"):
+        for field in ("username", "connectionUrl"):
             assert "${" in source[field], (source["name"], field)
+        # The custom URL carries host, port and database; nothing is left for the target to fill in.
+        assert source["useCustomUrl"] is True and "_needsValueHere" not in source
     assert all(v["_valueTravels"] is False and "value" not in v for v in documents("environment"))
 
 
@@ -78,7 +91,7 @@ def test_exported_queries_match_the_authoring_source():
     """The export is what authoring/pages.py produces (page queries word for word)."""
     names = {p["name"]: p["uuid"] for p in documents("pages")}
     datasets = {d["name"]: d["name"] for d in model.DATASETS}
-    built = pages.layouts(datasets, names, {"sites": [], "rules": [], "kinds": []})
+    built = pages.layouts(datasets, names)
     for name, layout in layouts().items():
         assert json.loads(built[name])["queries"] == layout["queries"], name
 
@@ -95,9 +108,20 @@ def test_workflow_writes_only_work_orders_through_the_writer():
                 assert re.match(r"UPDATE industrial\.work_orders SET status = '(approved|rejected)'", config["query"])
                 assert config["query"].endswith("AND status = 'proposed'")
         if node["type"] == "conditionalNode":
-            assert all(b["condition"].startswith("input.") for b in config["branches"])
+            assert all("input." not in b["condition"] for b in config["branches"])
     assert {e.get("sourceHandle") for e in json.loads(graph["edges"]) if e["source"] == "decide"} == \
         {"approved", "rejected", "expired"}
+
+
+def test_approval_names_the_work_order():
+    """Open approvals show which order a request is about: placeholders and summary fields from the grid row."""
+    nodes = json.loads(documents("workflows/graph")[0]["nodes"])
+    approval = next(n["data"]["configuration"] for n in nodes if n["type"] == "approvalNode")
+    row_fields = set(pages.pages_lists.request_approval_action()["workflowFields"].split(","))
+    used = set(re.findall(r"\$\{([a-z_]+)", approval["title"] + approval["description"]))
+    assert "work_order_id" in used and used <= row_fields
+    assert [f["path"] for f in approval["summaryFields"]][:2] == ["work_order_id", "asset_id"]
+    assert {f["path"] for f in approval["summaryFields"]} <= row_fields
 
 
 def test_role_grants_stay_narrow():
