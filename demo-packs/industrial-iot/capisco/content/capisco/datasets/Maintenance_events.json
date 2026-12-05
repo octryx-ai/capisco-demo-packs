@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Maintenance carried out per machine with action, downtime, crew and technician.",
+  "name" : "Maintenance events",
+  "query" : "SELECT e.*, p.name AS technician\nFROM industrial.maintenance_events e LEFT JOIN industrial.people p ON p.person_id = e.technician_id",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "de0edd9a-5803-48bc-acbd-cbdd97250a25"
+}

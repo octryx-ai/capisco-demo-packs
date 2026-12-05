@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Plant Operations",
+  "external" : null,
+  "icon" : "Gauge",
+  "parentUuid" : "bb2065df-ec4a-4c04-bbbf-e4a516c4c10c",
+  "path" : "/appbuilder/10ea36d2-17bd-436d-b41c-128d7b3d42b9/view",
+  "position" : 10,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Plant cockpit",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "f24914ff-16ec-4231-a6bb-4074e427fef4",
+  "visible" : true
+}

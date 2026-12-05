@@ -1,0 +1,74 @@
+# Versioned failure-risk rules of the industrial-iot pack, evaluated by rules/evaluate.py over asset_features.
+# Limits follow the physical failure modes published with AI4I 2020; warning margins were set before any label was read.
+ruleset: industrial-iot-demo
+version: 1.0.0
+alerting:
+  # A risk score at or above this value is a rule hit; hits raise alerts and count in precision and recall.
+  alert_risk: 0.7
+  # Hits of one rule on one machine closer than this many hours to the previous hit fold into one alert.
+  dedupe_hours: 24
+  # Alerts whose peak risk reaches this value get a work order in status 'proposed' that needs approval.
+  propose_work_order_risk: 0.9
+evaluation:
+  # Time-based split over event_time: the first 70% is calibration, the last 30% is holdout.
+  # Rule set 1.0.0 was not tuned on either part; holdout is the figure to quote.
+  holdout_fraction: 0.3
+
+# Each factor scores 0 at `safe` and 1 at `limit`, linearly in between; `combine` takes the minimum (all)
+# or maximum (any) of the factors as the rule's risk.
+rules:
+  - id: IOT-HDF-HEAT-DISSIPATION
+    version: 1.0.0
+    title: Heat dissipation weak while the spindle runs slowly
+    failure_mode: HDF
+    severity: high
+    kind: ramp
+    combine: all
+    factors:
+      - {feature: temp_delta_k, safe: 9.6, limit: 8.6}
+      - {feature: speed_rpm, safe: 1480, limit: 1380}
+    work_order: {kind: cooling_check, priority: high, due_hours: 24}
+
+  - id: IOT-PWF-POWER-BAND
+    version: 1.0.0
+    title: Mechanical power outside the operating band
+    failure_mode: PWF
+    severity: high
+    kind: ramp
+    combine: any
+    factors:
+      - {feature: power_w, safe: 4000, limit: 3500}
+      - {feature: power_w, safe: 8500, limit: 9000}
+    work_order: {kind: drive_check, priority: high, due_hours: 24}
+
+  - id: IOT-OSF-OVERSTRAIN
+    version: 1.0.0
+    title: Tool wear times torque near the overstrain limit of the machine type
+    failure_mode: OSF
+    severity: high
+    kind: ramp
+    combine: all
+    factors:
+      - {feature: wear_torque, limit_by_type: {L: 11000, M: 12000, H: 13000}, safe_ratio: 0.85}
+    work_order: {kind: tool_change, priority: high, due_hours: 8}
+
+  - id: IOT-TWF-TOOL-END-OF-LIFE
+    version: 1.0.0
+    title: Tool wear close to the end of tool life
+    failure_mode: TWF
+    severity: medium
+    kind: ramp
+    combine: all
+    factors:
+      - {feature: tool_wear_min, safe: 180, limit: 220}
+    work_order: {kind: tool_change, priority: medium, due_hours: 24}
+
+  - id: IOT-SENSOR-ANOMALY
+    version: 1.0.0
+    title: A reading far from the machine's last 24 hours
+    failure_mode: null
+    severity: low
+    kind: ramp
+    combine: all
+    factors:
+      - {feature: max_abs_z, safe: 2.5, limit: 4.0}

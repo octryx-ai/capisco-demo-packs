@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Precision and recall per rule against the AI4I failure labels, per time-based split.",
+  "name" : "Rule metrics",
+  "query" : "SELECT ruleset_version, rule_id, failure_mode, split, split_from, split_to, alert_risk::float8 AS alert_risk,\n       records, true_positives, false_positives, false_negatives,\n       precision::float8 AS precision, recall::float8 AS recall\nFROM industrial.rule_metrics",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "1feab89a-752b-4b62-bb8b-05a32c3d98a2"
+}

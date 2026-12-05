@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "applications": 1,
+    "datasets": 15,
+    "datasources": 2,
+    "environment": 5,
+    "menu": 7,
+    "pages": 6,
+    "workflows": 1
+  },
+  "exportedAt": "2026-12-05T11:33:40.780487",
+  "failed": [],
+  "kinds": [
+    "applications",
+    "datasets",
+    "datasources",
+    "environment",
+    "menu",
+    "pages",
+    "workflows"
+  ]
+}

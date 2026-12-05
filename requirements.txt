@@ -1,0 +1,4 @@
+# Generators use the standard library only; these are for loading, rules and tests.
+psycopg[binary]>=3.1
+PyYAML>=6.0
+pytest>=7.0

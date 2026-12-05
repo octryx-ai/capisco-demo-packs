@@ -1,0 +1,69 @@
+# Data sources of the industrial-iot pack; nothing listed here is bundled with the repository.
+# Scripts refuse an external dataset until license_status is verified, and refuse a file whose sha256 differs.
+datasets:
+  - id: ai4i-2020
+    name: AI4I 2020 Predictive Maintenance Dataset
+    role: process records (air and process temperature, speed, torque, tool wear) with failure modes
+    source: https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+    download: https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip
+    license_expected: CC BY 4.0
+    license_status: verified
+    license_evidence:
+      statement: 'UCI dataset page: "Creative Commons Attribution 4.0 International"'
+      url: https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+      checked_on: 2026-12-04
+      checked_by: owner
+    attribution: >-
+      S. Matzka, "Explainable Artificial Intelligence for Predictive Maintenance Applications", 2020.
+      AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository, CC BY 4.0.
+    redistribution: disabled
+    acquisition: external_download
+    synthetic: true  # the dataset page describes it as synthetic data modelled on industrial practice
+    retrieved: "2026-12-04T21:55:21Z"
+    file_name: ai4i2020.csv
+    sha256: dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e
+    archive_sha256: f601f14294bcf190f9d720676b7f0aea46a26cde9ab8ebc7b4f8174d9d26b252
+    rows: 10000
+    # The file stays where the owner downloaded it; AI4I_CSV overrides the default location.
+    # A relative default is resolved against the repository root (here: a downloads folder next to it).
+    local_path_env: AI4I_CSV
+    local_path_default: data/external/ai4i-2020/ai4i2020.csv
+    boundaries:
+      - AI4I is one simulated milling process; it does not depict the fictional plant of this pack.
+      - Its rows reach plant machines only through the declared synthetic mapping table asset_mapping.
+      - It has no timestamps and no machine ids; both come from the mapping, never from the dataset.
+
+  - id: assetopsbench
+    name: AssetOpsBench
+    role: optional benchmark scenarios for asset operations agents; not used by any pipeline yet
+    source: https://github.com/IBM/AssetOpsBench
+    license_expected: Apache-2.0
+    license_status: pending_verification
+    redistribution: disabled
+    acquisition: external_download
+    synthetic: true
+    optional: true
+    boundaries:
+      - Does not depict the same plant as AI4I or the synthetic plant; any link needs its own declared mapping.
+
+  - id: iiot-synthetic
+    name: Synthetic plant
+    role: >-
+      sites, lines, machines, sensors, shifts, fictional staff and roster, maintenance history, work order
+      decisions, downtime, hourly production, and fallback process records
+    source: pipelines/generate.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
+    seed: 42
+    target: data/
+    boundaries:
+      - Site, line and machine names come from a syllable generator and name no real plant or company.
+      - Technician and shift lead names come from the same syllable generator and name no real person.
+      - Work orders and maintenance events are synthetic. Repairs are derived from the mapped failure flags by
+        the declared rule repair-per-failure-record/v1; all other orders ignore the labels.
+      - Decisions on rule-made work orders, changeovers, idle stops and produced, rejected and scrapped units
+        are synthetic and seeded (pipelines/operations.py, seed 42).
+      - Fallback process records (source 'synthetic') are used only when the AI4I file is absent.

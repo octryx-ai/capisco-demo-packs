@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Every non-zero score of a versioned rule on one record.",
+  "name" : "Risk scores",
+  "query" : "SELECT r.risk_score_id, r.asset_id, r.event_time, r.rule_id, r.rule_version,\n       coalesce(r.failure_mode, 'anomaly') AS failure_mode, r.risk::float8 AS risk, r.alert_id\nFROM industrial.risk_scores r",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "df79bc1e-8447-4e3b-b0df-16acf07be4e0"
+}

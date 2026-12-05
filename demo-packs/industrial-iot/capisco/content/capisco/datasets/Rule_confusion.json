@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Confusion counts, precision and recall of each failure rule at risk 0.5, 0.7 and 0.9 per split.",
+  "name" : "Rule confusion",
+  "query" : "SELECT * FROM industrial_cockpit.rule_confusion",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "349102a4-4f9e-4770-be55-dacead7ab877"
+}

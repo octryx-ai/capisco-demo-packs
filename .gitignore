@@ -1,0 +1,25 @@
+# Datasets are never committed: downloaded or generated locally.
+data/
+*.csv
+*.csv.gz
+*.parquet
+*.zip
+# Exported Capisco configuration (no data, no secrets) is part of a pack.
+!demo-packs/*/capisco/*.zip
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build outputs
+build/
+dist/
+out/
+*.egg-info/
+
+# Local environment
+.env
+.DS_Store

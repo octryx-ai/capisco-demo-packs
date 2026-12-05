@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "One row per machine: place in the plant, state and risk now, OEE parts, MTBF, MTTR, alerts, open work orders and last maintenance.",
+  "name" : "Machine summary",
+  "query" : "SELECT * FROM industrial_cockpit.machine_summary",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "979f4f63-145b-45e7-a2f7-9b61c4f5b7f3"
+}

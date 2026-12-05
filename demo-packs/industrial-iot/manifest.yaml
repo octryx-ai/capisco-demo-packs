@@ -1,0 +1,68 @@
+id: industrial-iot
+version: 0.1.0
+name: Industrial IoT
+status: active
+description: >
+  Machine sensor measurements on a fictional plant, rolling features, failure-risk rules with
+  evidence, alerts, and proposed maintenance work orders that wait for human approval; synthetic
+  shifts, staff, downtime and production with OEE, MTBF/MTTR and plant cockpit views.
+datasets:
+  - id: ai4i-2020
+    source: https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+    license_expected: CC BY 4.0
+    license_status: verified
+    redistribution: disabled
+    acquisition: external_download
+    synthetic: true
+  - id: assetopsbench
+    source: https://github.com/IBM/AssetOpsBench
+    license_expected: Apache-2.0
+    license_status: pending_verification
+    redistribution: disabled
+    acquisition: external_download
+    synthetic: true
+    optional: true
+  - id: iiot-synthetic
+    source: pipelines/generate.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
+    seed: 42
+profiles:
+  quickstart: {records: 10000}
+  standard: {records: 1000000}
+  full: {records: all}
+components:
+  datasets: datasets/sources.yaml
+  pipelines:
+    - pipelines/schema.sql
+    - pipelines/generate.py
+    - pipelines/load.py
+    - pipelines/features.sql
+    - pipelines/schema_operations.sql
+    - pipelines/operations.py
+  ontology: ontology/ontology.yaml
+  rules: rules/rules.yaml
+  models: []
+  dashboards:
+    - capisco/authoring/pages.py
+    - capisco/authoring/pages_lists.py
+    - pipelines/cockpit_kpis.sql
+    - pipelines/cockpit_overview.sql
+    - pipelines/cockpit_health.sql
+    - pipelines/cockpit_quality.sql
+    - pipelines/machine_360.sql
+    - pipelines/cockpit_machine_day.sql
+  agents: []
+  workflows:
+    - capisco/authoring/workflow_approve.py
+  capisco:
+    - capisco/README.md
+    - capisco/install.py
+    - capisco/industrial-intelligence.zip
+    - capisco/content/capisco/manifest.json
+  replay:
+    - replay/replay.py
+  tests: tests/

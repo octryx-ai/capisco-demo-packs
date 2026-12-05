@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Role that may only change status and approved_by of industrial.work_orders",
+  "name" : "IIOT_WRITER_USER",
+  "secret" : false
+}

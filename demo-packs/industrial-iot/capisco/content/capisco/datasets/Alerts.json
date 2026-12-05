@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Folded rule hits with severity, peak risk and the evidence of the peak score.",
+  "name" : "Alerts",
+  "query" : "SELECT al.alert_id, al.rule_id, al.rule_version, coalesce(al.failure_mode, 'anomaly') AS failure_mode,\n       al.severity, al.status, al.asset_id, a.name AS asset_name, l.line_id, l.name AS line_name, s.site_id,\n       s.name AS site_name,\n       al.first_seen, al.last_seen, al.hit_count, al.max_risk::float8 AS max_risk,\n       (SELECT string_agg(f->>'feature' || ' ' || (f->>'value') || ' (limit ' || (f->>'limit') || ')', '; ') FROM jsonb_array_elements(al.evidence->'peak'->'factors') f) AS evidence_summary, al.evidence->'rule'->>'title' AS rule_title,\n       al.evidence::text AS evidence_json\nFROM industrial.alerts al\nJOIN industrial.assets a ON a.asset_id = al.asset_id\nJOIN industrial.lines l ON l.line_id = a.line_id\nJOIN industrial.sites s ON s.site_id = l.site_id",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "70e565e5-7765-4ed0-af23-c342ee425e9e"
+}

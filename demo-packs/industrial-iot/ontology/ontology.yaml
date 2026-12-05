@@ -1,0 +1,164 @@
+# Declarative ontology of the industrial-iot pack: entities, their keys and table mapping, and relations.
+# Capisco reads this as plain configuration; nothing here is specific to the core.
+ontology: industrial-iot
+version: 0.1.0
+schema: industrial
+
+entities:
+  Site:
+    description: A fictional production site.
+    table: industrial.sites
+    key: site_id
+    label: name
+    attributes: [country, timezone, source]
+  Line:
+    description: A production line of a site; the middle level of the asset hierarchy.
+    table: industrial.lines
+    key: line_id
+    label: name
+    attributes: [site_id, process, source]
+  Asset:
+    description: A machine on a line, of type L, M or H; the lowest level of the asset hierarchy.
+    table: industrial.assets
+    key: asset_id
+    label: name
+    attributes: [line_id, asset_class, machine_type, commissioned_on, source]
+  Sensor:
+    description: One measured quantity on one machine.
+    table: industrial.sensors
+    key: sensor_id
+    label: sensor_id
+    attributes: [quantity, unit, source]
+  Measurement:
+    description: One sensor value at one event time; values of one source record share record_id.
+    table: industrial.measurements
+    key: measurement_id
+    time: event_time
+    attributes: [value, record_id, source]
+  MappedRecord:
+    description: A source record placed on a machine and a time by the declared synthetic mapping.
+    table: industrial.asset_mapping
+    key: record_id
+    time: event_time
+    attributes: [source_dataset, source_row_key, product_type, mapping_rule, is_synthetic_mapping]
+  Failure:
+    description: A failure mode (TWF, HDF, PWF, OSF, RNF) flagged on a machine at one event time.
+    table: industrial.failures
+    key: failure_id
+    time: event_time
+    attributes: [failure_type, machine_failure, source]
+  RiskScore:
+    description: The 0 to 1 risk one versioned rule gives one record, with evidence.
+    table: industrial.risk_scores
+    key: risk_score_id
+    time: event_time
+    attributes: [rule_id, rule_version, ruleset_version, failure_mode, risk, evidence]
+  Alert:
+    description: Rule hits on one machine folded together for review.
+    table: industrial.alerts
+    key: alert_id
+    time: first_seen
+    attributes: [rule_id, rule_version, failure_mode, severity, last_seen, hit_count, max_risk, status, evidence]
+  WorkOrder:
+    description: Planned, executed or rule-proposed maintenance work; proposals wait for human approval.
+    table: industrial.work_orders
+    key: work_order_id
+    time: created_at
+    attributes: [kind, status, priority, origin, needs_approval, approved_by, due_at, completed_at, description]
+  MaintenanceEvent:
+    description: Work carried out on a machine for a work order, with downtime.
+    table: industrial.maintenance_events
+    key: event_id
+    time: started_at
+    attributes: [action, ended_at, downtime_minutes, crew, source, technician_id, failure_record_id]
+  Shift:
+    description: One of the three daily shifts (early, late, night) on the UTC plant clock.
+    table: industrial.shifts
+    key: shift_code
+    label: name
+    attributes: [starts_at, ends_at, break_starts_at, break_minutes, planned_minutes, source]
+  Person:
+    description: A generated, fictional technician or shift lead of one crew at a home site.
+    table: industrial.people
+    key: person_id
+    label: name
+    attributes: [role, site_id, crew, is_fictional, source]
+  WorkOrderDecision:
+    description: Synthetic approval or rejection of a rule-made work order by an on-duty person.
+    table: industrial.work_order_decisions
+    key: decision_id
+    time: decided_at
+    attributes: [work_order_id, decision, decided_by, lead_time_hours, note, source]
+  DowntimeEvent:
+    description: An interval without production on one machine, with its reason and cause.
+    table: industrial.downtime_events
+    key: downtime_event_id
+    time: started_at
+    attributes: [asset_id, reason, failure_mode, ended_at, cause, maintenance_event_id, failure_record_id, source]
+
+# Tables keyed by several columns: facts for charts rather than entities of their own.
+facts:
+  ProductionHour:
+    description: Planned, down and run minutes and produced, rejected and scrapped units per machine and hour.
+    table: industrial.production_hours
+    keys: [asset_id, hour_start]
+    time: hour_start
+    attributes: [shift_date, shift_code, planned_minutes, downtime_minutes, run_minutes, ideal_units_per_hour,
+                 produced_units, rejected_units, scrapped_units, source]
+  HourlyDowntime:
+    description: Downtime minutes of one hour per causing event; they sum to the hour's downtime_minutes.
+    table: industrial.hourly_downtime
+    keys: [asset_id, hour_start, downtime_event_id]
+    time: hour_start
+    attributes: [reason, failure_mode, minutes]
+  RosterEntry:
+    description: A person on duty in one shift at one site.
+    table: industrial.shift_roster
+    keys: [site_id, shift_date, shift_code, person_id]
+    time: shift_date
+    attributes: [crew, role, source]
+  SiteAssignment:
+    description: The home site of a person, or a site the person supports.
+    table: industrial.site_assignments
+    keys: [person_id, site_id]
+    attributes: [assignment, valid_from, source]
+
+# Each relation names the column that realises it: `via` is a foreign key on the `from` or `to` table.
+relations:
+  - {name: CONTAINS, from: Site, to: Line, via: lines.site_id}
+  - {name: CONTAINS, from: Line, to: Asset, via: assets.line_id}
+  - {name: HAS_SENSOR, from: Asset, to: Sensor, via: sensors.asset_id}
+  - {name: MEASURES, from: Sensor, to: Measurement, via: measurements.sensor_id}
+  - {name: PLACED_ON, from: MappedRecord, to: Asset, via: asset_mapping.asset_id}
+  - {name: CONTAINS, from: MappedRecord, to: Measurement, via: measurements.record_id}
+  - {name: OCCURRED_ON, from: Failure, to: Asset, via: failures.asset_id}
+  - {name: REFERENCES, from: Failure, to: MappedRecord, via: failures.record_id}
+  - {name: SCORES, from: RiskScore, to: Asset, via: risk_scores.asset_id}
+  - {name: REFERENCES, from: RiskScore, to: MappedRecord, via: risk_scores.record_id}
+  - {name: CONTAINS, from: Alert, to: RiskScore, via: risk_scores.alert_id}
+  - {name: RAISED_FOR, from: Alert, to: Asset, via: alerts.asset_id}
+  - {name: PROPOSES, from: Alert, to: WorkOrder, via: work_orders.alert_id}
+  - {name: TARGETS, from: WorkOrder, to: Asset, via: work_orders.asset_id}
+  - {name: PERFORMS, from: WorkOrder, to: MaintenanceEvent, via: maintenance_events.work_order_id}
+  - {name: PERFORMED_ON, from: MaintenanceEvent, to: Asset, via: maintenance_events.asset_id}
+  - {name: WORKS_AT, from: Person, to: Site, via: people.site_id}
+  - {name: DECIDES, from: WorkOrderDecision, to: WorkOrder, via: work_order_decisions.work_order_id}
+  - {name: DECIDED_BY, from: WorkOrderDecision, to: Person, via: work_order_decisions.decided_by}
+  - {name: PERFORMED_BY, from: MaintenanceEvent, to: Person, via: maintenance_events.technician_id}
+  - {name: CAUSED_BY, from: MaintenanceEvent, to: MappedRecord, via: maintenance_events.failure_record_id}
+  - {name: STOPS, from: DowntimeEvent, to: Asset, via: downtime_events.asset_id}
+  - {name: CAUSED_BY, from: DowntimeEvent, to: MaintenanceEvent, via: downtime_events.maintenance_event_id}
+  - {name: CAUSED_BY, from: DowntimeEvent, to: MappedRecord, via: downtime_events.failure_record_id}
+  # Evidence links are stored as id lists inside JSON evidence rather than as foreign keys.
+  - {name: REFERENCES, from: RiskScore, to: Measurement, via: risk_scores.evidence.measurement_ids}
+
+hierarchy:
+  # Asset tree for navigation widgets: site, then line, then machine.
+  levels: [Site, Line, Asset]
+
+time_series:
+  # Suggested projection for chart widgets: one series per sensor.
+  entity: Measurement
+  series: sensor_id
+  time: event_time
+  value: value

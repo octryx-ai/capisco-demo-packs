@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Port of the demo PostgreSQL",
+  "name" : "IIOT_DB_PORT",
+  "secret" : false
+}

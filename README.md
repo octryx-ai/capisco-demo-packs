@@ -1,0 +1,75 @@
+# Capisco Demo Packs
+
+Demo packs show what can be built on [Capisco](https://github.com/octryx-ai/capisco), an empty low-code
+framework (data sources, App Builder pages, workflows, staging import/export). Capisco itself ships
+with no domain content. Each pack here adds one domain: data pipelines, an ontology, rules, and later
+dashboards, workflows and agents. Packs use only public or synthetic data.
+
+| Pack | Status | Data |
+|---|---|---|
+| [industrial-iot](demo-packs/industrial-iot) | **ready**: data, plant cockpit, Machine 360, approval workflow, one-command install into Capisco | AI4I 2020 (UCI, CC BY 4.0, downloaded by you) + synthetic plant |
+
+More packs (other industries) will follow in the same layout. The [industrial-iot](demo-packs/industrial-iot) README walks from an empty Capisco to the finished
+cockpit and explains where every piece of data comes from. The packs need Capisco 0.0.2 or newer.
+
+## Pack layout
+
+```
+demo-packs/<pack>/
+  manifest.yaml       id, version, datasets with licence state, profiles, components
+  README.md           what the pack shows and how to run it
+  DATA-LICENSES.md    licence per dataset and the owner's verification log
+  datasets/sources.yaml
+  pipelines/  ontology/  rules/  models/  dashboards/  agents/  workflows/  replay/  tests/
+```
+
+Profiles size the data: `quickstart` (10,000 records), `standard` (1,000,000) and `full` (every row
+of an external dataset).
+
+## Running a pack
+
+Needs Docker, Python 3.9+ and `make`; installing a pack into Capisco also needs a running
+[Capisco](https://github.com/octryx-ai/capisco). One local PostgreSQL 16 serves all packs; it listens on `127.0.0.1`
+only, on port `DEMO_DB_PORT` (default 55440).
+
+```sh
+python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+cd demo-packs/industrial-iot
+make quickstart PYTHON=python
+make down
+```
+
+Each pack README lists its steps and the row counts the quickstart should produce.
+
+## Data rule: downloaded from its source, never bundled
+
+- No dataset is committed. `data/`, `*.csv` and `*.parquet` are ignored by git.
+- Public datasets are fetched by the repository owner from the original source, into the pack's
+  `data/external/`. Synthetic data is generated locally with a fixed seed.
+- Nothing derived from an external dataset (CSV extracts, database dumps, staging ZIPs with rows) is
+  published from here unless that dataset's licence allows it.
+
+## Licence gate
+
+Every external dataset is listed in `datasets/sources.yaml` with `license_expected`, `license_status`,
+`redistribution` and `acquisition`. New entries start as `license_status: pending_verification` and
+`redistribution: disabled`. Fetch and import scripts refuse a dataset until the owner has read its
+licence at the source, recorded the result in `DATA-LICENSES.md`, and set `license_status: verified`.
+
+## Content rules
+
+- Everything is designed fresh for these packs. Screens, page names, texts, layouts and data are never
+  copied from an existing product.
+- No real company, bank or customer names, apart from naming public dataset sources. Synthetic names
+  are generated from syllables.
+- No synthetic accusation against a real person or organisation. Real-world lists (for example
+  sanctions lists) stay separate screening inputs and are never merged into synthetic parties.
+
+## Security and contributing
+
+See [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+Code and documentation: Apache License 2.0 (see `LICENSE` and `NOTICE`). Datasets keep their own
+licences; see each pack's `DATA-LICENSES.md`.

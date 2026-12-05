@@ -1,0 +1,28 @@
+Industrial IoT demo pack
+Part of Capisco Demo Packs. Copyright 2026 The Capisco Authors.
+The code and definitions in this pack are licensed under the Apache License, Version 2.0 (see the
+repository's LICENSE).
+
+Third-party data used (not included)
+------------------------------------
+
+AI4I 2020 Predictive Maintenance Dataset
+  S. Matzka, "Explainable Artificial Intelligence for Predictive Maintenance Applications", 2020.
+  UCI Machine Learning Repository:
+  https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: rows are placed on fictional machines and times by a declared synthetic mapping and split
+  into per-sensor measurements. Values and failure flags are unchanged. Each flagged failure opens a
+  synthetic repair (work order, maintenance event, downtime) by a declared repair rule.
+  The dataset is not included in this repository. The owner downloads it from the source above.
+
+Synthetic data
+--------------
+
+Sites, lines, machines, sensors, shifts, technicians and shift leads, maintenance history, work order
+decisions, downtime, production counts and the fallback process records are generated locally with a
+fixed seed. Names are built from syllables and refer to no real plant, company or person.
+
+Demo outputs (risk scores, alerts, proposed work orders, OEE and other KPIs) are illustrations. They must not be used to
+make maintenance or safety decisions on real equipment.

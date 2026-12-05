@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Hour-based intervals per machine in one state: down, high, elevated or normal risk.",
+  "name" : "Machine states",
+  "query" : "SELECT * FROM industrial_cockpit.machine_state_timeline",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "bc68a175-5988-4260-bbb8-956ba98ddd44"
+}

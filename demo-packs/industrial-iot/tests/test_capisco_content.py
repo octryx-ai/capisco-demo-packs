@@ -1,0 +1,194 @@
+"""Checks the exported Capisco content: ZIP and content/ agree, no secrets, references resolve, grants stay narrow."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import zipfile
+
+from conftest import PACK_DIR
+
+CAPISCO = PACK_DIR / "capisco"
+sys.path.insert(0, str(CAPISCO))
+sys.path.insert(0, str(CAPISCO / "authoring"))
+
+import content_model as model  # noqa: E402
+import export_content  # noqa: E402
+import pages  # noqa: E402
+
+ZIP = CAPISCO / "industrial-intelligence.zip"
+
+
+def zip_files() -> dict:
+    with zipfile.ZipFile(ZIP) as archive:
+        return {name[len("capisco/"):]: archive.read(name).decode("utf-8") for name in archive.namelist()}
+
+
+def documents(kind: str) -> list:
+    return [json.loads(text) for path, text in zip_files().items()
+            if path.startswith(kind + "/") and path.count("/") == kind.count("/") + 1]
+
+
+def layouts() -> dict:
+    """Page name -> parsed layout, joined over the page uuid."""
+    names = {p["uuid"]: p["name"] for p in documents("pages")}
+    return {names[d["pageUuid"]]: json.loads(d["layout"]) for d in documents("pages/layout")}
+
+
+def test_zip_and_unpacked_copy_are_identical():
+    unpacked = {str(p.relative_to(CONTENT)): p.read_text(encoding="utf-8")
+                for CONTENT in [CAPISCO / "content" / "capisco"] for p in CONTENT.rglob("*.json")}
+    assert unpacked == zip_files()
+
+
+def test_export_holds_only_this_pack():
+    files = zip_files()
+    assert {path.split("/")[0] for path in files} <= {"manifest.json", "applications", "datasets", "datasources",
+                                                      "environment", "menu", "pages", "workflows"}
+    assert [d["name"] for d in documents("applications")] == [model.APPLICATION["name"]]
+    assert sorted(d["name"] for d in documents("datasets")) == sorted(d["name"] for d in model.DATASETS)
+    assert sorted(d["name"] for d in documents("pages")) == sorted(model.PAGES)
+    assert all(d["applicationName"] == model.APPLICATION["name"] for d in documents("menu"))
+    assert [d["name"] for d in documents("workflows")] == [model.WORKFLOW_NAME]
+
+
+def test_no_secrets_travel():
+    assert export_content.secret_problems(zip_files(), []) == []
+    for source in documents("datasources"):
+        assert source["_secretsTravel"] is False and "password" not in source
+        for field in ("host", "database", "username", "connectionUrl"):
+            assert "${" in source[field], (source["name"], field)
+    assert all(v["_valueTravels"] is False and "value" not in v for v in documents("environment"))
+
+
+def test_layout_references_resolve():
+    dataset_names = {d["name"] for d in documents("datasets")}
+    page_uuids = {p["uuid"] for p in documents("pages")}
+    for name, layout in layouts().items():
+        assert {q["datasetId"] for q in layout["queries"]} <= dataset_names, name
+        linked = set(re.findall(r'\\"pageId\\":\\"([0-9a-f-]{36})\\"', json.dumps(layout)))
+        assert linked <= page_uuids, name
+    buttons = [json.loads(c["properties"]["actionButtons"]) for c in
+               (w for cont in layouts()["Work orders"]["containers"] for w in cont["components"])
+               if c["properties"].get("actionButtons")]
+    assert [b["workflow"] for group in buttons for b in group] == [model.WORKFLOW_NAME]
+
+
+def test_exported_queries_match_the_authoring_source():
+    """The export is what authoring/pages.py produces (page queries word for word)."""
+    names = {p["name"]: p["uuid"] for p in documents("pages")}
+    datasets = {d["name"]: d["name"] for d in model.DATASETS}
+    built = pages.layouts(datasets, names, {"sites": [], "rules": [], "kinds": []})
+    for name, layout in layouts().items():
+        assert json.loads(built[name])["queries"] == layout["queries"], name
+
+
+def test_workflow_writes_only_work_orders_through_the_writer():
+    writer = next(d["uuid"] for d in documents("datasources") if d["name"] == model.WRITER_SOURCE)
+    graph = documents("workflows/graph")[0]
+    nodes = json.loads(graph["nodes"])
+    for node in nodes:
+        config = node["data"]["configuration"]
+        if node["type"] == "dataQueryNode":
+            assert config["dataSourceId"] == writer
+            if config.get("mode") == "write":
+                assert re.match(r"UPDATE industrial\.work_orders SET status = '(approved|rejected)'", config["query"])
+                assert config["query"].endswith("AND status = 'proposed'")
+        if node["type"] == "conditionalNode":
+            assert all(b["condition"].startswith("input.") for b in config["branches"])
+    assert {e.get("sourceHandle") for e in json.loads(graph["edges"]) if e["source"] == "decide"} == \
+        {"approved", "rejected", "expired"}
+
+
+def test_role_grants_stay_narrow():
+    grants = [line for line in (CAPISCO / "db_roles.sql").read_text(encoding="utf-8").splitlines()
+              if line.startswith("GRANT")]
+    for line in grants:
+        assert not re.search(r"^GRANT ALL\b|\b(INSERT|DELETE|TRUNCATE)\b", line), line
+    writer = [line for line in grants if "capisco_wo_writer" in line]
+    assert writer == ["GRANT USAGE ON SCHEMA industrial TO capisco_wo_writer;",
+                      "GRANT SELECT ON industrial.work_orders TO capisco_wo_writer;",
+                      "GRANT UPDATE (status, approved_by) ON industrial.work_orders TO capisco_wo_writer;"]
+    assert not any("UPDATE" in line for line in grants if "capisco_reader" in line)
+
+
+def defined_relations() -> dict:
+    """Tables of schema industrial and views of schema industrial_cockpit, as the pipeline SQL creates them."""
+    sql = {path.name: path.read_text(encoding="utf-8") for path in (PACK_DIR / "pipelines").glob("*.sql")}
+    tables = {name for text in sql.values() for name in re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)", text)}
+    views = {view for file, text in sql.items() if file.startswith(("cockpit_", "machine_360"))
+             for view in re.findall(r"CREATE VIEW (\w+)", text)}
+    return {"industrial": tables, "industrial_cockpit": views}
+
+
+def widgets(layout: dict) -> list:
+    return [c for container in layout["containers"] for c in container["components"]]
+
+
+def test_page_queries_read_only_existing_tables_and_views():
+    known = defined_relations()
+    for name, layout in layouts().items():
+        for q in layout["queries"]:
+            for schema, relation in re.findall(r"\b(industrial_cockpit|industrial)\.(\w+)", q["sql"]):
+                assert relation in known[schema], (name, q["name"], f"{schema}.{relation}")
+    cockpit_sql = " ".join(q["sql"] for q in layouts()["Plant cockpit"]["queries"])
+    assert "industrial_cockpit.machine_day" in cockpit_sql
+
+
+def test_widgets_name_existing_queries():
+    for name, layout in layouts().items():
+        queries = {q["name"] for q in layout["queries"]}
+        for item in widgets(layout):
+            props = item["properties"]
+            used = [props.get("queryName"), props.get("eventsQuery")]
+            used += [f.get("optionsQuery") for f in json.loads(props.get("filters") or "[]")]
+            assert {u for u in used if u} <= queries, (name, item["id"])
+
+
+def test_section_tabs_hold_their_widgets_and_load_lazily():
+    """Every widget sits on an existing tab; queries shown only on a non-default tab wait until that tab opens."""
+    for name in ("Plant cockpit", "Machine 360"):
+        layout = layouts()[name]
+        tabbed = [c for c in layout["containers"] if c.get("sectionTabs")]
+        assert len(tabbed) == 1, name
+        tabs = [t["id"] for t in json.loads(tabbed[0]["sectionTabs"])]
+        default = tabbed[0]["defaultSectionTab"]
+        assert default == tabs[0]
+        shown_on = {}
+        for item in widgets(layout):
+            tab = item["properties"].get("sectionTab")
+            assert tab is None or tab in tabs, (name, item["id"])
+            shown_on.setdefault(item["properties"].get("queryName"), set()).add(tab or default)
+        assert {t for places in shown_on.values() for t in places} == set(tabs), name
+        for q in layout["queries"]:
+            places = shown_on.get(q["name"], set())
+            if places and default not in places:
+                assert q["loadOnFirstUse"] is True and q["runOnLoad"] is False, (name, q["name"])
+            elif places:
+                assert not q.get("loadOnFirstUse") and q.get("runOnLoad", True), (name, q["name"])
+    labels = [t["label"] for c in layouts()["Plant cockpit"]["containers"] if c.get("sectionTabs")
+              for t in json.loads(c["sectionTabs"])]
+    assert labels == ["Cockpit", "Health", "Failures", "Rule quality", "Maintenance", "Segments"]
+
+
+def test_machine_links_open_machine_360():
+    uuids = {p["name"]: p["uuid"] for p in documents("pages")}
+    target = uuids["Machine 360"]
+    assert not set(model.RETIRED_PAGES) & set(uuids)
+    for name, layout in layouts().items():
+        for item in widgets(layout):
+            links = json.loads(item["properties"].get("linkColumns") or "{}")
+            for column, link in links.items():
+                if column in ("asset_id", "asset_name"):
+                    assert link["pageId"] == target and link["params"] == {"asset_id": "asset_id"}, (name, item["id"])
+    machine = " ".join(q["sql"] for q in layouts()["Machine 360"]["queries"])
+    assert "${param.asset_id}" in machine
+
+
+def test_menu_order_and_start_page():
+    uuids = {p["name"]: p["uuid"] for p in documents("pages")}
+    items = sorted((m for m in documents("menu") if m["type"] == "item"), key=lambda m: m["position"])
+    assert [m["title"] for m in items] == model.PAGES
+    assert all(m["path"] == f"/appbuilder/{uuids[m['title']]}/view" for m in items)
+    application = documents("applications")[0]
+    assert application["start_path"] == f"/appbuilder/{uuids[model.START_PAGE]}/view"

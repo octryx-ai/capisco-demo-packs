@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Scheduled, operator and rule-proposed work orders; proposed ones wait for a person's decision.",
+  "name" : "Work orders",
+  "query" : "SELECT w.work_order_id, w.asset_id, a.name AS asset_name, l.line_id, l.name AS line_name, l.site_id,\n       w.kind, w.status,\n       w.priority, w.origin, w.alert_id, al.rule_id, w.needs_approval, w.approved_by, w.created_at, w.due_at,\n       w.completed_at, w.description\nFROM industrial.work_orders w\nJOIN industrial.assets a ON a.asset_id = w.asset_id\nJOIN industrial.lines l ON l.line_id = a.line_id\nLEFT JOIN industrial.alerts al ON al.alert_id = w.alert_id",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "2bfda355-d809-4c47-acc2-dfe56f84cec6"
+}

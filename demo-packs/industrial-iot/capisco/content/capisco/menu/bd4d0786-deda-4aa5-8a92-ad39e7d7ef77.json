@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Plant Operations",
+  "external" : null,
+  "icon" : "LayoutDashboard",
+  "parentUuid" : "bb2065df-ec4a-4c04-bbbf-e4a516c4c10c",
+  "path" : "/appbuilder/8e3bc63c-15e6-4196-aaf2-e5b1ef18ce23/view",
+  "position" : 30,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Plant overview",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "bd4d0786-deda-4aa5-8a92-ad39e7d7ef77",
+  "visible" : true
+}

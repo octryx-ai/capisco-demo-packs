@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Each machine's OEE, availability, MTBF, MTTR, breakdowns and alerts next to the average of its machine type and of the fleet.",
+  "name" : "Machine reference values",
+  "query" : "SELECT * FROM industrial_cockpit.machine_reference",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "140e51d4-20c0-484a-af43-74c67dc7890d"
+}

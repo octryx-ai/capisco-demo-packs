@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Plant Operations",
+  "external" : null,
+  "icon" : "Target",
+  "parentUuid" : "bb2065df-ec4a-4c04-bbbf-e4a516c4c10c",
+  "path" : "/appbuilder/521b1495-f349-40e6-9c65-08eab0d99c1f/view",
+  "position" : 60,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Rule quality",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "cd091710-ef3f-433a-a933-09efcc810e29",
+  "visible" : true
+}

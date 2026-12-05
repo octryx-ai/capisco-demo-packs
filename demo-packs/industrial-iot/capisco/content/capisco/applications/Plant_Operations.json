@@ -1,0 +1,16 @@
+{
+  "active" : true,
+  "color" : "#0e7490",
+  "description" : "Machine risk, sensor trends, alerts, work order approvals and rule quality",
+  "external_url" : null,
+  "icon" : "Gauge",
+  "module_enabled" : null,
+  "module_roles_applied" : null,
+  "name" : "Plant Operations",
+  "roles" : [ ],
+  "slug" : "plant-operations",
+  "sort_order" : 10,
+  "stages" : null,
+  "start_path" : "/appbuilder/10ea36d2-17bd-436d-b41c-128d7b3d42b9/view",
+  "type" : "BUILDER"
+}

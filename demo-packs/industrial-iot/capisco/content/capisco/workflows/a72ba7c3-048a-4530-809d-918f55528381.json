@@ -1,0 +1,9 @@
+{
+  "active" : true,
+  "current_version" : 3,
+  "description" : "Human approval of a rule-proposed maintenance work order. Writes only status and approved_by of industrial.work_orders through the writer data source.",
+  "entry_point" : "start",
+  "name" : "Approve work order",
+  "stages" : null,
+  "uuid" : "a72ba7c3-048a-4530-809d-918f55528381"
+}

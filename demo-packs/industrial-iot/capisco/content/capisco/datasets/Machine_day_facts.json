@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "One row per machine and UTC day: records, rule hits, alerts, failures, breakdowns, planned and run minutes, produced and good units, health index; with site, line, machine and product type.",
+  "name" : "Machine day facts",
+  "query" : "SELECT * FROM industrial_cockpit.machine_day",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "d3cd1bba-8264-451c-a33d-bccf1ef7762c"
+}

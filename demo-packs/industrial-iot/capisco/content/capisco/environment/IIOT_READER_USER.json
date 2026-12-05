@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Read-only role for plant data (SELECT on schema industrial)",
+  "name" : "IIOT_READER_USER",
+  "secret" : false
+}

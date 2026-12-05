@@ -1,0 +1,26 @@
+Capisco Demo Packs
+Copyright 2026 The Capisco Authors
+
+The code in this repository (scripts, SQL, YAML definitions, documentation) is licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+Data
+----
+
+This repository contains no third-party data. Public datasets are downloaded by the owner from their
+original source after the licence has been verified; they keep their own licences, listed per pack in
+DATA-LICENSES.md, and are never committed or redistributed from here.
+
+The screenshots in demo-packs/industrial-iot/docs/screenshots show charts derived from the AI4I 2020
+Predictive Maintenance Dataset (UCI Machine Learning Repository, CC BY 4.0; S. Matzka, "Explainable Artificial
+Intelligence for Predictive Maintenance Applications", AI4I 2020), placed on a fictional plant.
+
+Synthetic data is produced locally by the generators in each pack. All names in synthetic data are
+generated from syllables and do not refer to real persons, companies or banks.
+
+Disclaimer
+----------
+
+This software and the synthetic data it produces are provided "AS IS", without warranties or conditions
+of any kind. Demo outputs (alerts, cases, scores) are illustrations and must not be used to make
+decisions about real persons or organisations. See sections 7 and 8 of the Apache License, Version 2.0.

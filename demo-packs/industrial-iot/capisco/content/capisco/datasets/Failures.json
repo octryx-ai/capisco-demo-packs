@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "AI4I failure labels placed on the fictional machines, with the tool wear of the failed record.",
+  "name" : "Failures",
+  "query" : "SELECT f.*, x.tool_wear_min, x.torque_nm, x.speed_rpm\nFROM industrial.failures f JOIN industrial.asset_features x USING (record_id)",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "c94a62d5-baf4-4232-9e8f-0d00c946419a"
+}

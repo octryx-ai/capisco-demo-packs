@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Per-record sensor values and derived features per machine (temperature delta, torque, speed, power, tool wear) from asset_features.",
+  "name" : "Machine measurements",
+  "query" : "SELECT f.record_id, f.asset_id, f.event_time, f.temp_delta_k, f.torque_nm, f.speed_rpm, f.power_w,\n       f.tool_wear_min, f.wear_torque, f.max_abs_z, array_to_string(f.anomaly_flags, ', ') AS anomaly_flags\nFROM industrial.asset_features f",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "c93d26eb-00fa-4a76-9ecc-dc20c972812c"
+}

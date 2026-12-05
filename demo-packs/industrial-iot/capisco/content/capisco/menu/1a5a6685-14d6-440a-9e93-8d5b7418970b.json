@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Plant Operations",
+  "external" : null,
+  "icon" : "Cpu",
+  "parentUuid" : "bb2065df-ec4a-4c04-bbbf-e4a516c4c10c",
+  "path" : "/appbuilder/2d737e12-0d2e-44c1-9ca2-5007e6c2e0e0/view",
+  "position" : 20,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Machine 360",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "1a5a6685-14d6-440a-9e93-8d5b7418970b",
+  "visible" : true
+}

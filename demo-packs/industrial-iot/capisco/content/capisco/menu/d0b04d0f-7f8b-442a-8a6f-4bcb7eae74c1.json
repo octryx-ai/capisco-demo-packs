@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Plant Operations",
+  "external" : null,
+  "icon" : "ClipboardCheck",
+  "parentUuid" : "bb2065df-ec4a-4c04-bbbf-e4a516c4c10c",
+  "path" : "/appbuilder/918a5c77-c933-481c-80a5-5cb6aaccaa40/view",
+  "position" : 50,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Work orders",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "d0b04d0f-7f8b-442a-8a6f-4bcb7eae74c1",
+  "visible" : true
+}

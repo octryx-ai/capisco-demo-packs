@@ -1,0 +1,23 @@
+{
+  "_needsValueHere" : [ "port" ],
+  "_secretsTravel" : false,
+  "authType" : null,
+  "connectionMode" : "DIRECT",
+  "connectionUrl" : "jdbc:postgresql://${IIOT_DB_HOST}:${IIOT_DB_PORT}/${IIOT_DB_NAME}",
+  "database" : "${IIOT_DB_NAME}",
+  "driverClass" : "org.postgresql.Driver",
+  "externalApiCategory" : null,
+  "externalDatabaseName" : null,
+  "host" : "${IIOT_DB_HOST}",
+  "impersonateUser" : false,
+  "name" : "Work order decisions (demo)",
+  "schema" : "industrial",
+  "sourceType" : "DATABASE",
+  "tenantColumn" : null,
+  "tenantKeyKind" : null,
+  "tenantKeyProperty" : null,
+  "useCustomUrl" : true,
+  "userColumn" : null,
+  "username" : "${IIOT_WRITER_USER}",
+  "uuid" : "8ce2b103-ac27-4ebb-9f91-43bba9112bbb"
+}

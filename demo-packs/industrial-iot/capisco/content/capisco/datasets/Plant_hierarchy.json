@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Sites, production lines and machines of the fictional demo plant.",
+  "name" : "Plant hierarchy",
+  "query" : "SELECT s.site_id, s.name AS site_name, s.country, l.line_id, l.name AS line_name, l.process,\n       a.asset_id, a.name AS asset_name, a.asset_class, a.machine_type, a.commissioned_on\nFROM industrial.assets a\nJOIN industrial.lines l ON l.line_id = a.line_id\nJOIN industrial.sites s ON s.site_id = l.site_id",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "da8c58d6-45a0-4bf1-bb28-92ce334fc243"
+}

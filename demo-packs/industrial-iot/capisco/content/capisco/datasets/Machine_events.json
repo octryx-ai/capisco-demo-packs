@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Plant data (demo)",
+  "description" : "Everything that happened on a machine: anomalies, failures, alerts, work orders, decisions, maintenance and downtime.",
+  "name" : "Machine events",
+  "query" : "SELECT * FROM industrial_cockpit.machine_timeline",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "b9a2a443-c310-4afc-a6a4-2d025e4952b8"
+}

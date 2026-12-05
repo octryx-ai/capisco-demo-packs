@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Plant Operations",
+  "external" : null,
+  "icon" : "Factory",
+  "parentUuid" : null,
+  "path" : null,
+  "position" : 10,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Plant Operations",
+  "translation_key" : null,
+  "type" : "section",
+  "uuid" : "bb2065df-ec4a-4c04-bbbf-e4a516c4c10c",
+  "visible" : true
+}
