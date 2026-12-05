@@ -98,7 +98,6 @@ weeks AS (
     SELECT {availability(THIS_WEEK)} AS availability_7d, {availability(LAST_WEEK)} AS availability_prev_7d,
            {oee(THIS_WEEK)} AS oee_7d, {oee(LAST_WEEK)} AS oee_prev_7d,
            {mtbf(THIS_WEEK)} AS mtbf_7d, {mtbf(LAST_WEEK)} AS mtbf_prev_7d,
-           sum(failures) FILTER (WHERE day > {AS_OF_DAY} - 28)::int AS failures_28d,
            sum(failures) FILTER (WHERE {THIS_WEEK})::int AS failures_7d,
            sum(failures) FILTER (WHERE {LAST_WEEK})::int AS failures_prev_7d
     FROM days
@@ -112,9 +111,7 @@ states AS (
 SELECT d.day, d.availability_day, d.oee_day, d.failures_day, d.mtbf_day,
        {_at(OPEN_ALERTS_AT, "(d.day + 1)::timestamptz")} AS open_alerts_day,
        {_at(PENDING_AT, "(d.day + 1)::timestamptz")} AS to_decide_day,
-       w.*, s.*,
-       round((100.0 * (w.failures_7d - w.failures_prev_7d) / nullif(w.failures_prev_7d, 0))::numeric, 1)::float8
-           AS failures_week_change_pct
+       w.*, s.*
 FROM daily d CROSS JOIN weeks w CROSS JOIN states s
 WHERE d.day > {AS_OF_DAY} - 12
 ORDER BY d.day"""

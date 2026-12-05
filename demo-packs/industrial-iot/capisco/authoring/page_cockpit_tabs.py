@@ -6,7 +6,7 @@ import json
 import cockpit_sql_ops as ops_sql
 import cockpit_sql_tabs as tabs_sql
 from layout_kit import chart, column_config, footnote, grid, page_link, query, scale_column
-from widget_kit import TILE_HEIGHT, bignumber, confusion, funnel, heatmap, histogram, kpi, lazy, place, scatter, sized
+from widget_kit import MODE_COLORS, bignumber, confusion, funnel, heatmap, histogram, kpi, lazy, place, scatter
 
 RED, AMBER, GREEN = "#e8a29b", "#f3d38c", "#9fd4b5"
 # The one info line of the Rule quality tab: without it the high recall would read as real-world evidence.
@@ -28,11 +28,11 @@ def failures_tab(ds: dict, ids: dict) -> tuple:
                        compare_label="vs prior 7 d", invert=True)
              for code, name in tabs_sql.MODE_NAMES]
     # Sixth tile: all failures (the cockpit tile, page-load query), so the five mode tiles fill the row.
-    tiles.append(sized(kpi("pf-all", "Failures 28 d", "kpi_days", 2, "failures_28d", "failures_week_change_pct",
-                           icon="Wrench", invert=True, suffix="% w/w"), TILE_HEIGHT))
+    tiles.append(bignumber("pf-all", "All failures", "kpi_days", 2, "failures_7d", "failures_prev_7d", "failures_day",
+                           "day", "integer", compare_label="vs prior 7 d", invert=True))
     stages = funnel("pf-funnel", "Hits to work done", "funnel", 4, 300)
     modes = grid("pf-modes", "Failure modes", "mode_table", 0, 8, {
-        "mode": column_config("Mode", width=160), "failures": column_config("Failures", "number", 85, decimals=0),
+        "mode": column_config("Mode", width=190), "failures": column_config("Failures", "number", 85, decimals=0),
         "share_pct": column_config("Share %", "number", 85, decimals=1),
         "machines": column_config("Machines", "number", 90, decimals=0),
         "stops": column_config("Stops", "number", 75, decimals=0),
@@ -44,9 +44,9 @@ def failures_tab(ds: dict, ids: dict) -> tuple:
                      "mode_type_grid", 5, "mode", "machine_type", "failures_per_1000_records", 340,
                      x_sort="mode_order", y_sort="type_order")
     cloud = scatter("pf-scatter", "Torque vs speed",
-                    "torque_speed", 7, "speed_rpm", "torque_nm", "outcome", 340)
+                    "torque_speed", 7, "speed_rpm", "torque_nm", "outcome", 340, colors=MODE_COLORS)
     wear = histogram("pf-wear", "Tool wear at failure", "wear_at_failure", 12, "tool_wear_min", group="mode",
-                     bin_width="10", height=280)
+                     bin_width="10", height=280, colors=MODE_COLORS)
     rows = [tiles, [stages, modes], [matrix, cloud], [wear]]
     return place(rows, "failures"), queries
 
@@ -114,14 +114,15 @@ def maintenance_tab(ds: dict, ids: dict) -> tuple:
     backlog = heatmap("pm-backlog", "Backlog by age", "backlog", 5, "age_bucket", "status",
                       "work_orders", 300, x_sort="bucket_order", y_sort="status_order")
     daily = chart("pm-daily", "Orders per day", "orders_daily", 0, 7, "day",
-                  "", "bar", seriesField="status", valueField="work_orders", stacked="true", xFormat="date",
-                  height="270", colorScheme="stable")
+                  ",".join(s for s, _, _ in ops_sql.ORDER_STATUSES), "bar", stacked="true", xFormat="date",
+                  height="270", colors=",".join(c for _, _, c in ops_sql.ORDER_STATUSES),
+                  seriesLabels=json.dumps({s: label for s, label, _ in ops_sql.ORDER_STATUSES}))
     people = chart("pm-people", "Decisions by person", "approvers", 0, 5, "person",
                    "approved,rejected", "bar", orientation="horizontal", stacked="true", height="430",
-                   colors="#3f8f6b,#c2410c", seriesLabels=json.dumps({"approved": "Approved", "rejected": "Rejected"}))
+                   colors="#3f8f6b,#c0392b", seriesLabels=json.dumps({"approved": "Approved", "rejected": "Rejected"}))
     events = grid("pm-events", "Maintenance events", "maintenance_events", 0, 7, {
         "started_at": column_config("Started", "timestamp", 150), "asset_id": column_config("Machine", width=95),
-        "line_label": column_config("Line", width=100), "action": column_config("Action", width=140),
+        "line_label": column_config("Line", width=100), "action": column_config("Action", width=165),
         "downtime_minutes": column_config("Down min", "number", 90, decimals=0),
         "technician": column_config("Technician", width=150), "origin": column_config("Origin", width=90),
         "work_order_id": column_config("Work order", width=120),

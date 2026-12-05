@@ -97,9 +97,7 @@ def overview_tab(ds: dict, ids: dict) -> tuple:
                                        {"field": "breakdowns", "label": "Breakdowns", "type": "number"},
                                        {"field": "breakdowns_type", "label": "Breakdowns type", "type": "number",
                                         "decimals": 1},
-                                       {"field": "type_machines", "label": "Machines of the type", "type": "number"}],
-                                   # The widget always draws its notice box; a short line beats an empty box.
-                                   notice="28-day averages")
+                                       {"field": "type_machines", "label": "Machines of the type", "type": "number"}])
     lanes = "Failure,Downtime,Alert,Sensor anomaly,Work order,Decision,Maintenance"
     events = event_timeline("m-events", "Events", "events", 12, 440, laneOrder=lanes, defaultDays="7")
     states = state_timeline("m-states", "Hourly state", "machine_states", 12,

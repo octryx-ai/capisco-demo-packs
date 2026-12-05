@@ -6,17 +6,18 @@
     "environment": 5,
     "menu": 7,
     "pages": 6,
-    "workflows": 1
+    "pages/layout": 6,
+    "workflows": 1,
+    "workflows/graph": 1,
+    "workspaces": 1
   },
-  "exportedAt": "2026-12-05T11:33:40.780487",
+  "exportedAt": "2026-12-05T17:29:22.685838",
   "failed": [],
-  "kinds": [
-    "applications",
-    "datasets",
-    "datasources",
-    "environment",
-    "menu",
-    "pages",
-    "workflows"
-  ]
+  "kinds": [],
+  "scope": {
+    "applications": [
+      "Plant Operations"
+    ],
+    "workspace": "industrial-intelligence"
+  }
 }

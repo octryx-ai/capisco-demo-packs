@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 
 INK_MUTED = "#55606e"
-TONES = {"high": ("#fde2e1", "#8f1d1b"), "elevated": ("#fdf0d5", "#7a4a05"), "normal": ("#dff3e8", "#14532d"),
+TONES = {"high": ("#fde6d8", "#9a3412"), "elevated": ("#fdf0d5", "#7a4a05"), "normal": ("#dff3e8", "#14532d"),
          "medium": ("#fdf0d5", "#7a4a05"), "low": ("#e6edf7", "#26497f"),
          "proposed": ("#e6edf7", "#26497f"), "approved": ("#dff3e8", "#14532d"), "rejected": ("#fde2e1", "#8f1d1b"),
          "open": ("#fdf0d5", "#7a4a05"), "better": ("#dff3e8", "#14532d"), "worse": ("#fde2e1", "#8f1d1b"),
@@ -54,13 +54,13 @@ def footnote(widget_id, body, column=0, span=12):
 
 def stat(widget_id, label, query_name, column, span, value_field="", agg="first", icon="", invert=False):
     return widget(widget_id, "stat", column, span, "", label=label, queryName=query_name, valueField=value_field,
-                  agg=agg, value="", icon=icon, clickEvent="", decimals="0",
+                  agg=agg, value="", icon=icon, clickEvent="", decimals="0", uppercaseLabel="false",
                   invertTrendColor="true" if invert else "false")
 
 
 def chart(widget_id, title, query_name, column, span, x, y="", kind="line", **extra):
     props = {"chartType": kind, "queryName": query_name, "xField": x, "yFields": y, "showGrid": "true",
-             "chartHeight": extra.pop("height", "240")}
+             "chartHeight": extra.pop("height", "240"), "markRightAxis": "false", "showNotes": "false"}
     props.update(extra)
     return widget(widget_id, "chart", column, span, title, **props)
 
@@ -78,7 +78,10 @@ def column_config(title, kind="string", width=None, **extra) -> dict:
     if kind in ("number", "percent"):
         config.update(format="number", dataType="number", align="right")
     elif kind == "timestamp":
-        config.update(format="timestamp", dataType="timestamp", dateFormat="yyyy-MM-dd HH:mm", timeZone="UTC")
+        # Every time of the demo is UTC; the zone name after each value would only cut the column.
+        config.update(format="timestamp", dataType="timestamp", dateFormat="yyyy-MM-dd HH:mm", timeZone="UTC",
+                      showTimeZone=False)
+        width = max(int(width or 0), 165)  # "2026-01-28 19:42" in full
     elif kind == "date":
         config.update(format="date", dataType="date", dateFormat="yyyy-MM-dd")
     if width:

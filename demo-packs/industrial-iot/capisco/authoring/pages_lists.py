@@ -8,7 +8,14 @@ from layout_kit import (badge_column, chart, column_config, filterbar, footnote,
                         query, record, row, select_filter, stat, widget)
 
 SEVERITIES = [("high", "high"), ("medium", "medium"), ("low", "low")]
+SITE_OPTIONS = "SELECT site_id AS value, name AS label FROM industrial.sites ORDER BY site_id"
 DECISIONS = [("proposed", "proposed"), ("approved", "approved"), ("rejected", "rejected")]
+
+
+def query_filter(name: str, label: str, options_query: str) -> dict:
+    """A select whose options a page query loads when the page opens."""
+    return {"name": name, "label": label, "type": "select", "optionsQuery": options_query, "valueField": "value",
+            "labelField": "label"}
 
 
 def optional(filter_name: str, column: str) -> str:
@@ -16,7 +23,7 @@ def optional(filter_name: str, column: str) -> str:
     return f"('${{filter.{filter_name}}}' = '' OR {column} = '${{filter.{filter_name}}}')"
 
 
-def alerts(ds: dict, ids: dict, options: dict) -> dict:
+def alerts(ds: dict, ids: dict) -> dict:
     alert_set = ds["Alerts"]
     where = " AND ".join([optional("site", "site_id"), optional("rule", "rule_id"),
                           optional("severity", "severity"), optional("alert", "alert_id"),
@@ -24,6 +31,9 @@ def alerts(ds: dict, ids: dict, options: dict) -> dict:
                           "OR asset_name ILIKE '%' || '${filter.machine}' || '%')"])
     filtered = f"SELECT * FROM ({model.ALERTS_SQL}) a WHERE {where}"
     queries = [
+        query("site_options", ds["Plant hierarchy"], SITE_OPTIONS, "Sites for the filter"),
+        query("rule_options", alert_set, "SELECT DISTINCT rule_id AS value, rule_id AS label FROM industrial.alerts "
+              "ORDER BY rule_id", "Rules for the filter"),
         query("alerts", alert_set, filtered + " ORDER BY max_risk DESC, first_seen DESC", "Filtered alerts",
               limit=2000),
         query("per_day", alert_set, f"SELECT date_trunc('day', first_seen) AS day, severity, count(*)::int AS alerts "
@@ -37,7 +47,7 @@ def alerts(ds: dict, ids: dict, options: dict) -> dict:
               "ORDER BY r.event_time", "Rule hits folded into the selected alert", limit=200),
     ]
     bar = filterbar("al-filters", [
-        select_filter("site", "Site", options["sites"]), select_filter("rule", "Rule", options["rules"]),
+        query_filter("site", "Site", "site_options"), query_filter("rule", "Rule", "rule_options"),
         select_filter("severity", "Severity", SEVERITIES),
         {"name": "machine", "label": "Machine", "type": "text"},
         {"name": "alert", "label": "Alert id", "type": "text", "urlParam": "alert"}])
@@ -100,11 +110,14 @@ def request_approval_action() -> dict:
                                    "approvals on this page, where it can be approved or rejected."}
 
 
-def work_orders(ds: dict, ids: dict, options: dict) -> dict:
+def work_orders(ds: dict, ids: dict) -> dict:
     orders = ds["Work orders"]
     where = " AND ".join(["origin = 'rule'", optional("status", "status"), optional("kind", "kind"),
                           optional("site", "site_id")])
     queries = [
+        query("site_options", ds["Plant hierarchy"], SITE_OPTIONS, "Sites for the filter"),
+        query("kind_options", orders, "SELECT DISTINCT kind AS value, replace(kind, '_', ' ') AS label "
+              "FROM industrial.work_orders WHERE origin = 'rule' ORDER BY kind", "Kinds for the filter"),
         query("decisions", orders, "SELECT count(*) FILTER (WHERE status = 'proposed')::int AS proposed, "
               "count(*) FILTER (WHERE status = 'approved')::int AS approved, "
               "count(*) FILTER (WHERE status = 'rejected')::int AS rejected "
@@ -128,8 +141,8 @@ def work_orders(ds: dict, ids: dict, options: dict) -> dict:
         row("wo-head", [heading("wo-title", "Work orders", 0, 12, "h1", "ClipboardCheck"),
                         filterbar("wo-filters", [
                             select_filter("status", "Decision", DECISIONS, default="proposed"),
-                            select_filter("kind", "Kind", options["kinds"]),
-                            select_filter("site", "Site", options["sites"])])]),
+                            query_filter("kind", "Kind", "kind_options"),
+                            query_filter("site", "Site", "site_options")])]),
         row("wo-kpis", [stat("wo-proposed", "To decide", "decisions", 0, 4, "proposed",
                              icon="Hourglass"),
                         stat("wo-approved", "Approved", "decisions", 4, 4, "approved", icon="CircleCheck"),
@@ -149,7 +162,7 @@ def work_orders(ds: dict, ids: dict, options: dict) -> dict:
     return page("Work orders", containers, queries)
 
 
-def rule_quality(ds: dict, ids: dict, options: dict) -> dict:
+def rule_quality(ds: dict, ids: dict) -> dict:
     metrics = ds["Rule metrics"]
     queries = [
         query("metrics", metrics, "SELECT replace(rule_id, 'IOT-', '') AS rule, rule_id, failure_mode, split, "
@@ -194,7 +207,6 @@ def rule_quality(ds: dict, ids: dict, options: dict) -> dict:
     return page("Rule quality", containers, queries)
 
 
-def build(ds: dict, ids: dict, options: dict) -> dict:
-    return {"Alerts": alerts(ds, ids, options), "Work orders": work_orders(ds, ids, options),
-            "Rule quality": rule_quality(ds, ids, options)}
+def build(ds: dict, ids: dict) -> dict:
+    return {"Alerts": alerts(ds, ids), "Work orders": work_orders(ds, ids), "Rule quality": rule_quality(ds, ids)}
 
