@@ -1,0 +1,20 @@
+{
+  "_secretsTravel" : false,
+  "authType" : null,
+  "connectionMode" : "DIRECT",
+  "connectionUrl" : "jdbc:postgresql://${BANK_DB_HOST}:${BANK_DB_PORT}/${BANK_DB_NAME}",
+  "driverClass" : "org.postgresql.Driver",
+  "externalApiCategory" : null,
+  "externalDatabaseName" : null,
+  "impersonateUser" : false,
+  "name" : "Bank history (demo)",
+  "schema" : "banking_cockpit",
+  "sourceType" : "DATABASE",
+  "tenantColumn" : null,
+  "tenantKeyKind" : null,
+  "tenantKeyProperty" : null,
+  "useCustomUrl" : true,
+  "userColumn" : null,
+  "username" : "${BANK_READER_USER}",
+  "uuid" : "6b37f421-e6c0-49fb-ba7a-438fcf752b84"
+}

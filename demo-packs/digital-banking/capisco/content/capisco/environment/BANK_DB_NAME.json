@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Database name of the demo PostgreSQL",
+  "name" : "BANK_DB_NAME",
+  "secret" : false
+}

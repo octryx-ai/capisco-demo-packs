@@ -1,0 +1,9 @@
+{
+  "active" : true,
+  "current_version" : 8,
+  "description" : "Risk check, four-eyes release of risky payments and booking in the Ledger API with one idempotency key per request.",
+  "entry_point" : "start",
+  "name" : "Initiate payment",
+  "stages" : null,
+  "uuid" : "6e871f5a-649a-4218-ace1-56779ad937fc"
+}

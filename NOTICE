@@ -15,6 +15,10 @@ The screenshots in demo-packs/industrial-iot/docs/screenshots show charts derive
 Predictive Maintenance Dataset (UCI Machine Learning Repository, CC BY 4.0; S. Matzka, "Explainable Artificial
 Intelligence for Predictive Maintenance Applications", AI4I 2020), placed on a fictional plant.
 
+The screenshots in demo-packs/retail-intelligence/docs/screenshots show charts derived from Online Retail II
+(Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D,
+CC BY 4.0), together with the pack's synthetic stock, campaign and refund data.
+
 Synthetic data is produced locally by the generators in each pack. All names in synthetic data are
 generated from syllables and do not refer to real persons, companies or banks.
 

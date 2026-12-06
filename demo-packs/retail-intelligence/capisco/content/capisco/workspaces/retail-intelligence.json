@@ -1,0 +1,10 @@
+{
+  "applications" : [ "Commerce" ],
+  "color" : "#a3492f",
+  "description" : "Sales, customers, products, cohorts and refunds of an online gift wholesaler",
+  "icon" : "Store",
+  "key" : "retail-intelligence",
+  "name" : "Retail Intelligence",
+  "sortOrder" : 50,
+  "startPath" : "/appbuilder/09780235-3aa8-4cf9-8455-cbe99e7f07a9/view"
+}

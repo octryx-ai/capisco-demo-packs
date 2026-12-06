@@ -7,10 +7,14 @@ dashboards, workflows and agents. Packs use only public or synthetic data.
 
 | Pack | Status | Data |
 |---|---|---|
-| [industrial-iot](demo-packs/industrial-iot) | **ready**: data, plant cockpit, Machine 360, approval workflow, one-command install into Capisco | AI4I 2020 (UCI, CC BY 4.0, downloaded by you) + synthetic plant |
+| [industrial-iot](demo-packs/industrial-iot) | **ready**: plant control room, sites and lines, Machine 360 equipment sheets, alert triage, work orders, maintenance plan, approval workflow, one-command install into Capisco | AI4I 2020 (UCI, CC BY 4.0, downloaded by you) + synthetic plant |
+| [retail-intelligence](demo-packs/retail-intelligence) | **ready**: analysis studio (pivot, baskets graph, customer journeys, cohorts, returns, markets), product catalogue, Customer 360, Product 360, refund approval workflow, one-command install into Capisco | Online Retail II (UCI, CC BY 4.0, downloaded by you) + synthetic stock, campaigns and refunds |
+| [digital-banking](demo-packs/digital-banking) | **ready**: back-office app on external services (service map, payment desk with risk check and four-eyes approval, Customer 360 with live balances, standing orders, service health), REST connectors from OpenAPI, one-command install into Capisco | synthetic bank and two mock services shipped with the pack |
 
-More packs (other industries) will follow in the same layout. The [industrial-iot](demo-packs/industrial-iot) README walks from an empty Capisco to the finished
-cockpit and explains where every piece of data comes from. The packs need [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
+All packs run on the same empty Capisco core with no change to it, and can share one Capisco and one demo database.
+Each pack is a different kind of application, built only from Capisco's widgets, workflows and connectors. Each pack
+README walks from an empty Capisco to the finished pages and explains where every piece of data comes from. The packs
+need [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
 
 ## Pack layout
 
@@ -21,10 +25,11 @@ demo-packs/<pack>/
   DATA-LICENSES.md    licence per dataset and the owner's verification log
   datasets/sources.yaml
   pipelines/  ontology/  rules/  models/  dashboards/  agents/  workflows/  replay/  tests/
+  services/           mock external services a pack talks to (digital-banking), with their OpenAPI documents
 ```
 
-Profiles size the data: `quickstart` (10,000 records), `standard` (1,000,000) and `full` (every row
-of an external dataset).
+Profiles size the data: `quickstart` (small enough for a laptop and CI), `standard` (about 1,000,000 records or
+lines) and `full` (every row of an external dataset); each pack's manifest gives its numbers.
 
 ## Running a pack
 

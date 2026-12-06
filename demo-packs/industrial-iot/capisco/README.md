@@ -3,20 +3,26 @@
 This folder turns the pack's `industrial` schema into a Capisco workspace with one command. After the install,
 Capisco shows a workspace **Industrial Intelligence** with the application **Plant Operations**:
 
-| Page | What it shows |
-|---|---|
-| Plant cockpit (start page) | Filter bar (site, line of that site, machine type, period 7/14/28 days) and a period summary strip. Six tabs: **Cockpit** (KPI tiles availability, OEE, open alerts, orders to decide, failures and MTBF, each with the % change against the previous 7 days and a 12-day sparkline; measurements, failures and alerts per day on two axes; week-over-week table with better/worse badges; sankey site → line → machine type → failure mode; alerts by weekday × hour; risk exposure treemap), **Health** (machines per band now, fleet health gauge, risk histogram, machine × day health loss heatmap, hourly state timeline per machine, fastest degrading machines), **Failures** (a tile per failure mode and for all failures, funnel rule hits → alerts → proposed → approved → done, failure mode table, failure mode × machine type heatmap, torque against speed scatter, tool wear at failure), **Rule quality** (precision and recall per rule at risk 0.5/0.7/0.9, a confusion matrix with a threshold slider, confusion counts of every split, one line noting that the AI4I labels are synthetic), **Maintenance** (backlog figures, backlog age × status heatmap, work orders per day by status, decisions per person, maintenance events), **Segments** (site, line, machine type and product type tables with colour-coded OEE, availability, MTBF and failures per 1,000 records). Queries of the five other tabs load when the tab opens. |
-| Machine 360 | Page parameter `asset_id`, reachable from every machine link (without a parameter it lists the machines). Profile strip, OEE, availability, MTBF, MTTR, breakdowns and alerts against the machine type average. Tabs: **Overview** (why at risk: rules ranked by hits with the measured values of the peak score; what looks fine; radar of sensor means against the fleet; comparison with type and fleet; event lanes for failures, downtime, alerts, anomalies, work orders, decisions and maintenance; hourly state), **Sensors and risk** (temperature delta, speed, torque, power and tool wear with the rule limits and failure markers, risk per rule), **Alerts and work orders** (both tables; **Request approval** on a proposed order, Open approvals beside it) |
-| Plant overview | Counters (machines, high risk now, open alerts, work orders to decide), the site → line → machine hierarchy sized by open alerts, machines per health band and line, and a machine table that links to Machine 360 |
-| Alerts | Filters (site, rule, severity, machine, alert id), alerts per day and per rule, the alert table with the evidence of the peak score; a selected alert shows every folded hit with its measured values and the full evidence JSON |
-| Work orders | Rule-proposed orders by decision (proposed, approved, rejected). **Request approval** starts the approval workflow for the selected order; the decision is made under **Open approvals** on the same page |
-| Rule quality | Precision and recall per rule for the holdout, calibration or all records, failures caught per failure type, and one line noting that the AI4I labels are synthetic (so the figures say little about real machines) |
+Character: a **control room**. The pages are different kinds of views, not one cockpit repeated: a wall of
+instruments, a map-first site view, an equipment sheet, a planning board, an engineering report, a work queue and an
+approval queue. Slate and amber are the accent (workspace colour amber, page theme with an amber/slate chart
+palette); machine states keep their colours on every page (down red, high orange, elevated amber, normal green).
+
+| Page | Kind | What it shows |
+|---|---|---|
+| Control room (start page) | Wall, no tabs | Page filter strip (site, line of that site, machine type, period 7/14/28 days) with **live update** (off, 30 s, 1 min, 5 min). Left, the **plant hierarchy** as an icicle (site → line → machine, sized by rule hits): a click on a machine narrows every instrument to it (cross-filter, shown in the strip). Right, the **healthy hours gauge** (last 7 days), **bullets** for availability, performance, quality and OEE against display targets, and the hourly **state timeline** of every machine. Below: measurements, failures and alerts per day, alerts by weekday × hour, availability and OEE per day, week over week with better/worse badges |
+| Sites and lines | Map first | **Site map** (country colours), the **plant tree** site → line → machine, and the **line and asset network**: site, line and machine nodes with icons, the site's country flag, a status ring and edge colour from the machine's latest state, and a node card with a **Machine 360** action. A click on a tree node or a map pin narrows the network and the machine table below |
+| Machine 360 | Equipment sheet | Page parameter `asset_id`, reachable from every machine link (without one it lists the machines). Tabs: **Equipment sheet** (equipment details as key-value list, sensor profile radar against the fleet, latest risk gauge, milestones commissioned → latest measurement → last maintenance, hourly state, why at risk and what looks fine, comparison with type and fleet, event lanes), **Sensors and risk** (a **horizon** band per sensor around its mean, then temperature delta, speed, torque, power and tool wear with rule limits and failure markers, risk per rule), **Alerts and work orders** (both tables; **Request approval** on a proposed order, Open approvals beside it) |
+| Maintenance plan | Planning board | The open work (approved, planned, in progress) on a **gantt**, one row per machine and a lane per site; backlog and decision figures, backlog age × status, orders per day by status, decisions per person, maintenance carried out |
+| Reliability analysis | Report with tabs | Filter bar (site, line, machine type, period). **Health**: fleet condition, a **waterfall** from planned time to OEE (availability, performance and quality losses), risk distribution, a **horizon** row per machine with its daily health index against its own mean, fastest degrading machines. **Failures**: failures per day and mode, sensor values of every failure as **parallel coordinates**, failure flow site → line → machine type → mode, failure rate by type and mode, torque against speed, hits to work done, failure modes, tool wear at failure. **Segments**: site, line, machine type and product type tables with colour-coded OEE, availability, MTBF and failures per 1,000 records. The Failures and Segments queries load when the tab opens |
+| Alert triage | Work queue | Filters (site, rule, severity, machine, alert id), the alert table with the evidence of the peak score; a selected alert shows every folded hit with its measured values and the full evidence JSON; alerts per day and per rule below |
+| Work orders | Approval queue | Rule-proposed orders by decision (proposed, approved, rejected). **Request approval** starts the approval workflow for the selected order; the decision is made under **Open approvals** on the same page |
+| Rule quality | Model report | Split filter (holdout, calibration, all). **ROC curve** of the highest failure-rule risk with its AUC, a confusion matrix with a threshold slider, failures caught per type, precision and recall per rule, precision and recall at risk 0.5/0.7/0.9, confusion counts, and one line noting that the AI4I labels are synthetic |
 
 Layout: every page uses the full window width, widget titles are short, and there are no explanation texts under
-titles; chart notes (zoom hints, truncation) sit in the title tooltip. The only text lines are the data attribution
-in the cockpit footer and the synthetic-label note next to the rule quality figures. Colours mean the same on every
-page: machine states and risk bands (down red, high orange, elevated amber, normal green), work order statuses and
-failure modes keep one colour each wherever a widget lets the colour be fixed.
+titles. The only text lines are the data attribution in the control room footer and the synthetic-label note on the
+rule quality page. Every button runs a Capisco workflow: **Request approval** (Work orders, Machine 360) starts
+**Approve work order**; the decision is a step of that workflow.
 
 The workflow **Approve work order** reads the order's current status, continues only while it is `proposed`, waits
 for a person's decision, then sets `status = approved` and `approved_by`, or `status = rejected`. Expired or repeated
@@ -58,7 +64,8 @@ menu, workflow, datasets, data sources and variables; `DROP_ROLES=1` also drops 
    read `work_orders` and change only its `status` and `approved_by` columns, nothing else.
 2. Uploads `industrial-intelligence.zip` to Capisco's staging import: first the preview, then the import with
    publish. Workspace, application, pages, menu, datasets and workflow arrive with their references resolved by
-   name or uuid; the workspace opens the Plant cockpit.
+   name or uuid; the workspace opens the Control room. Pages of pack 0.1 keep their uuid: Plant cockpit,
+   Plant overview and Alerts are renamed in place to Control room, Sites and lines and Alert triage.
 3. Sets the connection values as Capisco environment variables (`IIOT_DB_HOST`, `IIOT_DB_PORT`, `IIOT_DB_NAME`,
    `IIOT_READER_USER`, `IIOT_WRITER_USER`) and the passwords on the two data sources, and tests both connections.
 4. Removes retired pages of the application with their menu entries (Asset detail, replaced by Machine 360), makes
@@ -90,7 +97,7 @@ For four-eyes approval set it to `false` in Capisco's workflow editor or in `aut
 | `page_check.py`, `capisco_api.py` | Page check through the viewer path; small REST client (standard library) |
 | `industrial-intelligence.zip` | Capisco staging export of the workspace and what it uses |
 | `content/` | The same files unpacked for review (page layouts are JSON text inside the JSON, as Capisco stores them) |
-| `authoring/` | How the content was made: `build_content.py` creates it through the REST API on a development Capisco, `export_content.py` exports it; `content_model.py` (names, datasets), `page_cockpit.py`, `page_cockpit_tabs.py`, `page_machine360.py`, `pages.py`, `pages_lists.py` (layouts), `cockpit_sql*.py`, `machine_sql.py` (page queries), `layout_kit.py`, `widget_kit.py` (widget builders), `workflow_approve.py` hold the definitions |
+| `authoring/` | How the content was made: `build_content.py` creates it through the REST API on a development Capisco, `export_content.py` exports it; `content_model.py` (names, datasets), `page_control_room.py`, `pages.py` (Sites and lines), `page_machine360.py`, `page_maintenance.py`, `page_reliability.py`, `pages_lists.py` (layouts), `cockpit_sql*.py`, `machine_sql.py` (page queries), `layout_kit.py`, `widget_kit.py` (widget builders), `workflow_approve.py` hold the definitions |
 
 Maintainers: `make capisco-author` (with `CAPISCO_URL`, `CAPISCO_ADMIN_PASSWORD`, `IIOT_READER_PASSWORD`,
 `IIOT_WRITER_PASSWORD` of a development Capisco whose roles use these passwords) rebuilds the content and rewrites
@@ -100,8 +107,15 @@ workflow the **Request approval** button runs, and the datasets, data sources an
 
 ## Known limits (Capisco 0.0.3)
 
-- The sankey colours its nodes by the order in which they first appear and has no colour setting, so its site and
-  failure-mode colours do not match the treemap and the failure-mode charts.
+- The sankey, the parallel coordinates and the gantt colour by first appearance or by value and have no colour
+  map, so their failure-mode and status colours do not match the charts that fix them.
+- Graph nodes draw only the built-in icons of the icon library (location, network, electronics, computer, target
+  here); icon picker names such as `Factory` or `Cog` stay empty discs, and the library has no industrial icons.
+- The page theme colours tiles and charts only: the application header and navigation follow the instance design,
+  so the control room cannot bring its own dark shell; the site map's outline basemap does not take the page's map
+  colours either.
+- The static page check does not know cross-filter values (`${filter.cf.x}`); the Control room and Sites and lines
+  declare them in a hidden filter bar.
 - The gauge always prints its legend line (status, utilisation, limit), and the event timeline its tone counts.
 - A decision made under **Open approvals** does not reload the work order table beside it; its refresh button
   shows the new status.

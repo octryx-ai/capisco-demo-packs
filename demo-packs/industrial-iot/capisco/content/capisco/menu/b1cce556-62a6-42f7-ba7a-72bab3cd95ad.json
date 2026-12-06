@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Plant Operations",
+  "external" : null,
+  "icon" : "Microscope",
+  "parentUuid" : "bb2065df-ec4a-4c04-bbbf-e4a516c4c10c",
+  "path" : "/appbuilder/b70778e7-7536-4b31-afc3-a0ceb1f285ab/view",
+  "position" : 50,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Reliability analysis",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "b1cce556-62a6-42f7-ba7a-72bab3cd95ad",
+  "visible" : true
+}

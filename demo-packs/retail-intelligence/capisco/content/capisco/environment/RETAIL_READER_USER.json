@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Read-only role for retail data (SELECT on schemas retail and retail_cockpit)",
+  "name" : "RETAIL_READER_USER",
+  "secret" : false
+}

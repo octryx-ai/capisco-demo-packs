@@ -1,0 +1,19 @@
+Digital Banking demo pack
+Part of Capisco Demo Packs. Copyright 2026 The Capisco Authors.
+The code, definitions and OpenAPI documents in this pack are licensed under the Apache License, Version 2.0 (see the
+repository's LICENSE).
+
+Third-party data used
+---------------------
+
+None. The pack uses no external dataset and calls no public service.
+
+Synthetic data
+--------------
+
+Customers, accounts, cards, payees, standing orders, bookings, payments, card events, the call log and the exchange
+rates are generated locally with a fixed seed. Names are built from syllables and refer to no real person, company or
+bank. Account numbers use the country code ZZ, which no country uses; card numbers exist only masked.
+
+The Ledger API and the Risk check API are mock services for demonstrations. Their scores, decisions and balances are
+illustrations and must not be used for real payments, credit or fraud decisions.

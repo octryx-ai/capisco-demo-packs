@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Bank history (demo)",
+  "description" : "Outgoing payments of the history with risk score, review and attempts.",
+  "name" : "Payments",
+  "query" : "SELECT * FROM banking_cockpit.payment_log",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "475c3af9-63a3-4e86-8ce8-6ea29bf64702"
+}

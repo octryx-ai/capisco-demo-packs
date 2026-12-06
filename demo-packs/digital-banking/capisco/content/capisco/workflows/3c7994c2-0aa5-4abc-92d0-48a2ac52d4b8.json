@@ -1,0 +1,9 @@
+{
+  "active" : true,
+  "current_version" : 8,
+  "description" : "Freezes or unfreezes a card through the Ledger API connector.",
+  "entry_point" : "start",
+  "name" : "Card actions",
+  "stages" : null,
+  "uuid" : "3c7994c2-0aa5-4abc-92d0-48a2ac52d4b8"
+}

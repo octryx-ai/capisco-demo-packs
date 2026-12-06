@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Goods lines of cancellation invoices: what came back, in units and value.",
+  "name" : "Returns",
+  "query" : "SELECT * FROM retail_cockpit.return_lines",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "3a5e941d-ac12-4418-86e8-373ccec3bb99"
+}

@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Banking Operations",
+  "external" : null,
+  "icon" : "Send",
+  "parentUuid" : "33558fd5-d41f-4e69-926a-db09ddd108e1",
+  "path" : "/appbuilder/583643f3-81a9-4a49-b45f-b5cb0b4c46f6/view",
+  "position" : 20,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Payment desk",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "1aba10bc-a075-429c-b1ca-80b74ff7a8e1",
+  "visible" : true
+}

@@ -1,7 +1,7 @@
 {
   "active" : true,
-  "color" : "#0e7490",
-  "description" : "Machine risk, sensor trends, alerts, work order approvals and rule quality",
+  "color" : "#344156",
+  "description" : "Control room, site map, equipment sheets, maintenance plan, alert triage and approvals",
   "external_url" : null,
   "icon" : "Gauge",
   "module_enabled" : null,

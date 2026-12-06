@@ -1,0 +1,16 @@
+{
+  "active" : true,
+  "color" : "#a3492f",
+  "description" : "Revenue, products, customer segments and cohorts, countries and the refund queue",
+  "external_url" : null,
+  "icon" : "Store",
+  "module_enabled" : null,
+  "module_roles_applied" : null,
+  "name" : "Commerce",
+  "roles" : [ ],
+  "slug" : "commerce",
+  "sort_order" : 20,
+  "stages" : null,
+  "start_path" : "/appbuilder/09780235-3aa8-4cf9-8455-cbe99e7f07a9/view",
+  "type" : "BUILDER"
+}

@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Bank history (demo)",
+  "description" : "End-of-day balance per account and customer in EUR.",
+  "name" : "Balances by day",
+  "query" : "SELECT * FROM banking_cockpit.balance_days",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "4dce10d8-d223-4568-beb7-faa0ab316bc8"
+}

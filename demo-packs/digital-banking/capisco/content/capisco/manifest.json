@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "applications": 1,
+    "datasets": 7,
+    "datasources": 1,
+    "environment": 4,
+    "menu": 8,
+    "pages": 7,
+    "pages/layout": 7,
+    "workflows": 4,
+    "workflows/graph": 4,
+    "workspaces": 1
+  },
+  "exportedAt": "2026-12-05T21:37:32.291972",
+  "failed": [],
+  "kinds": [],
+  "scope": {
+    "applications": [
+      "Banking Operations"
+    ],
+    "workspace": "digital-banking"
+  }
+}

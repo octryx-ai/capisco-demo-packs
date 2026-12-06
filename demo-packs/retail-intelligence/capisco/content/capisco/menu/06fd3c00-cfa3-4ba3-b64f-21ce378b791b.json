@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Commerce",
+  "external" : null,
+  "icon" : "Package",
+  "parentUuid" : "9e4fc4e6-9575-4585-a63e-52b9a00d72be",
+  "path" : "/appbuilder/1b1a90ff-df31-4f36-a293-3b85c3804f3e/view",
+  "position" : 40,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Product 360",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "06fd3c00-cfa3-4ba3-b64f-21ce378b791b",
+  "visible" : true
+}

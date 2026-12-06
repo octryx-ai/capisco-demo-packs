@@ -1,4 +1,6 @@
 # Generators use the standard library only; these are for loading, rules and tests.
 psycopg[binary]>=3.1
 PyYAML>=6.0
+# Reads the Online Retail II workbook (retail-intelligence) in streaming mode.
+openpyxl>=3.1
 pytest>=7.0

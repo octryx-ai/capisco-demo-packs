@@ -1,0 +1,266 @@
+openapi: 3.0.3
+info:
+  title: Risk check API (demo)
+  version: 1.0.0
+  description: >-
+    Mock payee-name check and payment risk score of the Capisco digital-banking demo pack. The payee directory
+    is synthetic; the score follows the documented rules of the pack (bankworld/risk_rules.py): amount, payee
+    name check, currency and round amounts. Errors answer {"error": code, "message": text, "requestId": id}.
+  license:
+    name: Apache-2.0
+servers:
+  - url: http://127.0.0.1:55442
+security:
+  - apiKey: []
+tags:
+  - name: Checks
+  - name: Operations (simulation)
+    description: Health, statistics, call journal and fault injection of this mock.
+paths:
+  /v1/assessments:
+    post:
+      tags: [Checks]
+      operationId: createAssessment
+      summary: Assess payment
+      description: >-
+        Scores a payment before it is sent: 0-100, band low (< 40), medium (< 70) or high. The recommendation is
+        review when the band is high or the payee name does not match, block when the IBAN is invalid.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [creditorIban, creditorName, amount, currency]
+              properties:
+                creditorIban: {type: string, pattern: "^[A-Z]{2}[0-9]{2}[A-Z0-9]{8,30}$", maxLength: 34}
+                creditorName: {type: string, maxLength: 70}
+                amount: {type: number, minimum: 0.01}
+                currency: {type: string, enum: [EUR, CHF, USD, GBP]}
+                debtorAccountId: {type: string, pattern: "^A-[0-9]{6}$", maxLength: 8}
+      responses:
+        "201":
+          description: The assessment
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Assessment"}
+        "400": {$ref: "#/components/responses/Error"}
+    get:
+      tags: [Checks]
+      operationId: listAssessments
+      summary: Assessments
+      description: Assessments made since the service started, newest first.
+      parameters:
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 500, default: 50}}
+      responses:
+        "200":
+          description: Assessments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: {type: array, items: {$ref: "#/components/schemas/Assessment"}}
+                  total: {type: integer}
+  /v1/assessments/{assessmentId}:
+    get:
+      tags: [Checks]
+      operationId: getAssessment
+      summary: Assessment
+      parameters:
+        - {name: assessmentId, in: path, required: true, schema: {type: string, pattern: "^RA-[0-9]{6}$", maxLength: 9}}
+      responses:
+        "200":
+          description: One assessment
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Assessment"}
+        "404": {$ref: "#/components/responses/Error"}
+  /v1/payee-check:
+    get:
+      tags: [Checks]
+      operationId: checkPayee
+      summary: Check payee name
+      description: >-
+        Compares the name typed by the payer with the registered holder of the IBAN: match, close_match (the
+        registered name is suggested), no_match, or unknown when the account is not in the directory.
+      parameters:
+        - {name: iban, in: query, required: true, schema: {type: string, pattern: "^[A-Z]{2}[0-9]{2}[A-Z0-9 ]{8,40}$", maxLength: 42}}
+        - {name: name, in: query, required: true, schema: {type: string, maxLength: 70}}
+      responses:
+        "200":
+          description: The result of the name check
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result: {type: string, enum: [match, close_match, no_match, unknown]}
+                  suggestedName: {type: string, nullable: true}
+                  ibanValid: {type: boolean}
+                  iban: {type: string}
+                  checkedAt: {type: string, format: date-time}
+  /v1/ops/health:
+    get:
+      tags: [Operations (simulation)]
+      operationId: getServiceHealth
+      summary: Service health
+      responses:
+        "200":
+          description: Status of the last 15 minutes and the active fault
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Health"}
+  /v1/ops/stats:
+    get:
+      tags: [Operations (simulation)]
+      operationId: listOperationStats
+      summary: Operation statistics
+      parameters:
+        - {name: windowMinutes, in: query, schema: {type: integer, minimum: 1, maximum: 1440, default: 15}}
+      responses:
+        "200":
+          description: Calls, failures and latency per operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: {type: array, items: {$ref: "#/components/schemas/OperationStats"}}
+                  service: {type: string}
+                  windowMinutes: {type: integer}
+  /v1/ops/requests:
+    get:
+      tags: [Operations (simulation)]
+      operationId: listRecentRequests
+      summary: Call journal
+      parameters:
+        - {name: outcome, in: query, schema: {type: string, enum: [failed, ok, rejected, conflict, not_found, denied, rate_limited, server_error, timeout]}}
+        - {name: operation, in: query, description: Part of the operationId, schema: {type: string, maxLength: 80}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 2000, default: 200}}
+      responses:
+        "200":
+          description: Journal entries, newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: {type: array, items: {$ref: "#/components/schemas/JournalEntry"}}
+                  total: {type: integer}
+  /v1/ops/faults:
+    get:
+      tags: [Operations (simulation)]
+      operationId: getFault
+      summary: Active fault
+      responses:
+        "200":
+          description: The fault now in force
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Fault"}
+    post:
+      tags: [Operations (simulation)]
+      operationId: setFault
+      summary: Inject fault
+      description: Switches a simulated fault on for a while (default 120 s); mode none switches it off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode]
+              properties:
+                mode: {type: string, enum: [none, errors, slow, timeouts, rate_limit, lost_response]}
+                rate: {type: number, minimum: 0, maximum: 1}
+                extraLatencyMs: {type: integer, minimum: 0, maximum: 60000}
+                operation: {type: string, maxLength: 80}
+                durationSeconds: {type: integer, minimum: 5, maximum: 3600}
+      responses:
+        "200":
+          description: The fault now in force
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Fault"}
+components:
+  securitySchemes:
+    apiKey: {type: apiKey, in: header, name: X-API-Key}
+  responses:
+    Error:
+      description: An error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: {type: string}
+              message: {type: string}
+              requestId: {type: string}
+  schemas:
+    Assessment:
+      type: object
+      properties:
+        assessmentId: {type: string}
+        band: {type: string, enum: [low, medium, high]}
+        score: {type: integer, minimum: 0, maximum: 100}
+        payeeMatch: {type: string, enum: [match, close_match, no_match, unknown]}
+        recommendation: {type: string, enum: [release, review, block]}
+        reasons: {type: string}
+        suggestedName: {type: string, nullable: true}
+        assessedAt: {type: string, format: date-time}
+        debtorAccountId: {type: string, nullable: true}
+        creditorName: {type: string}
+        creditorIban: {type: string}
+        amount: {type: number}
+        currency: {type: string}
+    Health:
+      type: object
+      properties:
+        service: {type: string}
+        status: {type: string, enum: [ok, degraded, down]}
+        faultMode: {type: string}
+        faultUntil: {type: string, format: date-time, nullable: true}
+        callsLast15m: {type: integer}
+        failedLast15m: {type: integer}
+        errorRateLast15m: {type: number}
+        p95LatencyMsLast15m: {type: integer, nullable: true}
+        uptimeSeconds: {type: integer}
+        startedAt: {type: string, format: date-time}
+        version: {type: string}
+    OperationStats:
+      type: object
+      properties:
+        operation: {type: string}
+        calls: {type: integer}
+        failed: {type: integer}
+        errorRate: {type: number}
+        p50LatencyMs: {type: integer}
+        p95LatencyMs: {type: integer}
+        lastStatus: {type: integer}
+        lastCallAt: {type: string, format: date-time}
+        lastFailureAt: {type: string, format: date-time, nullable: true}
+    JournalEntry:
+      type: object
+      properties:
+        at: {type: string, format: date-time}
+        operation: {type: string}
+        method: {type: string}
+        path: {type: string}
+        status: {type: integer}
+        outcome: {type: string}
+        latencyMs: {type: integer}
+        idempotencyKey: {type: string, nullable: true}
+        idempotentReplay: {type: boolean}
+        fault: {type: string, nullable: true}
+        requestId: {type: string}
+    Fault:
+      type: object
+      properties:
+        mode: {type: string, enum: [none, errors, slow, timeouts, rate_limit, lost_response]}
+        until: {type: string, format: date-time, nullable: true}
+        rate: {type: number, nullable: true}
+        operation: {type: string, nullable: true}
+        service: {type: string}
+        extraLatencyMs: {type: integer, nullable: true}
+        since: {type: string, format: date-time, nullable: true}

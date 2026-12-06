@@ -4,14 +4,14 @@
     "datasets": 15,
     "datasources": 2,
     "environment": 5,
-    "menu": 7,
-    "pages": 6,
-    "pages/layout": 6,
+    "menu": 9,
+    "pages": 8,
+    "pages/layout": 8,
     "workflows": 1,
     "workflows/graph": 1,
     "workspaces": 1
   },
-  "exportedAt": "2026-12-05T17:29:22.685838",
+  "exportedAt": "2026-12-06T01:46:31.753894",
   "failed": [],
   "kinds": [],
   "scope": {

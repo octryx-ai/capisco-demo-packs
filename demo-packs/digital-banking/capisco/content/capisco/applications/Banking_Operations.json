@@ -1,0 +1,16 @@
+{
+  "active" : true,
+  "color" : "#087c80",
+  "description" : "Service topology, payment processing, customer servicing and integration telemetry",
+  "external_url" : null,
+  "icon" : "Network",
+  "module_enabled" : null,
+  "module_roles_applied" : null,
+  "name" : "Banking Operations",
+  "roles" : [ ],
+  "slug" : "banking-operations",
+  "sort_order" : 10,
+  "stages" : null,
+  "start_path" : "/appbuilder/395d77d3-6f1e-40a5-850e-5f2818479e31/view",
+  "type" : "BUILDER"
+}

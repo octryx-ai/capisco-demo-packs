@@ -1,0 +1,20 @@
+{
+  "_secretsTravel" : false,
+  "authType" : null,
+  "connectionMode" : "DIRECT",
+  "connectionUrl" : "jdbc:postgresql://${RETAIL_DB_HOST}:${RETAIL_DB_PORT}/${RETAIL_DB_NAME}",
+  "driverClass" : "org.postgresql.Driver",
+  "externalApiCategory" : null,
+  "externalDatabaseName" : null,
+  "impersonateUser" : false,
+  "name" : "Retail data (demo)",
+  "schema" : "retail",
+  "sourceType" : "DATABASE",
+  "tenantColumn" : null,
+  "tenantKeyKind" : null,
+  "tenantKeyProperty" : null,
+  "useCustomUrl" : true,
+  "userColumn" : null,
+  "username" : "${RETAIL_READER_USER}",
+  "uuid" : "8bde80dd-cc46-420c-8668-39e0915649ae"
+}

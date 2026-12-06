@@ -1,0 +1,20 @@
+{
+  "_secretsTravel" : false,
+  "authType" : null,
+  "connectionMode" : "DIRECT",
+  "connectionUrl" : "jdbc:postgresql://${RETAIL_DB_HOST}:${RETAIL_DB_PORT}/${RETAIL_DB_NAME}",
+  "driverClass" : "org.postgresql.Driver",
+  "externalApiCategory" : null,
+  "externalDatabaseName" : null,
+  "impersonateUser" : false,
+  "name" : "Refund decisions (demo)",
+  "schema" : "retail",
+  "sourceType" : "DATABASE",
+  "tenantColumn" : null,
+  "tenantKeyKind" : null,
+  "tenantKeyProperty" : null,
+  "useCustomUrl" : true,
+  "userColumn" : null,
+  "username" : "${RETAIL_WRITER_USER}",
+  "uuid" : "77c22a71-0a3c-4878-a086-a02f1701ee7a"
+}

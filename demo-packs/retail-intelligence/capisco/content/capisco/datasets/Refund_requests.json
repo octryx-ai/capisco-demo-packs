@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Refund requests with reason, status, decision and the customer's segment and flags.",
+  "name" : "Refund requests",
+  "query" : "SELECT * FROM retail_cockpit.refund_queue",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "e47eb234-adc3-4fa8-a62f-5ddfc1ac23b7"
+}

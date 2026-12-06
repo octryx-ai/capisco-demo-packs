@@ -1,7 +1,7 @@
 """SQL of the cockpit's Rule quality, Maintenance and Segments tabs."""
 from __future__ import annotations
 
-from cockpit_sql import FLEET, MACHINES, PERIOD_DAYS, availability, in_period, mtbf, oee, scope
+from cockpit_sql import AS_OF_DAY, FLEET, MACHINES, PERIOD_DAYS, availability, in_period, mtbf, oee, scope
 
 SCOPED_MACHINES = f"(SELECT * FROM {MACHINES} m WHERE {scope('m')})"
 OPEN_STATUSES = "('proposed', 'approved', 'planned', 'in_progress')"
@@ -17,25 +17,27 @@ THRESHOLDS = f"""SELECT CASE WHEN failure_mode = 'ANY' THEN 'Any failure' ELSE f
        true_positives::int AS true_positives, false_positives::int AS false_positives,
        false_negatives::int AS false_negatives, true_negatives::int AS true_negatives,
        round(precision::numeric, 3)::float8 AS precision, round(recall::numeric, 3)::float8 AS recall
-FROM {FLEET}.rule_confusion WHERE split = 'holdout'
+FROM {FLEET}.rule_confusion WHERE split = '${{filter.split}}'
 ORDER BY rule_id = 'ANY-FAILURE-RULE', rule_id, threshold"""
 
-CONFUSION_ALL = f"""SELECT rule_id, failure_mode, split, threshold::float8 AS threshold, true_positives::int AS true_positives,
-       false_positives::int AS false_positives, false_negatives::int AS false_negatives,
-       true_negatives::int AS true_negatives, round(100 * precision::numeric, 1)::float8 AS precision_pct,
-       round(100 * recall::numeric, 1)::float8 AS recall_pct
-FROM {FLEET}.rule_confusion
-ORDER BY CASE split WHEN 'holdout' THEN 0 WHEN 'calibration' THEN 1 ELSE 2 END, rule_id = 'ANY-FAILURE-RULE',
-         rule_id, threshold"""
-
-# Every holdout record with the highest failure-rule risk and whether AI4I labels a failure on it.
-HOLDOUT_SCORES = f"""SELECT r.failure_risk::float8 AS risk,
+# Every record of the chosen split with the highest failure-rule risk and whether AI4I labels a failure on it.
+SPLIT_SCORES = f"""SELECT r.failure_risk::float8 AS risk,
        CASE WHEN EXISTS (SELECT 1 FROM industrial.failures f WHERE f.record_id = r.record_id) THEN 1 ELSE 0 END AS failed
 FROM {FLEET}.record_risk r
-CROSS JOIN (SELECT DISTINCT split_from, split_to FROM industrial.rule_metrics WHERE split = 'holdout') h
+CROSS JOIN (SELECT DISTINCT split_from, split_to FROM industrial.rule_metrics WHERE split = '${{filter.split}}') h
 WHERE r.event_time >= h.split_from AND r.event_time <= h.split_to"""
 
 # --- Maintenance ---
+# One row per machine, a bar per order from creation to its due date; only approved, planned or running work that
+# is due from a week before the demo clock on (the plan window, independent of the period filter).
+MAINTENANCE_PLAN = f"""SELECT w.asset_id || ' · ' || m.line_label AS task, replace(w.kind, '_', ' ') AS kind,
+       s.name AS site, replace(w.status, '_', ' ') AS status, w.created_at, w.due_at, w.work_order_id
+FROM industrial.work_orders w JOIN {MACHINES} m USING (asset_id)
+JOIN industrial.sites s USING (site_id)
+WHERE {scope('m')} AND w.status IN ('planned', 'in_progress', 'approved')
+  AND w.due_at IS NOT NULL AND w.due_at >= {AS_OF_DAY} - 7
+ORDER BY s.name, w.asset_id, w.created_at"""
+
 MAINTENANCE_KPIS = f"""WITH m AS {SCOPED_MACHINES},
 open_orders AS (
     SELECT w.status, extract(epoch FROM c.as_of - w.created_at) / 3600 AS age_hours

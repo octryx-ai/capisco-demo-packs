@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Banking Operations",
+  "external" : null,
+  "icon" : "Landmark",
+  "parentUuid" : null,
+  "path" : null,
+  "position" : 10,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Banking Operations",
+  "translation_key" : null,
+  "type" : "section",
+  "uuid" : "33558fd5-d41f-4e69-926a-db09ddd108e1",
+  "visible" : true
+}

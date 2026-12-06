@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Banking Operations",
+  "external" : null,
+  "icon" : "ChartNoAxesCombined",
+  "parentUuid" : "33558fd5-d41f-4e69-926a-db09ddd108e1",
+  "path" : "/appbuilder/f2f8e4dd-4d63-4c8d-b1f4-7852777656bf/view",
+  "position" : 70,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Payments and cards",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "aa21434e-38f7-41cc-813f-f626f1c1810e",
+  "visible" : true
+}

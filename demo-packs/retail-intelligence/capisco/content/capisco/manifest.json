@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "applications": 1,
+    "datasets": 17,
+    "datasources": 2,
+    "environment": 5,
+    "menu": 6,
+    "pages": 5,
+    "pages/layout": 5,
+    "workflows": 1,
+    "workflows/graph": 1,
+    "workspaces": 1
+  },
+  "exportedAt": "2026-12-06T02:08:39.853984",
+  "failed": [],
+  "kinds": [],
+  "scope": {
+    "applications": [
+      "Commerce"
+    ],
+    "workspace": "retail-intelligence"
+  }
+}

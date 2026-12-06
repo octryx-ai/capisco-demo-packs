@@ -5,10 +5,12 @@ import json
 
 from test_capisco_content import layouts, widgets
 
-# The only text widgets: the cockpit's attribution footer and the synthetic-label caveat next to rule quality figures.
-INFO_LINES = {"pc-footer", "pr-note", "rq-explain"}
+# The only text widgets: the control room's attribution footer and the synthetic-label caveat next to rule quality figures.
+INFO_LINES = {"cr-footer", "rq-explain"}
 TITLE_MAX = 28
 TITLED = ("chart", "aggrid", "heatmap", "sankey", "treemap", "histogram", "scatter", "statetimeline", "radar",
+          "tree", "geomap", "graph", "gantt", "horizon", "bullet", "keyvalue", "recordtimeline", "partition",
+          "waterfall", "parcoords", "roc",
           "confusion", "eventtimeline", "signallist", "referencecomparison", "approvalpanel", "sunburst", "jsonviewer")
 
 
@@ -27,8 +29,8 @@ def test_no_explanation_text_on_any_page():
     for widget_id, w in texts.items():
         assert w["properties"]["variant"] == "caption" and w["properties"]["nowrap"] == "true", widget_id
         assert len(w["content"]) <= 100 and "\n" not in w["content"], widget_id
-    footers = [name for name, w in all_widgets() if w["id"] == "pc-footer"]
-    assert footers == ["Plant cockpit"]
+    footers = [name for name, w in all_widgets() if w["id"] == "cr-footer"]
+    assert footers == ["Control room"]
 
 
 def test_widget_titles_are_short():

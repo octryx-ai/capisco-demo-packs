@@ -1,0 +1,9 @@
+{
+  "active" : true,
+  "current_version" : 5,
+  "description" : "Checks a name and IBAN before a payment is submitted.",
+  "entry_point" : "start",
+  "name" : "Check payee",
+  "stages" : null,
+  "uuid" : "f59c91f5-ae6a-4698-9913-00b7a86da802"
+}

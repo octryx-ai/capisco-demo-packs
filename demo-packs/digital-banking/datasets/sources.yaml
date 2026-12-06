@@ -1,0 +1,22 @@
+# Data sources of the digital-banking pack. Everything is generated locally from a seed; nothing is downloaded
+# and nothing listed here is bundled with the repository.
+datasets:
+  - id: bank-synthetic
+    name: Synthetic bank
+    role: >-
+      customers, accounts, cards, saved payees, standing orders, 91 days of bookings and outgoing payments with risk
+      scores and second-person decisions, card freezes, the integration gateway's call log with three declared
+      incidents; the same world the Ledger API and the Risk check API serve
+    source: bankworld/world.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
+    seed: 42
+    target: data/
+    boundaries:
+      - Customer, business, payee and staff names come from a syllable generator and name no real person or company.
+      - Account numbers use the country code ZZ, which no country uses; card numbers exist only masked.
+      - The bank, its products, fees, rates and risk rules are invented for the demo and depict no real institution.
+      - The exchange rates are synthetic demo values, not published reference rates.

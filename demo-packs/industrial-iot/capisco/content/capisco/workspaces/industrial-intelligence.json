@@ -1,8 +1,8 @@
 {
   "applications" : [ "Plant Operations" ],
-  "color" : "#0e7490",
-  "description" : "Machine health, alerts and maintenance decisions of the fictional demo plant",
-  "icon" : "Factory",
+  "color" : "#ad630e",
+  "description" : "Control room for machine health, site operations and maintenance decisions",
+  "icon" : "RadioTower",
   "key" : "industrial-intelligence",
   "name" : "Industrial Intelligence",
   "sortOrder" : 40,

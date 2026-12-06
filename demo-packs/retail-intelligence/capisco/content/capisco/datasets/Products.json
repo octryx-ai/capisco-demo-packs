@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "One row per product: category, revenue and returns of the last 365 days, stock and alerts.",
+  "name" : "Products",
+  "query" : "SELECT * FROM retail_cockpit.product_summary",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "f40ef162-0d60-4b62-b64a-353a8988cfe4"
+}

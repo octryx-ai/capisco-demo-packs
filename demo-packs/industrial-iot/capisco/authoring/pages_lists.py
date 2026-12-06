@@ -1,11 +1,13 @@
-"""Layouts of the Alerts, Work orders and Rule quality pages."""
+"""Layouts of the Alert triage, Work orders and Rule quality pages."""
 from __future__ import annotations
 
 import json
 
+import cockpit_sql_ops as ops_sql
 import content_model as model
 from layout_kit import (badge_column, chart, column_config, filterbar, footnote, grid, heading, page, page_link,
-                        query, record, row, select_filter, stat, widget)
+                        query, record, row, select_filter, widget)
+from widget_kit import confusion, sized
 
 SEVERITIES = [("high", "high"), ("medium", "medium"), ("low", "low")]
 SITE_OPTIONS = "SELECT site_id AS value, name AS label FROM industrial.sites ORDER BY site_id"
@@ -67,14 +69,7 @@ def alerts(ds: dict, ids: dict) -> dict:
     }
     selected = {"visibleWhen": "{{selection && selection.alert_id}}"}
     containers = [
-        row("al-head", [heading("al-title", "Alerts", 0, 12, "h1", "BellRing"), bar]),
-        row("al-charts", [
-            chart("al-per-day", "Alerts per day", "per_day", 0, 8, "day", "", "bar", seriesField="severity",
-                  valueField="alerts", stacked="true", xValueType="timestamp", xFormat="date", height="220",
-                  colors="#c2410c,#3b6fb6,#d99a1e"),
-            chart("al-per-rule", "Alerts per rule", "per_rule", 8, 4, "rule_id", "alerts", "bar",
-                  orientation="horizontal", height="220", valueLabels="all"),
-        ]),
+        row("al-head", [heading("al-title", "Alert triage", 0, 12, "h1", "BellRing"), bar]),
         row("al-work", [
             grid("al-grid", "Alerts", "alerts", 0, 8, columns, page_size=15, max_height=640,
                  linkColumns={"asset_name": page_link(ids["Machine 360"], "asset_id", "asset_id")}),
@@ -96,8 +91,15 @@ def alerts(ds: dict, ids: dict) -> dict:
             widget("al-evidence", "jsonviewer", 8, 4, "Evidence", source="selection", field="evidence_json",
                    initialDepth="2", rootLabel="evidence", emptyText="Select an alert in the table"),
         ]),
+        row("al-charts", [
+            chart("al-per-day", "Alerts per day", "per_day", 0, 8, "day", "", "bar", seriesField="severity",
+                  valueField="alerts", stacked="true", xValueType="timestamp", xFormat="date", height="220",
+                  colors="#c2410c,#9db0c4,#ad630e"),
+            chart("al-per-rule", "Alerts per rule", "per_rule", 8, 4, "rule_id", "alerts", "bar",
+                  orientation="horizontal", height="220", valueLabels="all"),
+        ]),
     ]
-    return page("Alerts", containers, queries)
+    return page("Alert triage", containers, queries)
 
 
 def request_approval_action() -> dict:
@@ -143,15 +145,15 @@ def work_orders(ds: dict, ids: dict) -> dict:
                             select_filter("status", "Decision", DECISIONS, default="proposed"),
                             query_filter("kind", "Kind", "kind_options"),
                             query_filter("site", "Site", "site_options")])]),
-        row("wo-kpis", [stat("wo-proposed", "To decide", "decisions", 0, 4, "proposed",
-                             icon="Hourglass"),
-                        stat("wo-approved", "Approved", "decisions", 4, 4, "approved", icon="CircleCheck"),
-                        stat("wo-rejected", "Rejected", "decisions", 8, 4, "rejected", icon="CircleX")]),
+        row("wo-decisions", [record("wo-counts", "", "decisions", 0, 12, [
+            {"field": field, "label": label, "type": "number"}
+            for field, label in (("proposed", "To decide"), ("approved", "Approved"), ("rejected", "Rejected"))
+        ], variant="strip", density="compact")]),
         row("wo-work", [
             grid("wo-grid", "Proposed maintenance", "orders", 0, 8, columns, page_size=15, max_height=640,
                  showActionBar="true", actionButtons=[action],
                  linkColumns={"asset_name": page_link(ids["Machine 360"], "asset_id", "asset_id"),
-                              "alert_id": page_link(ids["Alerts"], "alert", "alert_id")}),
+                              "alert_id": page_link(ids["Alert triage"], "alert", "alert_id")}),
             widget("wo-approvals", "approvalpanel", 8, 4, "Open approvals", refreshSeconds=15, maxItems=10),
             record("wo-selected", "Selected work order", "", 8, 4, [
                 {"field": "work_order_id", "label": "Work order"}, {"field": "status", "label": "Status"},
@@ -174,21 +176,36 @@ def rule_quality(ds: dict, ids: dict) -> dict:
               "SELECT 1 FROM industrial.risk_scores r WHERE r.record_id = f.record_id AND r.failure_mode IS NOT NULL "
               "AND r.risk >= 0.7))::int AS caught FROM industrial.failures f GROUP BY f.failure_type "
               "ORDER BY f.failure_type", "Labelled failures caught by any failure rule (all records)"),
+        query("thresholds", ds["Rule confusion"], ops_sql.THRESHOLDS, "Precision and recall per risk threshold"),
+        query("split_scores", ds["Risk scores"], ops_sql.SPLIT_SCORES, "Risk and label of each record of the split",
+              limit=12000),
     ]
     # One info line: without it a recall near 1 would read as evidence on real machines.
     explanation = "AI4I labels are synthetic and follow the same limits as the rules · flagged = risk at least 0.7"
+    by_threshold = dict(seriesField="threshold_label", stacked="false", yMin="0", yMax="1", yFormat="percent:0",
+                        height="280", xLabelAngle="-20", colors="#c9b08a,#ad630e,#5c3407")
     containers = [
         row("rq-head", [heading("rq-title", "Rule quality", 0, 12, "h1", "Target"),
                         filterbar("rq-filters", [select_filter("split", "Split", [
                             ("holdout", "holdout (last 30%)"), ("calibration", "calibration (first 70%)"),
                             ("all", "all records")], default="holdout") | {"allowAll": False}])]),
+        row("rq-scores", [
+            sized(widget("rq-roc", "roc", 0, 4, "ROC of the failure rules", queryName="split_scores",
+                         labelField="failed", scoreField="risk", positiveValue="1", seriesLabel="Highest failure risk",
+                         maxPoints="200", dataLimit="12000", showSummary="false"), 360),
+            confusion("rq-matrix", "Confusion matrix", "split_scores", 4, "failed", "risk", "0.7", 360) | {"column": 4},
+            chart("rq-caught", "Failures caught", "caught", 8, 4,
+                  "failure_type", "failures,caught", "bar", height="290", valueLabels="all",
+                  colors="#9aa3ad,#ad630e", seriesLabels=json.dumps({"failures": "Failures", "caught": "Caught"})),
+        ]),
         row("rq-charts", [
-            chart("rq-pr", "Precision and recall", "metrics", 0, 7, "rule", "precision,recall", "bar",
-                  yMin="0", yMax="1", yFormat="percent:0", valueLabels="all", height="300", xLabelAngle="-20",
-                  colors="#3b6fb6,#3f8f6b", seriesLabels=json.dumps({"precision": "Precision", "recall": "Recall"})),
-            chart("rq-caught", "Failures caught", "caught", 7, 5,
-                  "failure_type", "failures,caught", "bar", height="300", valueLabels="all",
-                  colors="#9aa3ad,#3f8f6b", seriesLabels=json.dumps({"failures": "Failures", "caught": "Caught"})),
+            chart("rq-pr", "Precision and recall", "metrics", 0, 4, "rule", "precision,recall", "bar",
+                  yMin="0", yMax="1", yFormat="percent:0", valueLabels="all", height="280", xLabelAngle="-20",
+                  colors="#ad630e,#526984", seriesLabels=json.dumps({"precision": "Precision", "recall": "Recall"})),
+            chart("rq-precision", "Precision by threshold", "thresholds", 4, 4, "rule", "", "bar",
+                  valueField="precision", **by_threshold),
+            chart("rq-recall", "Recall by threshold", "thresholds", 8, 4, "rule", "", "bar",
+                  valueField="recall", **by_threshold),
         ]),
         row("rq-table", [grid("rq-grid", "Confusion counts", "metrics", 0, 12, {
             "rule_id": column_config("Rule", width=230), "failure_mode": column_config("Failure mode", width=110),
@@ -208,5 +225,5 @@ def rule_quality(ds: dict, ids: dict) -> dict:
 
 
 def build(ds: dict, ids: dict) -> dict:
-    return {"Alerts": alerts(ds, ids), "Work orders": work_orders(ds, ids), "Rule quality": rule_quality(ds, ids)}
+    return {"Alert triage": alerts(ds, ids), "Work orders": work_orders(ds, ids), "Rule quality": rule_quality(ds, ids)}
 
