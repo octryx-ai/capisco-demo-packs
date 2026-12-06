@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "One row per customer: RFM scores and segment, revenue, orders, returns, refunds and open alerts.",
+  "name" : "Customers",
+  "query" : "SELECT * FROM retail_cockpit.customer_summary",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "12ec7c06-1810-4826-9a04-0937fa8d3b04"
+}

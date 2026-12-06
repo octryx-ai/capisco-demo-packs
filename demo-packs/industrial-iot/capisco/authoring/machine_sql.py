@@ -14,7 +14,8 @@ PICK = f"""SELECT s.asset_id, s.name AS asset_name, s.line_name, s.machine_type,
 FROM {FLEET}.machine_summary s ORDER BY s.current_risk DESC, s.alerts_7d DESC, s.asset_id"""
 
 PROFILE = f"""SELECT s.asset_id, s.name AS asset_name, s.site_name, s.line_name, s.machine_type, s.commissioned_on,
-       s.state_now, s.health_band, round(s.current_risk, 2)::float8 AS current_risk, s.tool_wear_now,
+       s.state_now, s.health_band, round(s.current_risk, 2)::float8 AS current_risk,
+       round(100 * s.current_risk, 0)::float8 AS risk_pct, s.tool_wear_now,
        s.last_record_at, s.last_maintenance_at, s.open_work_orders, s.proposed_work_orders, s.alerts_7d, s.records
 FROM {FLEET}.machine_summary s WHERE s.asset_id = {ASSET}"""
 
@@ -22,17 +23,6 @@ _REFERENCE = ", ".join(
     f"max(machine_value) FILTER (WHERE metric = '{m}') AS {m}, max(type_average) FILTER (WHERE metric = '{m}') "
     f"AS {m}_type, max(fleet_average) FILTER (WHERE metric = '{m}') AS {m}_fleet"
     for m in ("oee", "availability", "mtbf_hours", "mttr_minutes", "breakdowns", "alerts"))
-
-# Daily values for the sparklines; the machine's whole-period figures and its type averages on every row.
-TILES = f"""WITH ref AS (SELECT {_REFERENCE} FROM {FLEET}.machine_reference WHERE asset_id = {ASSET}),
-days AS (
-    SELECT day, run_minutes::float8 / nullif(planned_minutes, 0) AS availability_day,
-           run_minutes::float8 / nullif(planned_minutes, 0) * produced_units / nullif(ideal_units, 0)
-           * good_units / nullif(produced_units, 0) AS oee_day, failures AS failures_day, alerts AS alerts_day,
-           health_index::float8 AS health_day
-    FROM {FLEET}.machine_day WHERE asset_id = {ASSET} AND day > (SELECT as_of_day FROM {FLEET}.clock) - 12
-)
-SELECT d.*, r.* FROM days d CROSS JOIN ref r ORDER BY d.day"""
 
 _FACTORS = ("(SELECT string_agg((x->>'feature') || ' ' || round((x->>'value')::numeric, 1) || ' (limit ' "
             "|| round((x->>'limit')::numeric, 1) || ')', '; ') FROM jsonb_array_elements(r.peak_factors) x "
@@ -101,6 +91,11 @@ WHERE t.asset_id = {ASSET} ORDER BY t.started_at"""
 
 SERIES = f"""SELECT event_time, temp_delta_k, torque_nm, speed_rpm, power_w, tool_wear_min
 FROM industrial.asset_features WHERE asset_id = {ASSET} ORDER BY event_time"""
+
+SENSOR_BANDS = f"""SELECT event_time, temp_delta_k AS "Temperature delta · K", speed_rpm AS "Speed · rpm",
+       torque_nm AS "Torque · Nm", power_w AS "Power · W", tool_wear_min AS "Tool wear · min"
+FROM ({SERIES}) measurements ORDER BY event_time"""
+
 
 FAILURE_MARKS = f"""SELECT f.event_time, f.failure_type AS mode, 'critical' AS tone
 FROM industrial.failures f WHERE f.asset_id = {ASSET} ORDER BY f.event_time"""

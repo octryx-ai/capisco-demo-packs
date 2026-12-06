@@ -1,0 +1,57 @@
+# Data sources of the retail-intelligence pack; nothing listed here is bundled with the repository.
+# Scripts refuse an external dataset until license_status is verified, and refuse a file whose sha256 differs.
+datasets:
+  - id: online-retail-ii
+    name: Online Retail II
+    role: >-
+      invoice lines of a UK-based online gift wholesaler, December 2009 to December 2011 (invoice, stock code,
+      description, quantity, time, price, customer id, country); cancellations start with C
+    source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+    download: https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip
+    license_expected: CC BY 4.0
+    license_status: verified
+    license_evidence:
+      statement: 'UCI dataset page: "Creative Commons Attribution 4.0 International (CC BY 4.0)"'
+      url: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+      checked_on: 2026-12-05
+      checked_by: owner
+    attribution: >-
+      Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository.
+      https://doi.org/10.24432/C5CG6D. CC BY 4.0.
+    redistribution: disabled
+    acquisition: external_download
+    synthetic: false
+    retrieved: "2026-12-05T17:14:48Z"
+    file_name: online_retail_II.xlsx
+    sha256: bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980
+    archive_sha256: 572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb
+    rows: 1067371
+    # The file stays where the owner downloaded it; ONLINE_RETAIL_XLSX overrides the default location.
+    # A relative default is resolved against the repository root.
+    local_path_env: ONLINE_RETAIL_XLSX
+    local_path_default: data/external/online-retail-ii/online_retail_II.xlsx
+    boundaries:
+      - The customer ids are the dataset's own numbers; the pack adds no name, address or other personal detail.
+      - The dataset has no product categories, warehouses, stock, campaigns or refund decisions; all of them are
+        added by this pack (declared rules or seeded synthetic data) and marked as such.
+      - Its two sheets overlap on 1-9 December 2010; rule sheet-overlap/v1 reads those days once.
+
+  - id: retail-synthetic
+    name: Synthetic retail operations
+    role: >-
+      warehouses, suppliers, weekly stock levels and replenishment orders, marketing campaigns, customer care staff,
+      refund requests and decisions, and the fallback invoice lines
+    source: pipelines/generate.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
+    seed: 42
+    target: data/
+    boundaries:
+      - Warehouse, supplier and staff names come from a syllable generator and name no real place, company or person.
+      - Stock levels are simulated around the real units sold; the simulation never removes or adds a sale.
+      - Campaigns are invented; their windows are compared with real revenue, so any uplift is not a campaign effect.
+      - Refund requests follow the declared rule refund-per-cancellation/v1; reasons, channels and decisions are seeded.
+      - Fallback invoice lines (source 'synthetic') are used only when the workbook is absent.

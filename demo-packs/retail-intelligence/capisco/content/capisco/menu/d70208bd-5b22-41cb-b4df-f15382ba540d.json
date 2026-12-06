@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Commerce",
+  "external" : null,
+  "icon" : "Library",
+  "parentUuid" : "9e4fc4e6-9575-4585-a63e-52b9a00d72be",
+  "path" : "/appbuilder/4b3119a4-b8c7-4a06-a307-0f9102202e32/view",
+  "position" : 20,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Product catalogue",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "d70208bd-5b22-41cb-b4df-f15382ba540d",
+  "visible" : true
+}

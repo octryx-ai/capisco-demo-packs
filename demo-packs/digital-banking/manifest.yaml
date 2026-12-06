@@ -1,0 +1,53 @@
+id: digital-banking
+version: 0.1.0
+name: Digital Banking
+status: active
+description: >
+  A fictional bank whose live data and actions come from external services: a mock core-banking Ledger API and a
+  mock Risk check API, both with their own OpenAPI documents, API keys, rate limits, simulated latency and fault
+  injection. Capisco reaches them through service connections and REST connectors imported from the OpenAPI
+  documents; pages read them live, workflows call them (risk check, four-eyes release, idempotent payment,
+  card freeze), and a synthetic 91-day history in PostgreSQL feeds the cockpit charts.
+datasets:
+  - id: bank-synthetic
+    source: bankworld/world.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
+    seed: 42
+profiles:
+  quickstart: {customers: 240}
+  standard: {customers: 2400}
+components:
+  datasets: datasets/sources.yaml
+  services:
+    - services/ledger_api.py
+    - services/risk_api.py
+    - services/mockkit.py
+    - services/mocks.py
+    - services/openapi/ledger-api.yaml
+    - services/openapi/risk-api.yaml
+  pipelines:
+    - bankworld/world.py
+    - bankworld/incidents.py
+    - bankworld/risk_rules.py
+    - pipelines/schema.sql
+    - pipelines/generate.py
+    - pipelines/load.py
+    - pipelines/cockpit.sql
+  dashboards:
+    - capisco/authoring/page_operations.py
+    - capisco/authoring/page_cockpit.py
+    - capisco/authoring/page_customer.py
+    - capisco/authoring/page_calls.py
+  workflows:
+    - capisco/authoring/workflows.py
+  capisco:
+    - capisco/README.md
+    - capisco/install.py
+    - capisco/connectors.py
+    - capisco/digital-banking.zip
+    - capisco/content/capisco/manifest.json
+  tests: tests/

@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Simulated purchase orders per hub, product and supplier.",
+  "name" : "Replenishment orders",
+  "query" : "SELECT r.*, s.name AS supplier_name FROM retail.replenishment_orders r JOIN retail.suppliers s\nUSING (supplier_id)",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "c1efcef6-eb12-4d63-9582-2423fe7789df"
+}

@@ -1,0 +1,56 @@
+# Versioned rules of the retail-intelligence pack, evaluated by rules/evaluate.py over schema retail_cockpit.
+# Each rule runs once per weekly evaluation moment (now, now - 7 d, ...); hits of one rule on one subject in
+# consecutive weeks fold into one alert. An alert is open while its rule still hits at "now".
+ruleset: retail-intelligence-demo
+version: 1.0.0
+evaluation:
+  every_days: 7
+  steps: 26
+
+rules:
+  - id: RTL-RETURN-RATE-SPIKE
+    version: 1.0.0
+    title: Return rate of a product far above its own baseline
+    subject: product
+    severity: medium
+    params:
+      window_weeks: 4          # the recent window, in weeks up to the evaluation moment
+      baseline_weeks: 52       # the 52 weeks before the window
+      min_units_sold: 50       # in the window
+      min_return_lines: 3      # in the window
+      min_ratio: 2.0           # window rate at least this multiple of the baseline rate ...
+      min_gap_points: 5.0      # ... and at least this many percentage points above it
+      high_ratio: 4.0          # severity high from this multiple on
+
+  - id: RTL-CHURN-HIGH-VALUE
+    version: 1.0.0
+    title: High-value customer overdue for an order
+    subject: customer
+    severity: medium
+    params:
+      min_orders: 3            # orders before the evaluation moment
+      value_percentile: 0.8    # revenue of the last 365 days in the top 20% of customers with revenue
+      high_percentile: 0.95    # severity high for the top 5%
+      min_days: 60             # never overdue before this many days without an order
+      gap_factor: 2.5          # overdue = more days than this multiple of the customer's median order gap
+
+  - id: RTL-STOCKOUT
+    version: 1.0.0
+    title: Best seller out of stock at a hub
+    subject: product
+    severity: medium
+    params:
+      min_stockout_days: 2     # days without stock in the week of the evaluation moment, summed over hubs
+      high_stockout_days: 5    # severity high from here, or when two or more hubs are out
+
+  - id: RTL-REFUND-REPEAT
+    version: 1.0.0
+    title: Customer with repeated or large refund requests
+    subject: customer
+    severity: medium
+    params:
+      window_days: 28
+      min_requests: 3          # refund requests in the window, or ...
+      min_amount: 200          # ... refunds of at least this amount ...
+      min_share: 0.4           # ... that are at least this share of the customer's goods revenue in the window
+      high_requests: 5

@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "One row per sale invoice with goods revenue, units, customer and country.",
+  "name" : "Orders",
+  "query" : "SELECT * FROM retail_cockpit.orders",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "1b639546-82fb-491e-aab2-d655e88c0d3e"
+}

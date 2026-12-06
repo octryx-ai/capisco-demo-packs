@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Role that may only change status and approver of retail.refund_requests",
+  "name" : "RETAIL_WRITER_USER",
+  "secret" : false
+}

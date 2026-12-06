@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Commerce",
+  "external" : null,
+  "icon" : "Store",
+  "parentUuid" : null,
+  "path" : null,
+  "position" : 10,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Merchandising",
+  "translation_key" : null,
+  "type" : "section",
+  "uuid" : "9e4fc4e6-9575-4585-a63e-52b9a00d72be",
+  "visible" : true
+}

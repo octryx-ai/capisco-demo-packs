@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Commerce",
+  "external" : null,
+  "icon" : "Contact",
+  "parentUuid" : "9e4fc4e6-9575-4585-a63e-52b9a00d72be",
+  "path" : "/appbuilder/7f7b046e-fe22-4b2d-a5b1-7a488d7b49bc/view",
+  "position" : 30,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Customer 360",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "d8789eb5-32da-476c-8f5f-50bac7b64e2e",
+  "visible" : true
+}

@@ -4,6 +4,16 @@ from __future__ import annotations
 import json
 
 INK_MUTED = "#55606e"
+SLATE = "#344156"
+AMBER = "#ad630e"
+# Page theme of every page: amber accent, slate ink and an amber/slate chart palette. Capisco applies page themes to
+# the canvas only (the shell header and navigation follow the instance design).
+CONTROL_ROOM_THEME = {
+    "primaryColor": AMBER, "chartPalette": "#ad630e,#526984,#267865,#9b493c,#79619d,#7b8795",
+    "pageBackground": "#e9edf0", "surfaceColor": "#fbfcfd", "surfaceSunken": "#eef1f4",
+    "textColor": "#273447", "headingColor": "#202c3b", "borderColor": "#cdd5de", "borderRadius": "4px",
+    "timelineColor": AMBER, "plannedColor": "#526984",
+}
 TONES = {"high": ("#fde6d8", "#9a3412"), "elevated": ("#fdf0d5", "#7a4a05"), "normal": ("#dff3e8", "#14532d"),
          "medium": ("#fdf0d5", "#7a4a05"), "low": ("#e6edf7", "#26497f"),
          "proposed": ("#e6edf7", "#26497f"), "approved": ("#dff3e8", "#14532d"), "rejected": ("#fde2e1", "#8f1d1b"),
@@ -19,7 +29,8 @@ def as_json(value) -> str:
 
 def page(title: str, containers: list, queries: list, **settings) -> dict:
     """A page that uses the full width of the window (no canvas maximum width)."""
-    return {"version": 1, "settings": {"title": title, **settings},
+    return {"version": 1, "settings": {"title": title, "presentationPreset": "workbench",
+                                     "themeTokens": as_json(CONTROL_ROOM_THEME), **settings},
             "containers": containers, "queries": queries}
 
 

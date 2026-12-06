@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Simulated weekly stock per hub and best-selling product.",
+  "name" : "Stock levels",
+  "query" : "SELECT s.*, w.name AS warehouse_name FROM retail.stock_levels s JOIN retail.warehouses w\nUSING (warehouse_id)",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "f8566371-828d-46bc-8db7-55dfa40b17e9"
+}

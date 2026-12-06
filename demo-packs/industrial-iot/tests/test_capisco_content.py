@@ -155,8 +155,8 @@ def test_page_queries_read_only_existing_tables_and_views():
         for q in layout["queries"]:
             for schema, relation in re.findall(r"\b(industrial_cockpit|industrial)\.(\w+)", q["sql"]):
                 assert relation in known[schema], (name, q["name"], f"{schema}.{relation}")
-    cockpit_sql = " ".join(q["sql"] for q in layouts()["Plant cockpit"]["queries"])
-    assert "industrial_cockpit.machine_day" in cockpit_sql
+    control_room = " ".join(q["sql"] for q in layouts()["Control room"]["queries"])
+    assert "industrial_cockpit.machine_day" in control_room
 
 
 def test_widgets_name_existing_queries():
@@ -171,7 +171,7 @@ def test_widgets_name_existing_queries():
 
 def test_section_tabs_hold_their_widgets_and_load_lazily():
     """Every widget sits on an existing tab; queries shown only on a non-default tab wait until that tab opens."""
-    for name in ("Plant cockpit", "Machine 360"):
+    for name in ("Reliability analysis", "Machine 360"):
         layout = layouts()[name]
         tabbed = [c for c in layout["containers"] if c.get("sectionTabs")]
         assert len(tabbed) == 1, name
@@ -190,9 +190,12 @@ def test_section_tabs_hold_their_widgets_and_load_lazily():
                 assert q["loadOnFirstUse"] is True and q["runOnLoad"] is False, (name, q["name"])
             elif places:
                 assert not q.get("loadOnFirstUse") and q.get("runOnLoad", True), (name, q["name"])
-    labels = [t["label"] for c in layouts()["Plant cockpit"]["containers"] if c.get("sectionTabs")
+    labels = [t["label"] for c in layouts()["Reliability analysis"]["containers"] if c.get("sectionTabs")
               for t in json.loads(c["sectionTabs"])]
-    assert labels == ["Cockpit", "Health", "Failures", "Rule quality", "Maintenance", "Segments"]
+    assert labels == ["Health", "Failures", "Segments"]
+    # The other pages have no tabs: the control room is a wall, the rest are single views.
+    tabbed_pages = {name for name, layout in layouts().items() if any(c.get("sectionTabs") for c in layout["containers"])}
+    assert tabbed_pages == {"Reliability analysis", "Machine 360"}
 
 
 def test_machine_links_open_machine_360():
@@ -214,5 +217,86 @@ def test_menu_order_and_start_page():
     items = sorted((m for m in documents("menu") if m["type"] == "item"), key=lambda m: m["position"])
     assert [m["title"] for m in items] == model.PAGES
     assert all(m["path"] == f"/appbuilder/{uuids[m['title']]}/view" for m in items)
+    assert [m["icon"] for m in items] == [model.PAGE_ICONS[name] for name in model.PAGES]
     application = documents("applications")[0]
     assert application["start_path"] == f"/appbuilder/{uuids[model.START_PAGE]}/view"
+
+
+def test_renamed_pages_keep_their_uuid():
+    """Pages of pack 0.1 travel under their new names with the old uuid, so an update renames them in place."""
+    uuids = {p["name"]: p["uuid"] for p in documents("pages")}
+    assert set(model.RENAMED_PAGES.values()) <= set(model.PAGES)
+    assert not set(model.RENAMED_PAGES) & set(uuids)
+    pack_0_1 = {"Plant cockpit": "10ea36d2-17bd-436d-b41c-128d7b3d42b9",
+                "Plant overview": "8e3bc63c-15e6-4196-aaf2-e5b1ef18ce23",
+                "Alerts": "8d2e650e-043f-4e70-9556-e219c82e8457"}
+    assert {old: uuids[new] for old, new in model.RENAMED_PAGES.items()} == pack_0_1
+
+
+def kinds(name: str) -> dict:
+    """Widget type -> widgets of that type on the page."""
+    found: dict = {}
+    for item in widgets(layouts()[name]):
+        found.setdefault(item["type"], []).append(item)
+    return found
+
+
+def test_control_room_is_a_wall_of_instruments():
+    layout = layouts()["Control room"]
+    settings = layout["settings"]
+    assert settings["crossFilter"] == "on"
+    strip = settings["pageFilters"]
+    assert [f["name"] for f in strip["filters"]] == ["site", "line", "type", "period"]
+    assert strip["live"]["name"] == "live" and strip["live"]["defaultValue"] == "off"
+    found = kinds("Control room")
+    assert {"partition", "gauge", "bullet", "statetimeline"} <= set(found)
+    assert not {"bignumber", "stat", "recordsummary"} & set(found)
+    [hierarchy] = found["partition"]
+    assert hierarchy["properties"]["levelFields"] == "site_name,line_label,asset_id"
+    assert hierarchy["columnRowSpan"] == 2
+    live = [q for q in layout["queries"] if q.get("refreshFrom") == "live"]
+    assert {q["name"] for q in live} >= {"fleet_health", "health_targets", "states"}
+    assert all("${filter.cf.asset_id}" in q["sql"] for q in live)
+    # The hidden bar only declares the cross-filter for the static page check.
+    [declared] = [w for w in found["filterbar"]]
+    assert declared["properties"]["visibleWhen"] == "{{ false }}"
+    assert [f["name"] for f in json.loads(declared["properties"]["filters"])] == ["cf.asset_id"]
+
+
+def test_asset_graph_shows_icons_flags_status_and_links():
+    [graph] = kinds("Sites and lines")["graph"]
+    props = graph["properties"]
+    assert props["nodeIcons"] == "true" and props["badgeKind"] == "flag"
+    assert set(json.loads(props["typeIcons"])) == {"Site", "Line", "Milling", "Turning", "Drilling"}
+    assert props["targetHighlightField"] == "state_now" and props["edgeColorField"] == "state_now"
+    [action] = json.loads(props["nodeActions"])
+    uuids = {p["name"]: p["uuid"] for p in documents("pages")}
+    assert action["link"]["pageId"] == uuids["Machine 360"]
+    assert {"geomap", "tree", "aggrid"} <= set(kinds("Sites and lines"))
+
+
+def test_each_page_has_its_own_signature_widgets():
+    expected = {"Control room": {"partition", "gauge", "bullet", "statetimeline"},
+                "Sites and lines": {"geomap", "tree", "graph"},
+                "Machine 360": {"keyvalue", "recordtimeline", "radar", "gauge", "horizon"},
+                "Maintenance plan": {"gantt"},
+                "Reliability analysis": {"horizon", "waterfall", "parcoords", "sankey"},
+                "Alert triage": {"jsonviewer"},
+                "Work orders": {"approvalpanel"},
+                "Rule quality": {"roc", "confusion"}}
+    for name, types in expected.items():
+        assert types <= set(kinds(name)), name
+
+
+def test_every_button_runs_a_workflow():
+    for name, layout in layouts().items():
+        for item in widgets(layout):
+            assert item["type"] not in ("button", "buttongroup", "formbuilder"), (name, item["id"])
+            for action in json.loads(item["properties"].get("actionButtons") or "[]"):
+                assert action["actionType"] == "workflow" and action["workflow"] == model.WORKFLOW_NAME, name
+
+
+def test_workspace_has_its_own_colour_and_icon():
+    [workspace] = documents("workspaces")
+    assert workspace["color"] == model.WORKSPACE["color"] == "#ad630e"
+    assert workspace["icon"] == model.WORKSPACE["icon"] == "RadioTower"

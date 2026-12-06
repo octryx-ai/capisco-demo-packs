@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Units sold and returned, revenue, orders and customers per product and week.",
+  "name" : "Product weeks",
+  "query" : "SELECT * FROM retail_cockpit.product_week",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "55093dac-beb6-48cf-90f0-94f4d33625a8"
+}

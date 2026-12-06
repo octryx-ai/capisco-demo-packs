@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Banking Operations",
+  "external" : null,
+  "icon" : "UserRound",
+  "parentUuid" : "33558fd5-d41f-4e69-926a-db09ddd108e1",
+  "path" : "/appbuilder/71fab0fd-ce5f-45fe-a84a-93f17a3d2993/view",
+  "position" : 30,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Customer 360",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "9d3699df-1771-4372-b953-4ffa74e4e791",
+  "visible" : true
+}

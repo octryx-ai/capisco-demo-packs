@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Active customers and revenue per first-order month and month of activity.",
+  "name" : "Cohorts",
+  "query" : "SELECT * FROM retail_cockpit.cohort_activity",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "3a726e8b-7992-4d9c-ac6f-5974e949021a"
+}

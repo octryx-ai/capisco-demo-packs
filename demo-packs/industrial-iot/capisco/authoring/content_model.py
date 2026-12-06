@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 WORKSPACE = {"key": "industrial-intelligence", "name": "Industrial Intelligence",
-             "description": "Machine health, alerts and maintenance decisions of the fictional demo plant",
-             "icon": "Factory", "color": "#0e7490", "sortOrder": 40}
-APPLICATION = {"name": "Plant Operations", "slug": "plant-operations", "icon": "Gauge", "color": "#0e7490",
-               "description": "Machine risk, sensor trends, alerts, work order approvals and rule quality",
+             "description": "Control room for machine health, site operations and maintenance decisions",
+             "icon": "RadioTower", "color": "#ad630e", "sortOrder": 40}
+APPLICATION = {"name": "Plant Operations", "slug": "plant-operations", "icon": "Gauge", "color": "#344156",
+               "description": "Control room, site map, equipment sheets, maintenance plan, alert triage and approvals",
                "type": "BUILDER", "active": True, "sortOrder": 10}
-MENU_SECTION = "Plant Operations"
+MENU_SECTION = "Plant operations"
 
 # Connection values travel as ${...} references; each installation sets them as Capisco environment variables.
 ENVIRONMENT = {
@@ -26,10 +26,16 @@ DATA_SOURCES = {
 }
 
 WORKFLOW_NAME = "Approve work order"
-# Menu order. Machine 360 replaced Asset detail, which install and authoring remove where it still exists.
-PAGES = ["Plant cockpit", "Machine 360", "Plant overview", "Alerts", "Work orders", "Rule quality"]
+# Menu order with the menu icon of each page. Machine 360 replaced Asset detail, which install and authoring remove
+# where it still exists.
+PAGE_ICONS = {"Control room": "RadioTower", "Sites and lines": "Map", "Machine 360": "Cpu",
+              "Maintenance plan": "CalendarRange", "Reliability analysis": "Microscope", "Alert triage": "BellRing",
+              "Work orders": "ClipboardCheck", "Rule quality": "Target"}
+PAGES = list(PAGE_ICONS)
+# Pages of pack 0.1 that keep their uuid under a new name (authoring renames them; the import does it by uuid).
+RENAMED_PAGES = {"Plant cockpit": "Control room", "Plant overview": "Sites and lines", "Alerts": "Alert triage"}
 RETIRED_PAGES = ["Asset detail"]
-START_PAGE = "Plant cockpit"
+START_PAGE = "Control room"
 
 # Current risk is the highest rule risk on each machine's latest record; the demo data ends in January 2026.
 ASSET_HEALTH_SQL = """WITH last_record AS (

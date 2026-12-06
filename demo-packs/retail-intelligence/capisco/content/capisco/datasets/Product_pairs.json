@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Products bought together in the last 365 days with support, confidence and lift.",
+  "name" : "Product pairs",
+  "query" : "SELECT * FROM retail_cockpit.product_pairs",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "402f3cba-22e4-4297-847c-320696846ce2"
+}

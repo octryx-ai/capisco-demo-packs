@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Bank history (demo)",
+  "description" : "Card freezes and unfreezes with reason and channel.",
+  "name" : "Card events",
+  "query" : "SELECT * FROM banking_cockpit.card_event_log",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "8f126ac5-657f-4f9d-8872-55c83034cabc"
+}

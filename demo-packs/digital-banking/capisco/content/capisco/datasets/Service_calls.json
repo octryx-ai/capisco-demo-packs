@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Bank history (demo)",
+  "description" : "The integration gateway's calls to the Ledger and Risk check APIs.",
+  "name" : "Service calls",
+  "query" : "SELECT * FROM banking_cockpit.call_log",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "d9925565-26d8-4d5f-90f3-12bb3c7310da"
+}

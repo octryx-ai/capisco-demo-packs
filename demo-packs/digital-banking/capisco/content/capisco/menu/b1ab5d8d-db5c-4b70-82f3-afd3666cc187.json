@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Banking Operations",
+  "external" : null,
+  "icon" : "Network",
+  "parentUuid" : "33558fd5-d41f-4e69-926a-db09ddd108e1",
+  "path" : "/appbuilder/395d77d3-6f1e-40a5-850e-5f2818479e31/view",
+  "position" : 10,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Service map",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "b1ab5d8d-db5c-4b70-82f3-afd3666cc187",
+  "visible" : true
+}

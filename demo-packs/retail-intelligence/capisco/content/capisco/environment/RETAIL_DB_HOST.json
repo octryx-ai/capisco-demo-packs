@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Host of the demo PostgreSQL as Capisco sees it",
+  "name" : "RETAIL_DB_HOST",
+  "secret" : false
+}

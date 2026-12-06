@@ -1,21 +1,24 @@
 # Industrial Intelligence demo pack
 
-An operations cockpit for a fictional plant, built on [Capisco](https://github.com/octryx-ai/capisco) with one
-install command. It shows what Capisco does with real-looking industrial data: a six-tab plant cockpit, a
-Machine 360 page, alert and work-order pages, and an approval workflow that writes a decision back to the
-database through a role that may change nothing else.
+A plant control room for a fictional manufacturer, built on [Capisco](https://github.com/octryx-ai/capisco) with one
+install command. It shows what Capisco does with real-looking industrial data: a control room wall with the plant
+hierarchy as navigation, a site map with a line and asset network, Machine 360 equipment sheets, a maintenance plan on
+a gantt, a reliability report, alert triage, and an approval workflow that writes a decision back to the database
+through a role that may change nothing else.
 
-Status: **ready** (pack 0.1.1). Needs [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
+Status: **ready** (pack 0.2.0). Needs [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
 
-![Plant cockpit](docs/screenshots/01-cockpit.webp)
+![Control room: plant hierarchy, healthy hours gauge, OEE bullets and the state timeline of every machine](docs/screenshots/01-control-room.webp)
 
 | | |
 |---|---|
-| ![Health](docs/screenshots/02-health.webp) | ![Failures](docs/screenshots/03-failures.webp) |
-| ![Machine 360](docs/screenshots/07-m360-overview.webp) | ![Sensors and risk](docs/screenshots/08-m360-sensors.webp) |
+| ![Sites and lines: site map, plant tree and the line and asset network](docs/screenshots/10-sites-lines.webp) | ![Machine 360 equipment sheet: details, sensor profile, risk gauge and milestones](docs/screenshots/07-m360-overview.webp) |
+| ![Maintenance plan: open work per machine on a gantt, backlog and decisions](docs/screenshots/05-maintenance.webp) | ![Reliability analysis: OEE losses, risk distribution and the health index of every machine](docs/screenshots/02-health.webp) |
 
-More screenshots: [rule quality](docs/screenshots/04-rules.webp), [maintenance](docs/screenshots/05-maintenance.webp),
-[segments](docs/screenshots/06-segments.webp), [Machine 360 work orders](docs/screenshots/09-m360-work.webp).
+More screenshots: [failures](docs/screenshots/03-failures.webp), [segments](docs/screenshots/06-segments.webp),
+[rule quality](docs/screenshots/04-rules.webp), [Machine 360 sensors](docs/screenshots/08-m360-sensors.webp),
+[Machine 360 work orders](docs/screenshots/09-m360-work.webp), [alert triage](docs/screenshots/11-alert-triage.webp),
+[work orders](docs/screenshots/12-work-orders.webp).
 
 ## Where the data comes from
 
@@ -71,7 +74,7 @@ You need Docker, Python 3.9+, `make`, and a running Capisco (Java 21, Node.js 22
    The installer creates two database roles (`capisco_reader`: read-only; `capisco_wo_writer`: may change only
    the status and approver of a work order), imports the workspace **Industrial Intelligence**, sets the data
    source credentials, activates the workflow and checks every page.
-6. **Open Capisco**, choose the workspace **Industrial Intelligence**, and start with **Plant cockpit**.
+6. **Open Capisco**, choose the workspace **Industrial Intelligence**, and start with the **Control room**.
 
 Remove it again with `make capisco-uninstall PYTHON=python` (add `DROP_ROLES=1` to drop the roles) and
 `make down VOLUMES=1`. More on the Capisco side: [capisco/README.md](capisco/README.md).
@@ -100,9 +103,9 @@ Remove it again with `make capisco-uninstall PYTHON=python` (add `DROP_ROLES=1` 
 | `pipelines/features.sql` | Per-record values, 24-hour rolling statistics, z-score anomaly flags → `asset_features` |
 | `rules/rules.yaml`, `rules/evaluate.py` | Versioned rules, risk scores, alerts, proposed work orders, precision and recall |
 | `pipelines/operations.py` | After the rules: decisions on rule-made work orders, downtime events, hourly production |
-| `pipelines/cockpit_*.sql`, `pipelines/machine_360.sql` | KPI, cockpit and Machine 360 views in schema `industrial_cockpit`; `cockpit_machine_day.sql` holds `machine_day`, the filterable per machine and day facts of the Capisco cockpit |
+| `pipelines/cockpit_*.sql`, `pipelines/machine_360.sql` | KPI, cockpit and Machine 360 views in schema `industrial_cockpit`; `cockpit_machine_day.sql` holds `machine_day`, the filterable per machine and day facts of the Capisco pages |
 | `replay/replay.py` | Re-emits measurements in event-time order into `measurements_stream` |
-| `capisco/` | Capisco content: "Industrial Intelligence" workspace, Plant cockpit, Machine 360 and four detail pages, approval workflow, installer ([capisco/README.md](capisco/README.md)) |
+| `capisco/` | Capisco content: "Industrial Intelligence" workspace with eight pages (Control room, Sites and lines, Machine 360, Maintenance plan, Reliability analysis, Alert triage, Work orders, Rule quality), approval workflow, installer ([capisco/README.md](capisco/README.md)) |
 | `tests/` | pytest suite and `validation.sql` |
 
 ### Run the quickstart
@@ -320,14 +323,14 @@ AI4I quickstart (seed 42):
   and 73.6 h (H).
 - Funnel: 1,575 rule hits → 925 alerts → 404 proposed → 247 approved → 243 done.
 
-### Plant cockpit views
+### Cockpit views (schema `industrial_cockpit`)
 
 Run `make cockpit` to (re)create all views; each run drops and recreates the views but keeps the schema
 and its grants. "Now" is the last record (view `clock`), and days are UTC dates.
 
-| Tab | Views |
+| Group | Views |
 |---|---|
-| Cockpit | `daily_activity` (measurements, records, rule hits, alerts, failures, work orders, downtime, OEE per day), `week_over_week` (last 7 days vs the same weekday a week earlier), `week_over_week_totals`, `failure_flow` (sankey site → line → machine type → failure mode), `alerts_weekday_hour` (7 × 24 grid) |
+| Activity | `daily_activity` (measurements, records, rule hits, alerts, failures, work orders, downtime, OEE per day), `week_over_week` (last 7 days vs the same weekday a week earlier), `week_over_week_totals`, `failure_flow` (sankey site → line → machine type → failure mode), `alerts_weekday_hour` (7 × 24 grid) |
 | Health | `risk_treemap` (site/line/machine nodes with parent, size and current risk), `health_heatmap` (machine × day health index = 100 × (1 − failure-rule risk) × availability), `machine_state_timeline` (normal/elevated/high/down intervals per machine, hourly), `risk_histogram` (records per 0.1 risk bucket and rule), `record_risk` |
 | Failures | `failure_mode_matrix` (machine type × mode, per 1,000 records), `torque_speed_sample` (all failed records plus ~1,000 others), `tool_wear_at_failure`, `downtime_by_reason_day` |
 | Rule quality | `rule_confusion` (tp/fp/fn/tn, precision, recall per rule, split and threshold 0.5/0.7/0.9; at 0.7 equal to `rule_metrics`) |

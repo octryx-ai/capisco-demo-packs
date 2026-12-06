@@ -1,8 +1,10 @@
-"""SQL of the Plant cockpit page queries: the header filters (site, line, machine type, period) apply everywhere.
+"""SQL of the Control room, Reliability analysis and Maintenance plan queries: site, line, machine type and period
 
 "Now" is the last record of the demo data (industrial_cockpit.clock); the period counts whole UTC days back from it.
 """
 from __future__ import annotations
+
+import re
 
 FLEET = "industrial_cockpit"
 AS_OF_DAY = f"(SELECT as_of_day FROM {FLEET}.clock)"
@@ -19,6 +21,15 @@ def scope(alias: str = "") -> str:
     p = f"{alias}." if alias else ""
     return " AND ".join(f"('${{filter.{name}}}' = '' OR {p}{column} = '${{filter.{name}}}')"
                         for name, column in (("site", "site_id"), ("line", "line_id"), ("type", "machine_type")))
+
+
+_TYPE_CLAUSE = re.compile(r"\('\$\{filter\.type\}' = '' OR (\w+\.)?machine_type = '\$\{filter\.type\}'\)")
+
+
+def with_machine_pick(sql: str) -> str:
+    """Adds the control room's cross-filter (a machine clicked in the plant hierarchy) to every scope() of `sql`."""
+    return _TYPE_CLAUSE.sub(lambda m: m.group(0) + " AND ('${filter.cf.asset_id}' = '' OR "
+                            + (m.group(1) or "") + "asset_id = '${filter.cf.asset_id}')", sql)
 
 
 def in_period(day_expr: str) -> str:
@@ -74,47 +85,33 @@ PERIOD_SUMMARY = f"""SELECT min(day) AS period_from, max(day) AS period_to, coun
        round((100 * {availability()})::numeric, 1)::float8 AS availability_pct
 FROM ({PERIOD_DAYS}) d"""
 
-# Pending decisions at a moment T: rule-made orders created before T and not decided before T.
-PENDING_AT = ("(SELECT count(*) FROM industrial.work_orders w JOIN {machines} m USING (asset_id) "
-              "LEFT JOIN industrial.work_order_decisions dec USING (work_order_id) "
-              "WHERE w.origin = 'rule' AND w.created_at < {t} AND {scope} "
-              "AND ((dec.decided_at IS NULL AND w.status = 'proposed') OR dec.decided_at >= {t}))")
-OPEN_ALERTS_AT = ("(SELECT count(*) FROM industrial.alerts al JOIN {machines} m USING (asset_id) "
-                  "WHERE al.status = 'open' AND al.first_seen < {t} AND {scope})")
+PERFORMANCE_TREND = f"""SELECT day, {availability()} AS availability_day, {oee()} AS oee_day
+FROM ({SCOPED_DAYS}) d WHERE day > {AS_OF_DAY} - 12 GROUP BY day ORDER BY day"""
 
+# Display targets of the control room, not rule thresholds or changes to the simulated plant: (watch, goal) per part
+# of OEE over the last 7 days.
+OEE_TARGETS = (("Availability", "sum(run_minutes)::float8 / nullif(sum(planned_minutes), 0)", 0.90, 0.95),
+               ("Performance", "sum(produced_units)::float8 / nullif(sum(ideal_units), 0)", 0.85, 0.92),
+               ("Quality", "sum(good_units)::float8 / nullif(sum(produced_units), 0)", 0.95, 0.98),
+               ("OEE", oee(), 0.75, 0.85))
+_OBSERVED = ", ".join(f"{expr} AS v{i}" for i, (_, expr, _, _) in enumerate(OEE_TARGETS))
+_TARGET_ROWS = ",\n    ".join(f"({i + 1}, '{label}', v{i}, {watch}, {goal}, 1.0)"
+                              for i, (label, _, watch, goal) in enumerate(OEE_TARGETS))
+HEALTH_TARGETS = f"""WITH observed AS (SELECT {_OBSERVED}
+    FROM ({SCOPED_DAYS}) d WHERE {THIS_WEEK})
+SELECT v.* FROM observed CROSS JOIN LATERAL (VALUES
+    {_TARGET_ROWS}
+) AS v(position, metric, actual, watch, goal, ceiling)
+WHERE actual IS NOT NULL ORDER BY position"""
 
-def _at(template: str, moment: str) -> str:
-    return template.format(machines=MACHINES, t=moment, scope=scope("m"))
-
-
-# One row per day of the last two weeks: daily values for the sparklines, week figures repeated on every row.
-KPI_DAYS = f"""WITH days AS ({SCOPED_DAYS}),
-daily AS (
-    SELECT day, {availability()} AS availability_day, {oee()} AS oee_day, sum(failures)::int AS failures_day,
-           {mtbf()} AS mtbf_day
-    FROM days GROUP BY day
-),
-weeks AS (
-    SELECT {availability(THIS_WEEK)} AS availability_7d, {availability(LAST_WEEK)} AS availability_prev_7d,
-           {oee(THIS_WEEK)} AS oee_7d, {oee(LAST_WEEK)} AS oee_prev_7d,
-           {mtbf(THIS_WEEK)} AS mtbf_7d, {mtbf(LAST_WEEK)} AS mtbf_prev_7d,
-           sum(failures) FILTER (WHERE {THIS_WEEK})::int AS failures_7d,
-           sum(failures) FILTER (WHERE {LAST_WEEK})::int AS failures_prev_7d
-    FROM days
-),
-states AS (
-    SELECT {_at(OPEN_ALERTS_AT, AS_OF + " + interval '1 second'")} AS open_alerts_now,
-           {_at(OPEN_ALERTS_AT, AS_OF + " - interval '7 days'")} AS open_alerts_week_ago,
-           {_at(PENDING_AT, AS_OF + " + interval '1 second'")} AS to_decide_now,
-           {_at(PENDING_AT, AS_OF + " - interval '7 days'")} AS to_decide_week_ago
-)
-SELECT d.day, d.availability_day, d.oee_day, d.failures_day, d.mtbf_day,
-       {_at(OPEN_ALERTS_AT, "(d.day + 1)::timestamptz")} AS open_alerts_day,
-       {_at(PENDING_AT, "(d.day + 1)::timestamptz")} AS to_decide_day,
-       w.*, s.*
-FROM daily d CROSS JOIN weeks w CROSS JOIN states s
-WHERE d.day > {AS_OF_DAY} - 12
-ORDER BY d.day"""
+# Plant hierarchy of the control room: site -> line -> machine, sized by rule hits in the period (+1 keeps every
+# machine visible). A click on a machine sets the cross-filter cf.asset_id.
+PLANT_TREE = f"""SELECT s.site_name, split_part(s.line_id, '-', 3) || ' ' || l.process AS line_label, s.asset_id,
+       coalesce(sum(d.rule_hits), 0)::int + 1 AS exposure
+FROM {SUMMARY} s JOIN industrial.lines l ON l.line_id = s.line_id
+LEFT JOIN {DAYS} d ON d.asset_id = s.asset_id AND {in_period('d.day')}
+WHERE {scope('s')}
+GROUP BY s.site_name, s.line_id, l.process, s.asset_id ORDER BY s.site_name, s.line_id, s.asset_id"""
 
 DAILY_TREND = f"""SELECT day, sum(measurements)::int AS measurements, sum(failures)::int AS failures,
        sum(alerts)::int AS alerts, round(sum(downtime_minutes) / 60.0, 1)::float8 AS downtime_hours

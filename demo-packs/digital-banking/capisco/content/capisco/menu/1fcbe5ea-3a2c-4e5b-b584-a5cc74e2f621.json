@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Banking Operations",
+  "external" : null,
+  "icon" : "HeartPulse",
+  "parentUuid" : "33558fd5-d41f-4e69-926a-db09ddd108e1",
+  "path" : "/appbuilder/dbba2780-5871-410a-8860-a056db10f237/view",
+  "position" : 50,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Service health",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "1fcbe5ea-3a2c-4e5b-b584-a5cc74e2f621",
+  "visible" : true
+}

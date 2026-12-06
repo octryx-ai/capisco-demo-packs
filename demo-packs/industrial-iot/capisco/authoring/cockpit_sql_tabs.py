@@ -175,3 +175,31 @@ SELECT {mode_label('f.failure_type')} AS mode, count(*)::int AS failures, count(
        round(percentile_cont(0.5) WITHIN GROUP (ORDER BY f.tool_wear_min))::int AS median_tool_wear
 FROM f LEFT JOIN stops s ON s.failure_mode = f.failure_type
 GROUP BY f.failure_type, s.stops, s.minutes ORDER BY failures DESC"""
+
+# --- Reliability analysis additions ---
+# Where OEE is lost in the period, in % of planned time: minus the availability, performance and quality losses.
+OEE_LOSSES = f"""WITH parts AS (
+    SELECT sum(run_minutes)::float8 / nullif(sum(planned_minutes), 0) AS a,
+           sum(produced_units)::float8 / nullif(sum(ideal_units), 0) AS p,
+           sum(good_units)::float8 / nullif(sum(produced_units), 0) AS q
+    FROM ({PERIOD_DAYS}) d
+)
+SELECT v.* FROM parts CROSS JOIN LATERAL (VALUES
+    (1, 'Planned', 100.0, true), (2, 'Availability', -100 * (1 - a), false),
+    (3, 'Performance', -100 * a * (1 - p), false), (4, 'Quality', -100 * a * p * (1 - q), false),
+    (5, 'OEE', 100 * a * p * q, true)
+) AS v(step_order, step, share_pct, is_total)
+WHERE a IS NOT NULL ORDER BY step_order"""
+
+# Daily health index per machine for the horizon chart (deviation from each machine's own mean).
+HEALTH_BANDS = f"""SELECT day, asset_id || ' ' || machine_type AS machine, health_index::float8 AS health_index
+FROM ({PERIOD_DAYS}) d ORDER BY asset_id, day"""
+
+# Sensor values of every failed record: one line per failure across the five measurements.
+FAILURE_PROFILE = f"""SELECT x.temp_delta_k::float8 AS "Temp delta · K", x.speed_rpm::float8 AS "Speed · rpm",
+       x.torque_nm::float8 AS "Torque · Nm", x.power_w::float8 AS "Power · W",
+       x.tool_wear_min::float8 AS "Tool wear · min", {mode_label('f.failure_type')} AS mode
+FROM industrial.failures f JOIN industrial.asset_features x USING (record_id)
+JOIN {SCOPED_MACHINES} m ON m.asset_id = f.asset_id
+WHERE {in_period(utc_day('f.event_time'))}
+ORDER BY f.failure_type, f.event_time"""

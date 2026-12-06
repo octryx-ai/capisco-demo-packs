@@ -1,7 +1,7 @@
 {
   "applicationName" : "Plant Operations",
-  "name" : "Plant cockpit",
-  "slug" : "plant-cockpit",
+  "name" : "Control room",
+  "slug" : "control-room",
   "stages" : null,
   "uuid" : "10ea36d2-17bd-436d-b41c-128d7b3d42b9"
 }

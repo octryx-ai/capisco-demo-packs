@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Rule hits on products and customers, folded per week, with evidence.",
+  "name" : "Retail alerts",
+  "query" : "SELECT a.*, a.evidence::text AS evidence_json FROM retail.alerts a",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "2d04c2a0-c083-4e6a-a1d5-a21bcf468b3f"
+}

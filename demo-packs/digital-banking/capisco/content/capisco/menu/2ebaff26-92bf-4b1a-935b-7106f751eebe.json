@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Banking Operations",
+  "external" : null,
+  "icon" : "CalendarClock",
+  "parentUuid" : "33558fd5-d41f-4e69-926a-db09ddd108e1",
+  "path" : "/appbuilder/fa9b5635-1787-44bd-922a-66e6d3fb598f/view",
+  "position" : 40,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Standing orders",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "2ebaff26-92bf-4b1a-935b-7106f751eebe",
+  "visible" : true
+}

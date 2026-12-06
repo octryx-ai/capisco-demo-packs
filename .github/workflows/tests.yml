@@ -15,10 +15,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pack: [industrial-iot]
+        pack: [industrial-iot, retail-intelligence, digital-banking]
     env:
       DEMO_DB_PORT: "55440"
-      # CI never downloads datasets: the industrial pack runs on its synthetic fallback.
+      # CI never downloads datasets: every pack runs on its synthetic data.
       SOURCE: synthetic
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -30,11 +30,24 @@ jobs:
       - name: Tests without a database
         working-directory: demo-packs/${{ matrix.pack }}
         run: python -m pytest -q tests
+      - name: Start the mock services
+        if: matrix.pack == 'digital-banking'
+        working-directory: demo-packs/${{ matrix.pack }}
+        run: |
+          make mocks PYTHON=python
+          . data/mocks/keys.env
+          curl -fsS -H "X-API-Key: $LEDGER_API_KEY" http://127.0.0.1:55441/v1/ops/health
+          curl -fsS -H "X-API-Key: $RISK_API_KEY" "http://127.0.0.1:55442/v1/payee-check?iban=ZZ61DEMO040000007919&name=Debru%20Liselnu"
+          curl -fsS -o /dev/null http://127.0.0.1:55441/openapi.yaml
       - name: Quickstart and database tests
         working-directory: demo-packs/${{ matrix.pack }}
         run: |
           make quickstart PYTHON=python
           make test PYTHON=python
+      - name: Stop the mock services
+        if: always() && matrix.pack == 'digital-banking'
+        working-directory: demo-packs/${{ matrix.pack }}
+        run: make mocks-stop PYTHON=python
       - name: Stop the database
         if: always()
         working-directory: demo-packs/${{ matrix.pack }}

@@ -1,0 +1,28 @@
+Retail Intelligence demo pack
+Part of Capisco Demo Packs. Copyright 2026 The Capisco Authors.
+The code and definitions in this pack are licensed under the Apache License, Version 2.0 (see the
+repository's LICENSE).
+
+Third-party data used (not included)
+------------------------------------
+
+Online Retail II
+  Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository.
+  https://doi.org/10.24432/C5CG6D
+  https://archive.ics.uci.edu/dataset/502/online+retail+ii
+  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: the days the two sheets share are read once; lines get a line number, a line kind, a product
+  category and a country code by declared rules. Quantities, prices, times, customers and countries are
+  unchanged. Each cancellation invoice opens a synthetic refund request by a declared rule.
+  The dataset is not included in this repository. The owner downloads it from the source above.
+
+Synthetic data
+--------------
+
+Hubs, suppliers, weekly stock levels, purchase orders, marketing campaigns, customer care staff, refund
+reasons, channels and decisions, and the fallback invoice lines are generated locally with a fixed seed.
+Names are built from syllables and refer to no real place, company or person.
+
+Demo outputs (segments, alerts, refund decisions, campaign uplift and other figures) are illustrations. They
+must not be used to make decisions about real customers or businesses.

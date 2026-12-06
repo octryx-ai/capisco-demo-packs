@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Bank history (demo)",
+  "description" : "Accounts of the fictional bank with the balance at the end of the history.",
+  "name" : "Accounts",
+  "query" : "SELECT * FROM banking.accounts",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "15cddd70-19e8-448f-9986-ca29177f33f7"
+}

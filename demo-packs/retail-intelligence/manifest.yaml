@@ -1,0 +1,57 @@
+id: retail-intelligence
+version: 0.1.0
+name: Retail Intelligence
+status: active
+description: >
+  Two years of invoice lines of an online gift wholesaler (Online Retail II) with revenue, seasonality, countries,
+  product categories, RFM segments, cohort retention and basket affinity; synthetic hubs, stock and replenishment,
+  campaigns and a refund process with decisions; versioned rules that raise alerts, and an approval workflow.
+datasets:
+  - id: online-retail-ii
+    source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+    license_expected: CC BY 4.0
+    license_status: verified
+    redistribution: disabled
+    acquisition: external_download
+    synthetic: false
+  - id: retail-synthetic
+    source: pipelines/generate.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
+    seed: 42
+profiles:
+  quickstart: {lines: 150000}
+  standard: {lines: 1000000}
+  full: {lines: all}
+components:
+  datasets: datasets/sources.yaml
+  pipelines:
+    - pipelines/schema.sql
+    - pipelines/generate.py
+    - pipelines/load.py
+    - pipelines/marts.sql
+    - pipelines/cockpit.sql
+  ontology: ontology/ontology.yaml
+  rules: rules/rules.yaml
+  models: []
+  dashboards:
+    - capisco/authoring/pages.py
+    - capisco/authoring/page_explore.py
+    - capisco/authoring/page_catalogue.py
+    - capisco/authoring/page_cockpit.py
+    - capisco/authoring/page_cockpit_tabs.py
+    - capisco/authoring/page_customer360.py
+    - capisco/authoring/page_product360.py
+    - capisco/authoring/page_returns.py
+  agents: []
+  workflows:
+    - capisco/authoring/workflow_refund.py
+  capisco:
+    - capisco/README.md
+    - capisco/install.py
+    - capisco/retail-intelligence.zip
+    - capisco/content/capisco/manifest.json
+  tests: tests/

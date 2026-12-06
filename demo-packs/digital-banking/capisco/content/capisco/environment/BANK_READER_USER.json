@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Read-only role for the bank's history (SELECT on schemas banking and banking_cockpit)",
+  "name" : "BANK_READER_USER",
+  "secret" : false
+}

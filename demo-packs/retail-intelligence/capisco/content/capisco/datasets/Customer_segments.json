@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Averages per RFM segment, the reference of Customer 360.",
+  "name" : "Customer segments",
+  "query" : "SELECT * FROM retail_cockpit.segment_reference",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "48b5eb93-23ab-4ddd-980c-40be5820f45f"
+}

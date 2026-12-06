@@ -1,0 +1,10 @@
+{
+  "applications" : [ "Banking Operations" ],
+  "color" : "#087c80",
+  "description" : "Customers, payments, cards and the external services of the fictional demo bank",
+  "icon" : "Network",
+  "key" : "digital-banking",
+  "name" : "Digital Banking",
+  "sortOrder" : 50,
+  "startPath" : "/appbuilder/395d77d3-6f1e-40a5-850e-5f2818479e31/view"
+}

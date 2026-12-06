@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Bank history (demo)",
+  "description" : "Daily key figures of the last 12 days with 7-day comparisons.",
+  "name" : "Cockpit figures",
+  "query" : "SELECT * FROM banking_cockpit.kpi_days",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "f89cce32-1e10-4787-99cc-d901915d0035"
+}

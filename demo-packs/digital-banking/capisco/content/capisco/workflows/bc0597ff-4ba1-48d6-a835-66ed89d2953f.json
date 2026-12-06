@@ -1,0 +1,9 @@
+{
+  "active" : true,
+  "current_version" : 7,
+  "description" : "Runs the operations connector's administrator-only fault control.",
+  "entry_point" : "start",
+  "name" : "Set service fault",
+  "stages" : null,
+  "uuid" : "bc0597ff-4ba1-48d6-a835-66ed89d2953f"
+}

@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Orders, refund requests, campaigns and alerts of each customer on one time line.",
+  "name" : "Customer events",
+  "query" : "SELECT * FROM retail_cockpit.customer_timeline",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "70d9644b-4ca3-4234-9c81-a3d929bcb317"
+}

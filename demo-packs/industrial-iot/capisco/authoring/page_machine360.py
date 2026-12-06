@@ -1,16 +1,16 @@
-"""Machine 360 page (page parameter asset_id): profile, KPIs against the type, why at risk, events, sensors, work."""
+"""Machine 360 equipment sheet, sensor traces and maintenance records."""
 from __future__ import annotations
 
 import json
 
 import machine_sql as sql
 import pages_lists
-from layout_kit import (badge_column, chart, column_config, grid, heading, page, page_link, query, record, row,
+from layout_kit import (as_json, badge_column, chart, column_config, grid, heading, page, page_link, query, row,
                         time_chart, widget)
-from widget_kit import (bignumber, event_timeline, lazy, place, radar, reference_comparison, signal_list, sized,
+from widget_kit import (event_timeline, gauge, lazy, place, radar, reference_comparison, signal_list, sized,
                         state_timeline, tabbed)
 
-TABS = [("overview", "Overview"), ("sensors", "Sensors and risk"), ("work", "Alerts and work orders")]
+TABS = [("overview", "Equipment sheet"), ("sensors", "Sensors and risk"), ("work", "Alerts and work orders")]
 CHOSEN = "{{params.asset_id}}"
 
 
@@ -33,61 +33,55 @@ def picker(ds: dict, ids: dict) -> tuple:
     return container, queries
 
 
-def header(ds: dict) -> tuple:
-    queries = [query("profile", ds["Machine summary"], sql.PROFILE, "The chosen machine", limit=1),
-               query("tiles", ds["Machine reference values"], sql.TILES, "KPIs, type averages, daily history")]
-    profile = record("m-profile", "", "profile", 0, 12, [
-        {"field": "asset_id", "label": "Machine", "emphasis": True}, {"field": "line_name", "label": "Line"},
-        {"field": "machine_type", "label": "Type"}, {"field": "commissioned_on", "label": "In service since",
-                                                    "type": "date"},
-        {"field": "state_now", "label": "State now", "display": "badge"},
-        {"field": "current_risk", "label": "Risk now", "type": "number", "decimals": 2},
-        {"field": "tool_wear_now", "label": "Tool wear min", "type": "number"},
-        {"field": "last_record_at", "label": "Last record", "type": "timestamp"},
-        {"field": "last_maintenance_at", "label": "Last maintenance", "type": "timestamp"},
-        {"field": "proposed_work_orders", "label": "To decide", "type": "number"}],
-        variant="strip", density="compact", timeZone="UTC")
-    tiles = [
-        bignumber("m-oee", "OEE", "tiles", 2, "oee", "oee_type", "oee_day", "day", "percent", compare_label="vs type"),
-        bignumber("m-avail", "Availability", "tiles", 2, "availability", "availability_type", "availability_day",
-                  "day", "percent", compare_label="vs type"),
-        bignumber("m-mtbf", "MTBF", "tiles", 2, "mtbf_hours", "mtbf_hours_type", fmt="decimal", unit="h",
-                  compare_label="vs type"),
-        bignumber("m-mttr", "MTTR", "tiles", 2, "mttr_minutes", "mttr_minutes_type", fmt="decimal", decimals="0",
-                  unit="min", compare_label="vs type", invert=True),
-        bignumber("m-breakdowns", "Breakdowns", "tiles", 2, "breakdowns", "breakdowns_type", "failures_day", "day",
-                  "integer", compare_label="vs type", invert=True),
-        bignumber("m-alerts", "Alerts", "tiles", 2, "alerts", "alerts_type", "alerts_day", "day", "integer",
-                  compare_label="vs type", invert=True),
-    ]
-    container = row("m-head", place([[heading("m-title", "Machine 360", 0, 12, "h1", "Cpu")], [profile], tiles]),
-                    columnFlow="rows", stackGap=10, visibleWhen=CHOSEN)
-    return container, queries
+def equipment_sheet() -> list:
+    facts = widget("m-profile", "keyvalue", 0, 4, "Equipment details", queryName="profile",
+                   fields=as_json([{"field": field, "label": label} for field, label in (
+                       ("asset_id", "Asset ID"), ("asset_name", "Equipment"), ("site_name", "Site"),
+                       ("line_name", "Line"), ("machine_type", "Type"), ("state_now", "Latest state"),
+                       ("current_risk", "Latest risk"), ("tool_wear_now", "Tool wear · min"),
+                       ("proposed_work_orders", "Orders to decide")
+                   )]), striped="true", labelWidth="42%")
+    milestones = widget("m-milestones", "recordtimeline", 0, 3, "Equipment milestones", queryName="profile",
+                        timeZone="UTC", density="compact", milestones=as_json([
+                            {"field": "commissioned_on", "label": "Commissioned"},
+                            {"field": "last_maintenance_at", "label": "Last maintenance"},
+                            {"field": "last_record_at", "label": "Latest measurement"},
+                        ]))
+    profile = radar("m-radar", "Sensor profile", "radar", 5, "sensor", "This machine,Fleet average", 330)
+    # Risk bands of the whole pack: normal below 0.4, elevated below 0.7, high from 0.7.
+    risk = sized(gauge("m-risk-gauge", "Latest risk", "profile", 3, "risk_pct", unit="%", thresholds=[
+        {"max": 40, "status": "good"}, {"max": 70, "status": "warning"}, {"max": 100, "status": "critical"}]), 236)
+    risk["properties"]["decimals"] = "0"
+    for item in (facts, profile):
+        item["columnRowSpan"] = 2
+    return [facts, profile, risk, milestones]
 
 
 def overview_tab(ds: dict, ids: dict) -> tuple:
     queries = [
+        query("profile", ds["Machine summary"], sql.PROFILE, "The chosen machine", limit=1),
         query("reasons", ds["Risk scores"], sql.REASONS, "Rules ranked by hits with the evidence of the peak score"),
         query("strengths", ds["Machine summary"], sql.STRENGTHS, "What looks fine on this machine"),
         query("radar", ds["Machine measurements"], sql.RADAR, "Mean sensor values against the fleet"),
         query("reference", ds["Machine reference values"], sql.REFERENCE, "Machine against type and fleet"),
         query("events", ds["Machine events"], sql.EVENTS, "Everything that happened on the machine", limit=2000),
         query("machine_states", ds["Machine states"], sql.STATES, "State intervals of the machine", limit=2000)]
-    why = signal_list("m-why", "Why at risk", "reasons", 5, [
+    why = signal_list("m-why", "Why at risk", "reasons", 7, [
         # An empty source hides the per-entry chip (without one the widget shows the column name).
         {"field": f"reason_{n}", "detailField": f"detail_{n}", "icon": "alert", "source": ""} for n in range(1, 6)],
         "concern",
         "No rule hits on this machine")
-    fine = signal_list("m-fine", "Looks fine", "strengths", 3, [
+    fine = signal_list("m-fine", "Looks fine", "strengths", 5, [
         {"field": f"fine_{n}", "icon": "check", "source": ""} for n in range(1, 6)],
         "support", "Nothing stands out as better than the type")
-    profile = radar("m-radar", "Sensor profile", "radar", 4, "sensor", "This machine,Fleet average", 380)
     pct = {"type": "number", "decimals": 3}
     compare = reference_comparison("m-reference", "Type comparison",
                                    "reference", 12, "type_machines", [
                                        {"field": "oee", "label": "OEE", **pct},
                                        {"field": "oee_type", "label": "OEE type", **pct},
                                        {"field": "oee_fleet", "label": "OEE fleet", **pct},
+                                       {"field": "availability", "label": "Availability", **pct},
+                                       {"field": "availability_type", "label": "Availability type", **pct},
                                        {"field": "mtbf_hours", "label": "MTBF h", "type": "number", "decimals": 1},
                                        {"field": "mtbf_hours_type", "label": "MTBF type", "type": "number",
                                         "decimals": 1},
@@ -97,20 +91,31 @@ def overview_tab(ds: dict, ids: dict) -> tuple:
                                        {"field": "breakdowns", "label": "Breakdowns", "type": "number"},
                                        {"field": "breakdowns_type", "label": "Breakdowns type", "type": "number",
                                         "decimals": 1},
+                                       {"field": "alerts", "label": "Alerts", "type": "number"},
+                                       {"field": "alerts_type", "label": "Alerts type", "type": "number",
+                                        "decimals": 1},
                                        {"field": "type_machines", "label": "Machines of the type", "type": "number"}])
     lanes = "Failure,Downtime,Alert,Sensor anomaly,Work order,Decision,Maintenance"
     events = event_timeline("m-events", "Events", "events", 12, 440, laneOrder=lanes, defaultDays="7")
     states = state_timeline("m-states", "Hourly state", "machine_states", 12,
                             "machine", "state", "started_at", 150)
-    rows = [[why, fine, profile], [compare], [events], [states]]
-    return place(rows, "overview"), queries
+    facts, profile, risk, milestones = equipment_sheet()
+    placed = place([[facts, profile, risk], [milestones], [states], [why, fine], [compare], [events]], "overview")
+    # The milestones sit under the risk gauge, right of the two tall sheet tiles.
+    milestones.update(column=9, columnRow=1)
+    return placed, queries
 
 
 def sensors_tab(ds: dict, ids: dict) -> tuple:
     queries = [lazy(q) for q in (
         query("series", ds["Machine measurements"], sql.SERIES, "Sensor values per record", limit=2000),
+        query("sensor_bands", ds["Machine measurements"], sql.SENSOR_BANDS, "Sensor bands by record", limit=2000),
         query("risk", ds["Risk scores"], sql.RISK, "Risk per rule and record", limit=2000),
         query("failure_marks", ds["Failures"], sql.FAILURE_MARKS, "Failures as chart markers", limit=500))]
+    bands = sized(widget("m-bands", "horizon", 0, 12, "Sensor deviations from mean",
+                         queryName="sensor_bands", timeField="event_time",
+                         valueFields="Temperature delta · K,Speed · rpm,Torque · Nm,Power · W,Tool wear · min",
+                         baseline="mean", scale="row", bands="3", rowHeight="32", showSummary="false"), 270)
     # Failure markers without text: 20 and more failures per machine would make labels unreadable.
     marks = dict(eventsQuery="failure_marks", eventsTimeField="event_time", eventsToneField="tone", zoom="drag",
                  height="250")
@@ -132,7 +137,7 @@ def sensors_tab(ds: dict, ids: dict) -> tuple:
               seriesLabels=json.dumps({"hdf": "Heat dissipation", "pwf": "Power band", "osf": "Overstrain",
                                        "twf": "Tool end of life", "anomaly": "Sensor anomaly"})),
     ]
-    rows = [charts[0:2], charts[2:4], charts[4:6]]
+    rows = [[bands], charts[:2], charts[2:4], charts[4:]]
     return place(rows, "sensors"), queries
 
 
@@ -153,7 +158,8 @@ def work_tab(ds: dict, ids: dict) -> tuple:
         "hit_count": column_config("Hits", "number", 65, decimals=0),
         "max_risk": column_config("Peak risk", "number", 90, decimals=2),
         "evidence_summary": column_config("Evidence (peak score)", width=300)}, page_size=10,
-        max_height=520, enableFilter="false", linkColumns={"alert_id": page_link(ids["Alerts"], "alert", "alert_id")})
+        max_height=520, enableFilter="false",
+        linkColumns={"alert_id": page_link(ids["Alert triage"], "alert", "alert_id")})
     approvals = widget("m-approvals", "approvalpanel", 0, 4, "Open approvals", refreshSeconds=15, maxItems=8)
     orders = grid("m-orders-grid", "Work orders", "machine_orders", 0, 12, {
         "work_order_id": column_config("Work order", width=190, sticky=True),
@@ -168,13 +174,14 @@ def work_tab(ds: dict, ids: dict) -> tuple:
         "asset_id": {"title": "Machine id", "audience": "internal", "hidden": True}},
         page_size=10, max_height=560, enableFilter="false", showActionBar="true",
         actionButtons=[pages_lists.request_approval_action()],
-        linkColumns={"alert_id": page_link(ids["Alerts"], "alert", "alert_id")})
+        linkColumns={"alert_id": page_link(ids["Alert triage"], "alert", "alert_id")})
     return place([[alerts, sized(approvals, 520)], [orders]], "work"), queries
 
 
 def machine_360(ds: dict, ids: dict) -> dict:
     pick, queries = picker(ds, ids)
-    head, head_queries = header(ds)
+    head = row("m-head", [heading("m-title", "Machine 360 · {{params.asset_id}}", 0, 12, "h1", "Cpu")],
+               visibleWhen=CHOSEN)
     components = []
     for build in (overview_tab, sensors_tab, work_tab):
         placed, tab_queries = build(ds, ids)
@@ -182,4 +189,5 @@ def machine_360(ds: dict, ids: dict) -> dict:
         queries += tab_queries
     body = tabbed("m-tabs", TABS, components, "overview")
     body["visibleWhen"] = CHOSEN
-    return page("Machine 360", [pick, head, body], queries + head_queries)
+    return page("Machine 360", [pick, head, body], queries, sidebarTabTitleTemplate="Machine 360 · ${param.asset_id}",
+                sidebarTabIcon="Cpu")

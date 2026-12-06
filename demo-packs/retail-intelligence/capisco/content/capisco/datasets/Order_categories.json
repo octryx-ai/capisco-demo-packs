@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Goods revenue, units and lines of each order per product category.",
+  "name" : "Order categories",
+  "query" : "SELECT * FROM retail_cockpit.order_categories",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "952078c9-3c48-457c-987e-81a8b9727ceb"
+}

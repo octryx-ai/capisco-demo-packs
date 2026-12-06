@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Revenue, growth, orders, customers and return rate per country.",
+  "name" : "Countries",
+  "query" : "SELECT * FROM retail_cockpit.country_summary",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "74c34596-854a-4f92-9f42-e332c1f9633b"
+}

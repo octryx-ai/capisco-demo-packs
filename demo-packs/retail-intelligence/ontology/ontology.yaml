@@ -1,0 +1,109 @@
+# Declarative ontology of the retail-intelligence pack: entities, their keys and table mapping, and relations.
+# Capisco reads this as plain configuration; nothing here is specific to the core.
+ontology: retail-intelligence
+version: 0.1.0
+schema: retail
+
+entities:
+  Country:
+    description: A country name as written in the invoices, with its ISO code and sales region.
+    table: retail.countries
+    key: country
+    label: country
+    attributes: [iso2, region, is_home, source]
+  Product:
+    description: A stock code with its most frequent description and the category of rule product-category/v1.
+    table: retail.products
+    key: stock_code
+    label: description
+    attributes: [category, line_kind, list_price, first_sold, last_sold, source]
+  Customer:
+    description: A customer number of the dataset; no name or other personal detail is added.
+    table: retail.customers
+    key: customer_id
+    label: customer_id
+    time: first_seen
+    attributes: [country, source]
+  OrderLine:
+    description: One invoice line (sale, cancellation or adjustment) with its line kind.
+    table: retail.order_lines
+    key: line_id
+    time: invoiced_at
+    attributes: [invoice_no, line_no, invoice_kind, stock_code, quantity, unit_price, customer_id, country, line_kind]
+  Warehouse:
+    description: A fictional fulfilment hub; rule warehouse-by-destination/v1 assigns every shipment to one.
+    table: retail.warehouses
+    key: warehouse_id
+    label: name
+    attributes: [role, country_iso2, serves, source]
+  Supplier:
+    description: A fictional supplier with a lead time and a delivery reliability.
+    table: retail.suppliers
+    key: supplier_id
+    label: name
+    attributes: [lead_time_days, reliability, source]
+  ReplenishmentOrder:
+    description: A simulated purchase order for one product at one hub (rule reorder-point/v1).
+    table: retail.replenishment_orders
+    key: po_id
+    time: ordered_on
+    attributes: [warehouse_id, stock_code, supplier_id, expected_on, received_on, units, status, source]
+  Campaign:
+    description: An invented marketing campaign with channel, window, target region and segment.
+    table: retail.campaigns
+    key: campaign_id
+    label: name
+    time: starts_on
+    attributes: [channel, ends_on, target_region, target_segment, budget, source]
+  StaffMember:
+    description: A fictional customer care agent or team lead who decides refund requests.
+    table: retail.staff
+    key: person_id
+    label: name
+    attributes: [role, team, is_fictional, source]
+  RefundRequest:
+    description: One refund request per cancellation invoice (rule refund-per-cancellation/v1); the approval
+      workflow may change only its status and approver.
+    table: retail.refund_requests
+    key: refund_id
+    time: requested_at
+    attributes: [invoice_no, customer_id, country, amount, lines, units, reason, channel, policy, status, approver]
+  RefundDecision:
+    description: The recorded decision on a manual refund request in the synthetic history.
+    table: retail.refund_decisions
+    key: refund_id
+    time: decided_at
+    attributes: [decision, decided_by, lead_hours, note, source]
+  RuleHit:
+    description: One weekly evaluation in which a versioned rule hit a product or customer, with evidence.
+    table: retail.rule_hits
+    key: hit_id
+    time: as_of
+    attributes: [rule_id, rule_version, ruleset_version, subject_kind, subject_id, value, threshold, severity, evidence]
+  Alert:
+    description: Hits of one rule on one subject in consecutive weeks, folded for review.
+    table: retail.alerts
+    key: alert_id
+    time: first_seen
+    attributes: [rule_id, title, subject_kind, subject_id, severity, status, last_seen, hit_count, peak_value]
+
+relations:
+  - {name: sold_in, from: OrderLine, to: Country, via: order_lines.country}
+  - {name: of_product, from: OrderLine, to: Product, via: order_lines.stock_code}
+  - {name: bought_by, from: OrderLine, to: Customer, via: order_lines.customer_id}
+  - {name: based_in, from: Customer, to: Country, via: customers.country}
+  - {name: replenishes, from: ReplenishmentOrder, to: Product, via: replenishment_orders.stock_code}
+  - {name: delivered_to, from: ReplenishmentOrder, to: Warehouse, via: replenishment_orders.warehouse_id}
+  - {name: supplied_by, from: ReplenishmentOrder, to: Supplier, via: replenishment_orders.supplier_id}
+  - {name: requested_by, from: RefundRequest, to: Customer, via: refund_requests.customer_id}
+  - {name: decides, from: RefundDecision, to: RefundRequest, via: refund_decisions.refund_id}
+  - {name: decided_by, from: RefundDecision, to: StaffMember, via: refund_decisions.decided_by}
+  - {name: folded_into, from: RuleHit, to: Alert, via: rule_hits.alert_id}
+
+facts:
+  StockLevel:
+    description: Simulated weekly stock per hub and best-selling product.
+    table: retail.stock_levels
+    keys: [warehouse_id, stock_code, week_start]
+    attributes: [opening_units, demand_units, received_units, closing_units, backorder_units, stockout_days,
+                 forecast_daily_units, reorder_point]

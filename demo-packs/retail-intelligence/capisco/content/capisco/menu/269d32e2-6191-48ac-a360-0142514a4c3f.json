@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Commerce",
+  "external" : null,
+  "icon" : "Table2",
+  "parentUuid" : "9e4fc4e6-9575-4585-a63e-52b9a00d72be",
+  "path" : "/appbuilder/09780235-3aa8-4cf9-8455-cbe99e7f07a9/view",
+  "position" : 10,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Explore",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "269d32e2-6191-48ac-a360-0142514a4c3f",
+  "visible" : true
+}

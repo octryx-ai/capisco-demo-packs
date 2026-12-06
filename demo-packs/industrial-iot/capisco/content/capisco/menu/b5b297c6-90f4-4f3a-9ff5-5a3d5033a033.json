@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Plant Operations",
+  "external" : null,
+  "icon" : "CalendarRange",
+  "parentUuid" : "bb2065df-ec4a-4c04-bbbf-e4a516c4c10c",
+  "path" : "/appbuilder/a809aad8-bf98-486e-a0ac-2f7be99c7ca5/view",
+  "position" : 40,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Maintenance plan",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "b5b297c6-90f4-4f3a-9ff5-5a3d5033a033",
+  "visible" : true
+}

@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Invented campaigns with the real revenue of their window against the 28 days before.",
+  "name" : "Campaign results",
+  "query" : "SELECT * FROM retail_cockpit.campaign_results",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "2aa6c707-3a00-45d3-ac06-0bbee7ca948c"
+}

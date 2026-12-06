@@ -96,6 +96,10 @@ def upsert_workflow(api: Capisco, writer_id: int) -> int:
 
 def ensure_pages(api: Capisco, application_id: int) -> dict:
     present = {p["name"]: p["id"] for p in api.get(f"/api/appbuilder/v2/design/{DESIGN}/pages")}
+    # Renamed pages keep their id (and uuid), so installations of the previous content update them in place.
+    for old, new in model.RENAMED_PAGES.items():
+        if old in present and new not in present:
+            present[new] = present.pop(old)
     ids = {}
     for name in model.PAGES:
         ids[name] = present.get(name) or api.post(f"/api/appbuilder/v2/design/{DESIGN}/pages",
@@ -140,16 +144,15 @@ def ensure_menu(api: Capisco, application_id: int, page_ids: dict) -> None:
     flat = menu_entries(api)
     section = next((i for i in flat if i.get("type") == "section" and i.get("applicationId") == application_id), None)
     body = {"title": model.MENU_SECTION, "type": "section", "applicationId": application_id, "position": 10,
-            "icon": "Factory", "visible": True}
+            "icon": model.WORKSPACE["icon"], "visible": True}
     section = api.put(f"/api/menu/admin/{section['id']}", {**section, **body}) if section \
         else api.post("/api/menu/admin", body)
-    icons = {"Plant cockpit": "Gauge", "Machine 360": "Cpu", "Plant overview": "LayoutDashboard",
-             "Alerts": "BellRing", "Work orders": "ClipboardCheck", "Rule quality": "Target"}
     for position, name in enumerate(model.PAGES, start=1):
         path = f"/appbuilder/{page_ids[name]}/view"
         entry = next((i for i in flat if i.get("type") == "item" and i.get("path") == path), None)
         body = {"title": name, "type": "item", "path": path, "parentId": section["id"],
-                "applicationId": application_id, "position": position * 10, "icon": icons[name], "visible": True}
+                "applicationId": application_id, "position": position * 10, "icon": model.PAGE_ICONS[name],
+                "visible": True}
         api.put(f"/api/menu/admin/{entry['id']}", {**entry, **body}) if entry else api.post("/api/menu/admin", body)
 
 

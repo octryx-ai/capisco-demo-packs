@@ -1,0 +1,9 @@
+{
+  "datasourceName" : "Retail data (demo)",
+  "description" : "Every invoice line of Online Retail II (or the fallback) with its line kind and category.",
+  "name" : "Order lines",
+  "query" : "SELECT l.*, p.category FROM retail.order_lines l JOIN retail.products p USING (stock_code)",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "05d9dbdd-cd2a-4472-bdaa-3c260a9d38d7"
+}

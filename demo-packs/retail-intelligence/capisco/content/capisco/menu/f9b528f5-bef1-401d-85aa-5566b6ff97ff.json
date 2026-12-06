@@ -1,0 +1,15 @@
+{
+  "applicationName" : "Commerce",
+  "external" : null,
+  "icon" : "ClipboardCheck",
+  "parentUuid" : "9e4fc4e6-9575-4585-a63e-52b9a00d72be",
+  "path" : "/appbuilder/648fb3a0-b68d-4bb7-8701-42164cded407/view",
+  "position" : 50,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Returns queue",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "f9b528f5-bef1-401d-85aa-5566b6ff97ff",
+  "visible" : true
+}
