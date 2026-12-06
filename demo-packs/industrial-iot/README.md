@@ -6,7 +6,7 @@ hierarchy as navigation, a site map with a line and asset network, Machine 360 e
 a gantt, a reliability report, alert triage, and an approval workflow that writes a decision back to the database
 through a role that may change nothing else.
 
-Status: **ready** (pack 0.2.0). Needs [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
+Status: **ready** (pack 0.2.0). Needs [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer (0.0.4 and later need Java 25).
 
 ![Control room: plant hierarchy, healthy hours gauge, OEE bullets and the state timeline of every machine](docs/screenshots/01-control-room.webp)
 
@@ -36,7 +36,7 @@ Without the download the pack still runs: a synthetic fallback with the same col
 
 ## Quick start
 
-You need Docker, Python 3.9+, `make`, and a running Capisco (Java 21, Node.js 22).
+You need Docker, Python 3.9+, `make`, and a running Capisco (Java 25 for Capisco 0.0.4 or newer, Java 21 for 0.0.3; Node.js 22).
 
 1. **Start Capisco** as described in the [Capisco README](https://github.com/octryx-ai/capisco#run-it-locally).
    Capisco prints a generated initial password for `admin` once to its log; sign in once and choose a new password,

@@ -5,7 +5,7 @@ Use Explore to compare sales by category and quarter, then follow purchase paths
 retention and export markets. The product catalogue leads into Product 360, Customer 360 groups account details
 with order history, and the returns queue puts approval decisions beside the requests.
 
-Status **ready** (pack 0.1.0). Needs [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
+Status **ready** (pack 0.1.0). Needs [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer (0.0.4 and later need Java 25).
 
 ![Explore sales pivot and daily revenue calendar](docs/screenshots/01-overview.webp)
 
@@ -37,7 +37,7 @@ lines of a fictional wholesaler) replaces Online Retail II. CI uses it.
 
 ## Quick start
 
-You need Docker, Python 3.9+, `make`, and a running Capisco (Java 21, Node.js 22).
+You need Docker, Python 3.9+, `make`, and a running Capisco (Java 25 for Capisco 0.0.4 or newer, Java 21 for 0.0.3; Node.js 22).
 
 1. **Start Capisco** as described in the [Capisco README](https://github.com/octryx-ai/capisco#run-it-locally).
    Capisco prints a generated initial password for `admin` once to its log; sign in once and choose a new password,
