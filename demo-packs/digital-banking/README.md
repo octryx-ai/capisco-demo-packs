@@ -7,7 +7,7 @@ connectors imported from their OpenAPI documents. Pages read the services live, 
 A second person releases risky payments, and the egress policy decides which hosts Capisco may reach. Both services
 ship with the pack as small mock servers with API keys, rate limits, simulated latency and switchable faults.
 
-Status: **ready** (pack 0.1.0). Needs [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
+Status: **ready** (pack 0.1.0). Needs [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer (0.0.4 and later need Java 25).
 
 ![Service map showing live status and call failures along the integration paths](docs/screenshots/01-service-map.webp)
 
@@ -51,7 +51,7 @@ public service (ECB reference rates) was considered and left out: [DATA-LICENSES
 
 ## Quick start
 
-You need Docker, Python 3.9+, `make`, and Capisco (Java 21, Node.js 22).
+You need Docker, Python 3.9+, `make`, and Capisco (Java 25 for Capisco 0.0.4 or newer, Java 21 for 0.0.3; Node.js 22).
 
 1. **Prepare this repository** (from its root):
 
