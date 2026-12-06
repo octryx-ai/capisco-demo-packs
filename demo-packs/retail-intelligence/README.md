@@ -1,5 +1,7 @@
 # Retail Intelligence demo pack
 
+**See it first:** [all views of this pack in one page](README-VIEW.md).
+
 A merchandising and analysis studio for an online gift wholesaler, built on [Capisco](https://github.com/octryx-ai/capisco).
 Use Explore to compare sales by category and quarter, then follow purchase paths, basket affinities, cohort
 retention and export markets. The product catalogue leads into Product 360, Customer 360 groups account details

@@ -1,5 +1,7 @@
 # Industrial Intelligence demo pack
 
+**See it first:** [all views of this pack in one page](README-VIEW.md).
+
 A plant control room for a fictional manufacturer, built on [Capisco](https://github.com/octryx-ai/capisco) with one
 install command. It shows what Capisco does with real-looking industrial data: a control room wall with the plant
 hierarchy as navigation, a site map with a line and asset network, Machine 360 equipment sheets, a maintenance plan on

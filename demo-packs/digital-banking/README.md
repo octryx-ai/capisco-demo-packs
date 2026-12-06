@@ -1,5 +1,7 @@
 # Digital Banking demo pack
 
+**See it first:** [all views of this pack in one page](README-VIEW.md).
+
 A banking operations workspace for a fictional bank, built on [Capisco](https://github.com/octryx-ai/capisco) with one
 install command. Its point is **external services**: the bank's accounts, cards and payments live in a core-banking
 service, the payment checks in a risk service, and Capisco works with both through service connections and REST
