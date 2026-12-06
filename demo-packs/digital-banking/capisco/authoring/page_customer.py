@@ -20,9 +20,9 @@ def picker(ds: dict, page_id: int, prefix: str, title: str, icon: str) -> tuple:
     """Without a customer_id the page lists the customers; a click opens the page for that customer."""
     search = ("('${filter.search}' = '' OR display_name ILIKE '%' || '${filter.search}' || '%' "
               "OR customer_id ILIKE '%' || '${filter.search}' || '%')")
-    queries = [query("pick_needed", ds["Customers"], "SELECT 1 AS needed WHERE '${param.customer_id}' = ''",
+    queries = [query("pick_needed", ds["Bank customers"], "SELECT 1 AS needed WHERE '${param.customer_id}' = ''",
                      "One row while no customer is chosen"),
-               query("pick", ds["Customers"], f"SELECT * FROM {C}.customer_summary WHERE {search} "
+               query("pick", ds["Bank customers"], f"SELECT * FROM {C}.customer_summary WHERE {search} "
                      "ORDER BY deposits_eur DESC", "Customers to choose from", limit=300)]
     link = page_link(page_id, "customer_id", "customer_id")
     table = grid(f"{prefix}-pick-grid", "Customers", "pick", 0, 12, {
@@ -130,8 +130,8 @@ def relationship_queries(ds):
               AND p.status = 'executed') AS latest_booking
       FROM banking.customers c WHERE c.customer_id = '{CUSTOMER}'
     """
-    return [query("relationships", ds["Customers"], edges, "Accounts and most recent saved-payee links"),
-            query("milestones", ds["Customers"], milestones, "Customer milestones from the bank history")]
+    return [query("relationships", ds["Bank customers"], edges, "Accounts and most recent saved-payee links"),
+            query("milestones", ds["Bank customers"], milestones, "Customer milestones from the bank history")]
 
 
 def customer_360(ds: dict, ids: dict) -> dict:
@@ -311,7 +311,7 @@ def payment_desk(ds: dict, ids: dict) -> dict:
              "Latest booking for the selected customer", refreshIntervalMs=15000),
         live("assessments", "risk.list-assessments", {"limit": "20"},
              "Risk assessments made since the Risk check API started, live", refreshIntervalMs=15000),
-        query("payee_check", ds["Customers"], """
+        query("payee_check", ds["Bank customers"], """
               SELECT nullif('{{variables.payeeCheckResult.outcome}}', '') AS outcome,
                      nullif('{{variables.payeeCheckResult.registeredName}}', '') AS registered_name,
                      nullif('{{variables.payeeCheckResult.ibanValid}}', '') AS iban_valid

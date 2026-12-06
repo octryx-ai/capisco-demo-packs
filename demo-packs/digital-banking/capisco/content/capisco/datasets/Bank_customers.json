@@ -1,7 +1,7 @@
 {
   "datasourceName" : "Bank history (demo)",
   "description" : "Fictional customers with accounts, deposits, cards and payment counts.",
-  "name" : "Customers",
+  "name" : "Bank customers",
   "query" : "SELECT * FROM banking_cockpit.customer_summary",
   "table_name" : null,
   "type" : "VIRTUAL",

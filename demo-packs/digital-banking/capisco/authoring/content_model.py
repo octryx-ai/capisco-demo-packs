@@ -71,7 +71,7 @@ MENU_ICONS = {"Service map": "Network", "Payment desk": "Send", "Customer 360": 
 
 C = "banking_cockpit"
 DATASETS = [
-    {"name": "Customers", "description": "Fictional customers with accounts, deposits, cards and payment counts.",
+    {"name": "Bank customers", "description": "Fictional customers with accounts, deposits, cards and payment counts.",
      "query": f"SELECT * FROM {C}.customer_summary"},
     {"name": "Accounts", "description": "Accounts of the fictional bank with the balance at the end of the history.",
      "query": "SELECT * FROM banking.accounts"},
