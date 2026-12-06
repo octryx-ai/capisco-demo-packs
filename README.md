@@ -5,6 +5,8 @@ framework (data sources, App Builder pages, workflows, staging import/export). C
 with no domain content. Each pack here adds one domain: data pipelines, an ontology, rules, and later
 dashboards, workflows and agents. Packs use only public or synthetic data.
 
+Each pack has a `README-VIEW.md` that shows every page of it in one place: [industrial-iot](demo-packs/industrial-iot/README-VIEW.md), [retail-intelligence](demo-packs/retail-intelligence/README-VIEW.md), [digital-banking](demo-packs/digital-banking/README-VIEW.md).
+
 | Pack | Status | Data |
 |---|---|---|
 | [industrial-iot](demo-packs/industrial-iot) | **ready**: plant control room, sites and lines, Machine 360 equipment sheets, alert triage, work orders, maintenance plan, approval workflow, one-command install into Capisco | AI4I 2020 (UCI, CC BY 4.0, downloaded by you) + synthetic plant |
