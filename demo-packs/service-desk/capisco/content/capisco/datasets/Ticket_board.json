@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Every ticket with names, labels and its live service level (SLA state, time left, response).",
+  "name" : "Ticket board",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT * FROM servicedesk_cockpit.ticket_board",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "3403e884-1416-400b-a525-fc6d8c9f7481"
+}

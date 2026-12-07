@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Role of the workflows: adds tickets, replies, problems and changes, updates ticket fields",
+  "name" : "DESK_WRITER_USER",
+  "secret" : false
+}

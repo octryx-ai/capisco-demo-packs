@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Escalates a ticket one level when a service target is missed (the first response to the team lead, the resolution to the IT manager) and notes it in its conversation.",
+  "entry_point" : "start",
+  "name" : "Target missed",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "609a032e-b49e-44fa-b56a-4cf457ff0536"
+}

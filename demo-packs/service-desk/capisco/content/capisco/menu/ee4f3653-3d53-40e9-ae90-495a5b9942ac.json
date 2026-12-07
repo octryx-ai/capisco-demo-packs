@@ -1,0 +1,15 @@
+{
+  "applicationName" : "IT Service Desk",
+  "external" : null,
+  "icon" : "Gauge",
+  "parentUuid" : "daa7fbd1-35c1-42c4-8983-edd4bfd98e6d",
+  "path" : "/appbuilder/7b2904cb-c5f2-4dfc-83bb-c417d1e9d856/view",
+  "position" : 50,
+  "roles" : [ "IT_AGENT" ],
+  "stages" : null,
+  "title" : "Service levels",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "ee4f3653-3d53-40e9-ae90-495a5b9942ac",
+  "visible" : true
+}

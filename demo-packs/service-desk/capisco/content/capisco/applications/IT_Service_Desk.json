@@ -1,0 +1,16 @@
+{
+  "active" : true,
+  "color" : "#6b3fa0",
+  "description" : "Work queue, tickets, changes with CAB approval, CMDB and service levels",
+  "external_url" : null,
+  "icon" : "Headset",
+  "module_enabled" : null,
+  "module_roles_applied" : null,
+  "name" : "IT Service Desk",
+  "roles" : [ "IT_AGENT" ],
+  "slug" : "it-service-desk",
+  "sort_order" : 10,
+  "stages" : null,
+  "start_path" : "/appbuilder/e953493a-8a9a-4e39-bde3-f5afc8277b08/view",
+  "type" : "BUILDER"
+}

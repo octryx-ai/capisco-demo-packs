@@ -5,18 +5,19 @@ framework (data sources, App Builder pages, workflows, staging import/export). C
 with no domain content. Each pack here adds one domain: data pipelines, an ontology, rules, and later
 dashboards, workflows and agents. Packs use only public or synthetic data.
 
-Each pack has a `README-VIEW.md` that shows every page of it in one place: [industrial-iot](demo-packs/industrial-iot/README-VIEW.md), [retail-intelligence](demo-packs/retail-intelligence/README-VIEW.md), [digital-banking](demo-packs/digital-banking/README-VIEW.md).
+Each pack has a `README-VIEW.md` that shows every page of it in one place: [industrial-iot](demo-packs/industrial-iot/README-VIEW.md), [retail-intelligence](demo-packs/retail-intelligence/README-VIEW.md), [digital-banking](demo-packs/digital-banking/README-VIEW.md), [service-desk](demo-packs/service-desk/README-VIEW.md).
 
 | Pack | Status | Data |
 |---|---|---|
 | [industrial-iot](demo-packs/industrial-iot) | **ready**: plant control room, sites and lines, Machine 360 equipment sheets, alert triage, work orders, maintenance plan, approval workflow, one-command install into Capisco | AI4I 2020 (UCI, CC BY 4.0, downloaded by you) + synthetic plant |
 | [retail-intelligence](demo-packs/retail-intelligence) | **ready**: analysis studio (pivot, baskets graph, customer journeys, cohorts, returns, markets), product catalogue, Customer 360, Product 360, refund approval workflow, one-command install into Capisco | Online Retail II (UCI, CC BY 4.0, downloaded by you) + synthetic stock, campaigns and refunds |
 | [digital-banking](demo-packs/digital-banking) | **ready**: back-office app on external services (service map, payment desk with risk check and four-eyes approval, Customer 360 with live balances, standing orders, service health), REST connectors from OpenAPI, one-command install into Capisco | synthetic bank and two mock services shipped with the pack |
+| [service-desk](demo-packs/service-desk) ([every page](demo-packs/service-desk/README-VIEW.md)) | **ready**: IT service desk that works with real mail: tickets come in by mail (IMAP; GreenMail as local test mail server), agents answer by mail with signature and ticket number from the conversation on the ticket page (Capisco's conversation store), replies thread back, internal notes stay internal, absence notices reopen nothing; work queue with SLA countdowns, changes with CAB four-eyes approval, CMDB with an ontology and CI 360, service levels, portal for staff, recurring SLA watch, one-command install into Capisco | synthetic company, CMDB, 90 days of ticket archive and seed mails |
 
 All packs run on the same empty Capisco core with no change to it, and can share one Capisco and one demo database.
 Each pack is a different kind of application, built only from Capisco's widgets, workflows and connectors. Each pack
 README walks from an empty Capisco to the finished pages and explains where every piece of data comes from. The packs
-need [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer.
+need [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer; service-desk needs [Capisco 0.0.5](https://github.com/octryx-ai/capisco/releases/tag/v0.0.5) and the mail module of [capisco-modules 0.0.4](https://github.com/octryx-ai/capisco-modules/releases/tag/v0.0.4).
 
 ## Pack layout
 

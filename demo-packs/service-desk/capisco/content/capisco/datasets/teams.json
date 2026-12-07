@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Created by the ontology for table teams",
+  "name" : "teams",
+  "ownerWorkspace" : "service-desk",
+  "query" : null,
+  "table_name" : "teams",
+  "type" : "STATIC",
+  "uuid" : "8ab5b0a9-7964-4496-a5bc-b1568bdb1522"
+}

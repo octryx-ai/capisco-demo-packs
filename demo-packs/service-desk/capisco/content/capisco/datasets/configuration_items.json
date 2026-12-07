@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Created by the ontology for table configuration_items",
+  "name" : "configuration_items",
+  "ownerWorkspace" : "service-desk",
+  "query" : null,
+  "table_name" : "configuration_items",
+  "type" : "STATIC",
+  "uuid" : "a6b57975-42f5-4068-8f76-ed8bf10d0f77"
+}

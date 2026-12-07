@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Choice lists for forms: agents, categories, services, problems, CIs.",
+  "name" : "Choices",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT value, label, 'agent' AS list FROM servicedesk_cockpit.choice_agents",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "e375d769-1c7d-4981-af88-be1f53ca5c78"
+}

@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Notes in the ticket's conversation that a service target is at risk.",
+  "entry_point" : "start",
+  "name" : "Target at risk",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "2f0aed4d-ec36-48db-941f-a58014ac8316"
+}

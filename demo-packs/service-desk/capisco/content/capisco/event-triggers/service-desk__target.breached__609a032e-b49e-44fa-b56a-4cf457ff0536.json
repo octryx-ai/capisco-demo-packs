@@ -1,0 +1,8 @@
+{
+  "enabled" : true,
+  "ownerWorkspace" : "service-desk",
+  "triggerType" : "target.breached",
+  "workflowName" : "Target missed",
+  "workflowUuid" : "609a032e-b49e-44fa-b56a-4cf457ff0536",
+  "workspace" : "service-desk"
+}

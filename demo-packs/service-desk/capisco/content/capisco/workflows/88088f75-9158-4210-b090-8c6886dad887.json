@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Records a change. Standard changes are pre-approved; normal and emergency changes wait for a second person on the CAB (four eyes): only holders of the role CAB_MEMBER see the request, the requester cannot approve, and an approval by someone who is not a CAB member in the desk's data cancels the change.",
+  "entry_point" : "start",
+  "name" : "Request change",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "88088f75-9158-4210-b090-8c6886dad887"
+}

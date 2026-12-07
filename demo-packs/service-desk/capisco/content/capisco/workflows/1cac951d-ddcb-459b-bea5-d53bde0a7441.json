@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Saves the record fields of a ticket (IT staff and administrators); every change is kept in the fields' history and the audit trail.",
+  "entry_point" : "start",
+  "name" : "Save ticket fields",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "1cac951d-ddcb-459b-bea5-d53bde0a7441"
+}

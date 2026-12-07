@@ -1,0 +1,20 @@
+{
+  "_secretsTravel" : false,
+  "authType" : null,
+  "connectionMode" : "DIRECT",
+  "connectionUrl" : "jdbc:postgresql://${DESK_DB_HOST}:${DESK_DB_PORT}/${DESK_DB_NAME}",
+  "driverClass" : "org.postgresql.Driver",
+  "externalApiCategory" : null,
+  "externalDatabaseName" : null,
+  "impersonateUser" : false,
+  "name" : "Service desk data (demo)",
+  "schema" : "servicedesk",
+  "sourceType" : "DATABASE",
+  "tenantColumn" : null,
+  "tenantKeyKind" : "NO_TENANT",
+  "tenantKeyProperty" : null,
+  "useCustomUrl" : true,
+  "userColumn" : null,
+  "username" : "${DESK_READER_USER}",
+  "uuid" : "207aba49-c781-480e-aae5-aaa61f192cc4"
+}

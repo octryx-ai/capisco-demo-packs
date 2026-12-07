@@ -1,0 +1,15 @@
+{
+  "applicationName" : "IT Service Desk",
+  "external" : null,
+  "icon" : "Inbox",
+  "parentUuid" : "daa7fbd1-35c1-42c4-8983-edd4bfd98e6d",
+  "path" : "/appbuilder/e953493a-8a9a-4e39-bde3-f5afc8277b08/view",
+  "position" : 10,
+  "roles" : [ "IT_AGENT" ],
+  "stages" : null,
+  "title" : "My work",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "e402c826-f5e6-4cc5-918a-05eaab548f2f",
+  "visible" : true
+}

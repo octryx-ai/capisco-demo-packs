@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Every CI with kind, class, site, status, open tickets and the services that use it.",
+  "name" : "CI catalogue",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT * FROM servicedesk_cockpit.ci_catalogue",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "da4ea674-85f0-4a22-b46a-4125ea55754b"
+}

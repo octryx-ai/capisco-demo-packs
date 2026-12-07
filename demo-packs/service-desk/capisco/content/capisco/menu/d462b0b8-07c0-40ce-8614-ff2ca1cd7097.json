@@ -1,0 +1,15 @@
+{
+  "applicationName" : "IT Help",
+  "external" : null,
+  "icon" : "LifeBuoy",
+  "parentUuid" : null,
+  "path" : null,
+  "position" : 10,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Help",
+  "translation_key" : null,
+  "type" : "section",
+  "uuid" : "d462b0b8-07c0-40ce-8614-ff2ca1cd7097",
+  "visible" : true
+}

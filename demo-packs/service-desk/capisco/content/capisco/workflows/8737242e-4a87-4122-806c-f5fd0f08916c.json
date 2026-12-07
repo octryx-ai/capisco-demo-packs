@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Links an incident to an open problem, or opens a new problem from it.",
+  "entry_point" : "start",
+  "name" : "Link ticket to problem",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "8737242e-4a87-4122-806c-f5fd0f08916c"
+}

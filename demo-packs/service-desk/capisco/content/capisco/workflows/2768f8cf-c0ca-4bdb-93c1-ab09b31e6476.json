@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Reopens the service targets of a reopened ticket by each target's rule (a met first response stays met, the resolution runs on) and keeps the new due times.",
+  "entry_point" : "start",
+  "name" : "Ticket reopened",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "2768f8cf-c0ca-4bdb-93c1-ab09b31e6476"
+}

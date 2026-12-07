@@ -1,0 +1,2484 @@
+{
+  "model" : {
+    "objectTypes" : [ {
+      "key" : "agent",
+      "name" : "IT agent",
+      "plural" : "IT agents",
+      "icon" : "Headset",
+      "datasetKey" : "agents",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "agents",
+      "keyColumn" : "username",
+      "titleColumn" : "display_name",
+      "properties" : [ {
+        "column" : "username",
+        "label" : "User name",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "display_name",
+        "label" : "Display name",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "team_id",
+        "label" : "Team id",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "is_lead",
+        "label" : "Is lead",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "boolean"
+      }, {
+        "column" : "cab_member",
+        "label" : "Cab member",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "boolean"
+      }, {
+        "column" : "active",
+        "label" : "Active",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "boolean"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.490012Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "application",
+      "name" : "Application",
+      "plural" : "Applications",
+      "icon" : "AppWindow",
+      "datasetKey" : "applications",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "applications",
+      "keyColumn" : "ci_id",
+      "titleColumn" : "ci_id",
+      "properties" : [ {
+        "column" : "ci_id",
+        "label" : "CI",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "platform",
+        "label" : "Platform",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "version",
+        "label" : "Version",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.495376Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "change",
+      "name" : "Change",
+      "plural" : "Changes",
+      "icon" : "CalendarClock",
+      "datasetKey" : "changes",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "changes",
+      "keyColumn" : "change_id",
+      "titleColumn" : "title",
+      "properties" : [ {
+        "column" : "change_id",
+        "label" : "Change",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "title",
+        "label" : "Title",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "change_kind",
+        "label" : "Kind",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "risk",
+        "label" : "Risk",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "status",
+        "label" : "Status",
+        "kind" : "STATUS",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "ci_id",
+        "label" : "CI",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "team_id",
+        "label" : "Team",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "requested_by",
+        "label" : "Requested by",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "requested_at",
+        "label" : "Requested at",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "approved_by",
+        "label" : "Approved by",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "approved_at",
+        "label" : "Approved at",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "planned_start",
+        "label" : "Planned start",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "planned_end",
+        "label" : "Planned end",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "finished_at",
+        "label" : "Finished at",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "description",
+        "label" : "Description",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "backout_plan",
+        "label" : "Backout plan",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "problem_id",
+        "label" : "Problem id",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.498819Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "configuration_item",
+      "name" : "Configuration item",
+      "plural" : "Configuration items",
+      "icon" : "Boxes",
+      "datasetKey" : "configuration_items",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "configuration_items",
+      "keyColumn" : "ci_id",
+      "titleColumn" : "name",
+      "properties" : [ {
+        "column" : "ci_id",
+        "label" : "CI",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "name",
+        "label" : "Name",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "class_code",
+        "label" : "CI class",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text",
+        "taxonomy" : "ci_class"
+      }, {
+        "column" : "status",
+        "label" : "Status",
+        "kind" : "STATUS",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "location_id",
+        "label" : "Site",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "owner_team",
+        "label" : "Owner team",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "criticality",
+        "label" : "Criticality",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "smallint"
+      }, {
+        "column" : "environment",
+        "label" : "Environment",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "installed_on",
+        "label" : "Installed",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "date"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.502207Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "database",
+      "name" : "Database",
+      "plural" : "Databases",
+      "icon" : "Database",
+      "datasetKey" : "databases",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "databases",
+      "keyColumn" : "ci_id",
+      "titleColumn" : "ci_id",
+      "properties" : [ {
+        "column" : "ci_id",
+        "label" : "CI",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "engine",
+        "label" : "Engine",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "size_gb",
+        "label" : "Size GB",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "integer"
+      }, {
+        "column" : "backup_policy",
+        "label" : "Backup",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.505716Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "location",
+      "name" : "Location",
+      "plural" : "Locations",
+      "icon" : "MapPin",
+      "datasetKey" : "locations",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "locations",
+      "keyColumn" : "location_id",
+      "titleColumn" : "name",
+      "properties" : [ {
+        "column" : "location_id",
+        "label" : "Location id",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "name",
+        "label" : "Name",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "kind",
+        "label" : "Kind",
+        "kind" : "STATUS",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "city",
+        "label" : "City",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "province",
+        "label" : "Province",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "country_code",
+        "label" : "Country",
+        "kind" : "COUNTRY",
+        "visible" : true,
+        "dataType" : "character(2)"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.509039Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "network_device",
+      "name" : "Network device",
+      "plural" : "Network devices",
+      "icon" : "Router",
+      "datasetKey" : "network_devices",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "network_devices",
+      "keyColumn" : "ci_id",
+      "titleColumn" : "ci_id",
+      "properties" : [ {
+        "column" : "ci_id",
+        "label" : "CI",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "device_kind",
+        "label" : "Device",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "ip_address",
+        "label" : "IP address",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "port_count",
+        "label" : "Ports",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "integer"
+      }, {
+        "column" : "firmware",
+        "label" : "Firmware",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.512259Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "problem",
+      "name" : "Problem",
+      "plural" : "Problems",
+      "icon" : "Bug",
+      "datasetKey" : "problems",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "problems",
+      "keyColumn" : "problem_id",
+      "titleColumn" : "title",
+      "properties" : [ {
+        "column" : "problem_id",
+        "label" : "Problem",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "title",
+        "label" : "Title",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "status",
+        "label" : "Status",
+        "kind" : "STATUS",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "category_code",
+        "label" : "Category",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text",
+        "taxonomy" : "category"
+      }, {
+        "column" : "ci_id",
+        "label" : "CI",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "team_id",
+        "label" : "Team",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "owner",
+        "label" : "Owner",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "root_cause",
+        "label" : "Root cause",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "workaround",
+        "label" : "Workaround",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "opened_at",
+        "label" : "Opened at",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "resolved_at",
+        "label" : "Resolved at",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.515290Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "requester",
+      "name" : "Staff member",
+      "plural" : "Staff",
+      "icon" : "User",
+      "datasetKey" : "requesters",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "requesters",
+      "keyColumn" : "username",
+      "titleColumn" : "display_name",
+      "properties" : [ {
+        "column" : "username",
+        "label" : "User name",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "display_name",
+        "label" : "Display name",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "department",
+        "label" : "Department",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "job_title",
+        "label" : "Job title",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "location_id",
+        "label" : "Site",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "vip",
+        "label" : "Vip",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "boolean"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.518313Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "server",
+      "name" : "Server",
+      "plural" : "Servers",
+      "icon" : "Server",
+      "datasetKey" : "servers",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "servers",
+      "keyColumn" : "ci_id",
+      "titleColumn" : "ci_id",
+      "properties" : [ {
+        "column" : "ci_id",
+        "label" : "CI",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "os_family",
+        "label" : "Operating system",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "cpu_cores",
+        "label" : "CPU cores",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "integer"
+      }, {
+        "column" : "memory_gb",
+        "label" : "Memory GB",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "integer"
+      }, {
+        "column" : "hosting",
+        "label" : "Hosting",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "ip_address",
+        "label" : "IP address",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.521151Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "service",
+      "name" : "Service",
+      "plural" : "Services",
+      "icon" : "Layers",
+      "datasetKey" : "services",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "services",
+      "keyColumn" : "ci_id",
+      "titleColumn" : "ci_id",
+      "properties" : [ {
+        "column" : "ci_id",
+        "label" : "CI",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "service_hours",
+        "label" : "Service hours",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "customer_facing",
+        "label" : "Customer-facing",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "boolean"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.523599Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "team",
+      "name" : "Team",
+      "plural" : "Teams",
+      "icon" : "Users",
+      "datasetKey" : "teams",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "teams",
+      "keyColumn" : "team_id",
+      "titleColumn" : "name",
+      "properties" : [ {
+        "column" : "team_id",
+        "label" : "Team id",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "name",
+        "label" : "Name",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "description",
+        "label" : "Description",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.526460Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "ticket",
+      "name" : "Ticket",
+      "plural" : "Tickets",
+      "icon" : "Ticket",
+      "datasetKey" : "tickets",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "tickets",
+      "keyColumn" : "ticket_id",
+      "titleColumn" : "title",
+      "properties" : [ {
+        "column" : "ticket_id",
+        "label" : "Ticket",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "kind",
+        "label" : "Kind",
+        "kind" : "STATUS",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "title",
+        "label" : "Title",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "description",
+        "label" : "Description",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "category_code",
+        "label" : "Category",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text",
+        "taxonomy" : "category"
+      }, {
+        "column" : "priority",
+        "label" : "Priority",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "status",
+        "label" : "Status",
+        "kind" : "STATUS",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "channel",
+        "label" : "Channel",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "requester",
+        "label" : "Requester",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "team_id",
+        "label" : "Team",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "assignee",
+        "label" : "Assignee",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "ci_id",
+        "label" : "CI",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "problem_id",
+        "label" : "Problem",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "change_id",
+        "label" : "Change",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "opened_at",
+        "label" : "Opened",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "response_due_at",
+        "label" : "First answer due",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "resolve_due_at",
+        "label" : "Resolution due",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "first_response_at",
+        "label" : "First response at",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "resolved_at",
+        "label" : "Resolved at",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "closed_at",
+        "label" : "Closed at",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "escalation_level",
+        "label" : "Escalation level",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "smallint"
+      }, {
+        "column" : "escalated_at",
+        "label" : "Escalated at",
+        "kind" : "TIME",
+        "visible" : true,
+        "dataType" : "timestamp with time zone"
+      }, {
+        "column" : "reopened_count",
+        "label" : "Reopened count",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "smallint"
+      }, {
+        "column" : "resolution_code",
+        "label" : "Resolution code",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "resolution_note",
+        "label" : "Resolution note",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "satisfaction",
+        "label" : "Satisfaction",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "smallint"
+      }, {
+        "column" : "last_actor",
+        "label" : "Last actor",
+        "kind" : "TEXT",
+        "visible" : false,
+        "dataType" : "text"
+      }, {
+        "column" : "conversation_ref",
+        "label" : "Conversation",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.529334Z"
+      },
+      "abstractType" : false,
+      "actions" : [ {
+        "key" : "escalate",
+        "label" : "Escalate",
+        "workflow" : "Escalate ticket",
+        "icon" : "Siren"
+      } ],
+      "fields" : [ {
+        "key" : "business_impact",
+        "label" : "Business impact",
+        "kind" : "CHOICE",
+        "taxonomy" : "business_impact",
+        "required" : false,
+        "readers" : "MEMBERS",
+        "editors" : "MEMBERS",
+        "retired" : false,
+        "help" : "Who cannot work while this is open"
+      }, {
+        "key" : "supplier_case",
+        "label" : "Supplier case",
+        "kind" : "TEXT",
+        "required" : false,
+        "readers" : "MEMBERS",
+        "editors" : "MEMBERS",
+        "retired" : false,
+        "help" : "The supplier's own case number, e.g. of the till vendor"
+      }, {
+        "key" : "loan_device",
+        "label" : "Loan device",
+        "kind" : "OBJECT",
+        "targetType" : "configuration_item",
+        "required" : false,
+        "readers" : "MEMBERS",
+        "editors" : "MEMBERS",
+        "retired" : false,
+        "help" : "A spare device handed over until the ticket is solved"
+      }, {
+        "key" : "follow_up_on",
+        "label" : "Follow up on",
+        "kind" : "DATE",
+        "required" : false,
+        "readers" : "MEMBERS",
+        "editors" : "MEMBERS",
+        "retired" : false
+      }, {
+        "key" : "workaround_in_place",
+        "label" : "Workaround in place",
+        "kind" : "FLAG",
+        "required" : false,
+        "readers" : "MEMBERS",
+        "editors" : "MEMBERS",
+        "retired" : false
+      }, {
+        "key" : "cost_thb",
+        "label" : "Cost THB",
+        "kind" : "NUMBER",
+        "required" : false,
+        "readers" : "BUILDERS",
+        "editors" : "BUILDERS",
+        "retired" : false,
+        "help" : "Parts and supplier cost; only the workspace's builders see it"
+      } ],
+      "fieldsWorkflow" : "Save ticket fields"
+    }, {
+      "key" : "category",
+      "name" : "Category",
+      "plural" : "Categories",
+      "icon" : "folder",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "categories",
+      "keyColumn" : "category_code",
+      "titleColumn" : "label",
+      "properties" : [ {
+        "column" : "category_code",
+        "label" : "Category code",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "label",
+        "label" : "Label",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "parent_code",
+        "label" : "Parent code",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "ticket_kind",
+        "label" : "Ticket kind",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "team_id",
+        "label" : "Team id",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text",
+        "taxonomy" : "team"
+      } ],
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.545617Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "ci_class",
+      "name" : "Ci class",
+      "plural" : "Ci classes",
+      "icon" : "folder",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "ci_classes",
+      "keyColumn" : "class_code",
+      "titleColumn" : "label",
+      "properties" : [ {
+        "column" : "class_code",
+        "label" : "Class code",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "label",
+        "label" : "Label",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "parent_code",
+        "label" : "Parent code",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.545656Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "desk_setting",
+      "name" : "Desk setting",
+      "plural" : "Desk settings",
+      "icon" : "box",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "desk_settings",
+      "keyColumn" : "name",
+      "titleColumn" : "name",
+      "properties" : [ {
+        "column" : "name",
+        "label" : "Name",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "value",
+        "label" : "Value",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.545666Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "generation",
+      "name" : "Generation",
+      "plural" : "Generations",
+      "icon" : "box",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "generation",
+      "keyColumn" : "key",
+      "titleColumn" : "value",
+      "properties" : [ {
+        "column" : "key",
+        "label" : "Key",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "value",
+        "label" : "Value",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.545676Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "mail_route",
+      "name" : "Mail route",
+      "plural" : "Mail routes",
+      "icon" : "box",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "mail_routes",
+      "keyColumn" : "pattern",
+      "titleColumn" : "category_code",
+      "properties" : [ {
+        "column" : "pattern",
+        "label" : "Pattern",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "category_code",
+        "label" : "Category code",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text",
+        "taxonomy" : "category"
+      }, {
+        "column" : "weight",
+        "label" : "Weight",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "smallint"
+      }, {
+        "column" : "ci_id",
+        "label" : "Ci id",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      } ],
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.545684Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    }, {
+      "key" : "sla_policy",
+      "name" : "Sla policy",
+      "plural" : "Sla policies",
+      "icon" : "box",
+      "dataSourceName" : "Service desk data (demo)",
+      "table" : "sla_policies",
+      "keyColumn" : "policy_id",
+      "titleColumn" : "ticket_kind",
+      "properties" : [ {
+        "column" : "policy_id",
+        "label" : "Policy id",
+        "kind" : "KEY",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "ticket_kind",
+        "label" : "Ticket kind",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "priority",
+        "label" : "Priority",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "priority_label",
+        "label" : "Priority label",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "text"
+      }, {
+        "column" : "response_minutes",
+        "label" : "Response minutes",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "integer"
+      }, {
+        "column" : "resolve_minutes",
+        "label" : "Resolve minutes",
+        "kind" : "TEXT",
+        "visible" : true,
+        "dataType" : "integer"
+      } ],
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "primary-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.545691Z"
+      },
+      "abstractType" : false,
+      "actions" : [ ],
+      "fields" : [ ]
+    } ],
+    "relations" : [ {
+      "key" : "ticket_ci",
+      "sourceType" : "ticket",
+      "targetType" : "configuration_item",
+      "sourceColumn" : "ci_id",
+      "targetColumn" : "ci_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Configuration item",
+      "backwardName" : "Tickets",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.559259Z"
+      }
+    }, {
+      "key" : "ticket_change",
+      "sourceType" : "ticket",
+      "targetType" : "change",
+      "sourceColumn" : "change_id",
+      "targetColumn" : "change_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Related change",
+      "backwardName" : "Tickets",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.559320Z"
+      }
+    }, {
+      "key" : "configuration_item_configuration_items",
+      "sourceType" : "configuration_item",
+      "targetType" : "configuration_item",
+      "sourceColumn" : "ci_id",
+      "targetColumn" : "ci_id",
+      "cardinality" : "MANY_TO_MANY",
+      "linkDatasetKey" : "ci_relations",
+      "linkTable" : "ci_relations",
+      "linkSourceColumn" : "source_ci",
+      "linkTargetColumn" : "target_ci",
+      "forwardName" : "Depends on",
+      "backwardName" : "Needed by",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "link-table" ],
+        "score" : 0.9,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563157Z"
+      }
+    }, {
+      "key" : "change_ci",
+      "sourceType" : "change",
+      "targetType" : "configuration_item",
+      "sourceColumn" : "ci_id",
+      "targetColumn" : "ci_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Configuration item",
+      "backwardName" : "Changes",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563206Z"
+      }
+    }, {
+      "key" : "agent_team",
+      "sourceType" : "agent",
+      "targetType" : "team",
+      "sourceColumn" : "team_id",
+      "targetColumn" : "team_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Team",
+      "backwardName" : "Agents",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563218Z"
+      }
+    }, {
+      "key" : "ticket_problem",
+      "sourceType" : "ticket",
+      "targetType" : "problem",
+      "sourceColumn" : "problem_id",
+      "targetColumn" : "problem_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Problem",
+      "backwardName" : "Incidents",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563225Z"
+      }
+    }, {
+      "key" : "change_team",
+      "sourceType" : "change",
+      "targetType" : "team",
+      "sourceColumn" : "team_id",
+      "targetColumn" : "team_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Team",
+      "backwardName" : "Changes",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563232Z"
+      }
+    }, {
+      "key" : "ticket_team",
+      "sourceType" : "ticket",
+      "targetType" : "team",
+      "sourceColumn" : "team_id",
+      "targetColumn" : "team_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Team",
+      "backwardName" : "Tickets",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563238Z"
+      }
+    }, {
+      "key" : "change_problem",
+      "sourceType" : "change",
+      "targetType" : "problem",
+      "sourceColumn" : "problem_id",
+      "targetColumn" : "problem_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Fixes problem",
+      "backwardName" : "Changes",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563252Z"
+      }
+    }, {
+      "key" : "configuration_item_location",
+      "sourceType" : "configuration_item",
+      "targetType" : "location",
+      "sourceColumn" : "location_id",
+      "targetColumn" : "location_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Site",
+      "backwardName" : "Configuration items",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563261Z"
+      }
+    }, {
+      "key" : "ticket_agent",
+      "sourceType" : "ticket",
+      "targetType" : "agent",
+      "sourceColumn" : "assignee",
+      "targetColumn" : "username",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Assignee",
+      "backwardName" : "Assigned tickets",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563269Z"
+      }
+    }, {
+      "key" : "problem_team",
+      "sourceType" : "problem",
+      "targetType" : "team",
+      "sourceColumn" : "team_id",
+      "targetColumn" : "team_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Team",
+      "backwardName" : "Problems",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563276Z"
+      }
+    }, {
+      "key" : "problem_agent",
+      "sourceType" : "problem",
+      "targetType" : "agent",
+      "sourceColumn" : "owner",
+      "targetColumn" : "username",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Owner",
+      "backwardName" : "Problems owned",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563282Z"
+      }
+    }, {
+      "key" : "requester_location",
+      "sourceType" : "requester",
+      "targetType" : "location",
+      "sourceColumn" : "location_id",
+      "targetColumn" : "location_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Site",
+      "backwardName" : "Staff",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563290Z"
+      }
+    }, {
+      "key" : "ticket_requester",
+      "sourceType" : "ticket",
+      "targetType" : "requester",
+      "sourceColumn" : "requester",
+      "targetColumn" : "username",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Requester",
+      "backwardName" : "Tickets",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563296Z"
+      }
+    }, {
+      "key" : "problem_ci",
+      "sourceType" : "problem",
+      "targetType" : "configuration_item",
+      "sourceColumn" : "ci_id",
+      "targetColumn" : "ci_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Configuration item",
+      "backwardName" : "Problems",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563302Z"
+      }
+    }, {
+      "key" : "configuration_item_team",
+      "sourceType" : "configuration_item",
+      "targetType" : "team",
+      "sourceColumn" : "owner_team",
+      "targetColumn" : "team_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Owner team",
+      "backwardName" : "Configuration items",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "foreign-key" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.563309Z"
+      }
+    }, {
+      "key" : "problem_category",
+      "sourceType" : "problem",
+      "targetType" : "category",
+      "sourceColumn" : "category_code",
+      "targetColumn" : "category_code",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Category",
+      "backwardName" : "Problems",
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "foreign-key", "missing-in-source" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.576856Z"
+      }
+    }, {
+      "key" : "ticket_category",
+      "sourceType" : "ticket",
+      "targetType" : "category",
+      "sourceColumn" : "category_code",
+      "targetColumn" : "category_code",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Category",
+      "backwardName" : "Tickets",
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "foreign-key", "missing-in-source" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.576900Z"
+      }
+    }, {
+      "key" : "mail_route_ci",
+      "sourceType" : "mail_route",
+      "targetType" : "configuration_item",
+      "sourceColumn" : "ci_id",
+      "targetColumn" : "ci_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Ci",
+      "backwardName" : "Mail routes (Ci)",
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "foreign-key", "missing-in-source" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.576909Z"
+      }
+    }, {
+      "key" : "ci_class_parent",
+      "sourceType" : "ci_class",
+      "targetType" : "ci_class",
+      "sourceColumn" : "parent_code",
+      "targetColumn" : "class_code",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Parent",
+      "backwardName" : "Ci classes (Parent)",
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "foreign-key", "missing-in-source" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.576914Z"
+      }
+    }, {
+      "key" : "category_team",
+      "sourceType" : "category",
+      "targetType" : "team",
+      "sourceColumn" : "team_id",
+      "targetColumn" : "team_id",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Team",
+      "backwardName" : "Categories",
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "foreign-key", "missing-in-source" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.576918Z"
+      }
+    }, {
+      "key" : "category_parent",
+      "sourceType" : "category",
+      "targetType" : "category",
+      "sourceColumn" : "parent_code",
+      "targetColumn" : "category_code",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Parent",
+      "backwardName" : "Categories (Parent)",
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "foreign-key", "missing-in-source" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.576922Z"
+      }
+    }, {
+      "key" : "mail_route_category",
+      "sourceType" : "mail_route",
+      "targetType" : "category",
+      "sourceColumn" : "category_code",
+      "targetColumn" : "category_code",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Category",
+      "backwardName" : "Mail routes",
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "foreign-key", "missing-in-source" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.576926Z"
+      }
+    }, {
+      "key" : "configuration_item_class",
+      "sourceType" : "configuration_item",
+      "targetType" : "ci_class",
+      "sourceColumn" : "class_code",
+      "targetColumn" : "class_code",
+      "cardinality" : "MANY_TO_ONE",
+      "forwardName" : "Class",
+      "backwardName" : "Configuration items",
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "foreign-key", "missing-in-source" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.576930Z"
+      }
+    } ],
+    "timeEvents" : [ ],
+    "taxonomies" : [ {
+      "key" : "category",
+      "name" : "Ticket category",
+      "concepts" : [ {
+        "code" : "hardware",
+        "label" : "Hardware",
+        "altLabels" : [ ]
+      }, {
+        "code" : "hardware.computer",
+        "label" : "Laptop or desktop",
+        "altLabels" : [ ],
+        "parent" : "hardware"
+      }, {
+        "code" : "hardware.printer",
+        "label" : "Printer",
+        "altLabels" : [ ],
+        "parent" : "hardware"
+      }, {
+        "code" : "hardware.till",
+        "label" : "Till or card terminal",
+        "altLabels" : [ ],
+        "parent" : "hardware"
+      }, {
+        "code" : "hardware.scanner",
+        "label" : "Scanner or label printer",
+        "altLabels" : [ ],
+        "parent" : "hardware"
+      }, {
+        "code" : "software",
+        "label" : "Software",
+        "altLabels" : [ ]
+      }, {
+        "code" : "software.erp",
+        "label" : "ERP",
+        "altLabels" : [ ],
+        "parent" : "software"
+      }, {
+        "code" : "software.shop",
+        "label" : "Online shop",
+        "altLabels" : [ ],
+        "parent" : "software"
+      }, {
+        "code" : "software.warehouse",
+        "label" : "Warehouse app",
+        "altLabels" : [ ],
+        "parent" : "software"
+      }, {
+        "code" : "software.email",
+        "label" : "Email and calendar",
+        "altLabels" : [ ],
+        "parent" : "software"
+      }, {
+        "code" : "software.pos",
+        "label" : "Till software",
+        "altLabels" : [ ],
+        "parent" : "software"
+      }, {
+        "code" : "network",
+        "label" : "Network",
+        "altLabels" : [ ]
+      }, {
+        "code" : "network.wifi",
+        "label" : "Wi-Fi",
+        "altLabels" : [ ],
+        "parent" : "network"
+      }, {
+        "code" : "network.link",
+        "label" : "Site connection",
+        "altLabels" : [ ],
+        "parent" : "network"
+      }, {
+        "code" : "network.remote",
+        "label" : "Remote access",
+        "altLabels" : [ ],
+        "parent" : "network"
+      }, {
+        "code" : "infrastructure",
+        "label" : "Servers and data",
+        "altLabels" : [ ]
+      }, {
+        "code" : "infrastructure.server",
+        "label" : "Server or storage",
+        "altLabels" : [ ],
+        "parent" : "infrastructure"
+      }, {
+        "code" : "infrastructure.restore",
+        "label" : "Restore a file",
+        "altLabels" : [ ],
+        "parent" : "infrastructure"
+      }, {
+        "code" : "access",
+        "label" : "Access",
+        "altLabels" : [ ]
+      }, {
+        "code" : "access.signin",
+        "label" : "Password or sign-in",
+        "altLabels" : [ ],
+        "parent" : "access"
+      }, {
+        "code" : "access.account",
+        "label" : "New or changed account",
+        "altLabels" : [ ],
+        "parent" : "access"
+      }, {
+        "code" : "access.permission",
+        "label" : "Permission in an application",
+        "altLabels" : [ ],
+        "parent" : "access"
+      }, {
+        "code" : "request",
+        "label" : "Requests",
+        "altLabels" : [ ]
+      }, {
+        "code" : "request.equipment",
+        "label" : "New equipment",
+        "altLabels" : [ ],
+        "parent" : "request"
+      }, {
+        "code" : "request.software",
+        "label" : "Software installation",
+        "altLabels" : [ ],
+        "parent" : "request"
+      }, {
+        "code" : "request.report",
+        "label" : "Report or data extract",
+        "altLabels" : [ ],
+        "parent" : "request"
+      }, {
+        "code" : "request.onboarding",
+        "label" : "New starter set-up",
+        "altLabels" : [ ],
+        "parent" : "request"
+      }, {
+        "code" : "request.other",
+        "label" : "Other request",
+        "altLabels" : [ ],
+        "parent" : "request"
+      } ],
+      "source" : {
+        "kind" : "TREE",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "categories",
+        "codeColumn" : "category_code",
+        "labelColumn" : "label",
+        "parentColumn" : "parent_code"
+      },
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "self-reference" ],
+        "score" : 0.9,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.591844Z"
+      }
+    }, {
+      "key" : "ci_class",
+      "name" : "CI class",
+      "concepts" : [ {
+        "code" : "service",
+        "label" : "Business service",
+        "altLabels" : [ ]
+      }, {
+        "code" : "service.customer",
+        "label" : "Customer-facing service",
+        "altLabels" : [ ],
+        "parent" : "service"
+      }, {
+        "code" : "service.internal",
+        "label" : "Internal service",
+        "altLabels" : [ ],
+        "parent" : "service"
+      }, {
+        "code" : "application",
+        "label" : "Application",
+        "altLabels" : [ ]
+      }, {
+        "code" : "application.inhouse",
+        "label" : "In-house application",
+        "altLabels" : [ ],
+        "parent" : "application"
+      }, {
+        "code" : "application.packaged",
+        "label" : "Packaged application",
+        "altLabels" : [ ],
+        "parent" : "application"
+      }, {
+        "code" : "application.hosted",
+        "label" : "Hosted application",
+        "altLabels" : [ ],
+        "parent" : "application"
+      }, {
+        "code" : "server",
+        "label" : "Server",
+        "altLabels" : [ ]
+      }, {
+        "code" : "server.physical",
+        "label" : "Physical server",
+        "altLabels" : [ ],
+        "parent" : "server"
+      }, {
+        "code" : "server.virtual",
+        "label" : "Virtual machine",
+        "altLabels" : [ ],
+        "parent" : "server"
+      }, {
+        "code" : "server.cloud",
+        "label" : "Cloud instance",
+        "altLabels" : [ ],
+        "parent" : "server"
+      }, {
+        "code" : "database",
+        "label" : "Database",
+        "altLabels" : [ ]
+      }, {
+        "code" : "database.relational",
+        "label" : "Relational database",
+        "altLabels" : [ ],
+        "parent" : "database"
+      }, {
+        "code" : "database.keyvalue",
+        "label" : "Key-value store",
+        "altLabels" : [ ],
+        "parent" : "database"
+      }, {
+        "code" : "database.analytics",
+        "label" : "Analytics store",
+        "altLabels" : [ ],
+        "parent" : "database"
+      }, {
+        "code" : "network",
+        "label" : "Network device",
+        "altLabels" : [ ]
+      }, {
+        "code" : "network.router",
+        "label" : "Router",
+        "altLabels" : [ ],
+        "parent" : "network"
+      }, {
+        "code" : "network.switch",
+        "label" : "Switch",
+        "altLabels" : [ ],
+        "parent" : "network"
+      }, {
+        "code" : "network.firewall",
+        "label" : "Firewall",
+        "altLabels" : [ ],
+        "parent" : "network"
+      }, {
+        "code" : "network.accesspoint",
+        "label" : "Wireless access point",
+        "altLabels" : [ ],
+        "parent" : "network"
+      } ],
+      "source" : {
+        "kind" : "TREE",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "ci_classes",
+        "codeColumn" : "class_code",
+        "labelColumn" : "label",
+        "parentColumn" : "parent_code"
+      },
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "self-reference" ],
+        "score" : 0.9,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.591885Z"
+      }
+    }, {
+      "key" : "team",
+      "name" : "Teams",
+      "concepts" : [ {
+        "code" : "SD",
+        "label" : "Service Desk",
+        "altLabels" : [ ]
+      }, {
+        "code" : "EUC",
+        "label" : "Workplace and Devices",
+        "altLabels" : [ ]
+      }, {
+        "code" : "NET",
+        "label" : "Network and Connectivity",
+        "altLabels" : [ ]
+      }, {
+        "code" : "STORE",
+        "label" : "Store Systems",
+        "altLabels" : [ ]
+      }, {
+        "code" : "APPS",
+        "label" : "Business Applications",
+        "altLabels" : [ ]
+      }, {
+        "code" : "INFRA",
+        "label" : "Servers and Databases",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "LOOKUP",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "teams",
+        "codeColumn" : "team_id",
+        "labelColumn" : "name"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "lookup-table" ],
+        "score" : 0.7,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606114Z"
+      }
+    }, {
+      "key" : "change_kind",
+      "name" : "Change kind",
+      "concepts" : [ {
+        "code" : "emergency",
+        "label" : "emergency",
+        "altLabels" : [ ]
+      }, {
+        "code" : "normal",
+        "label" : "normal",
+        "altLabels" : [ ]
+      }, {
+        "code" : "standard",
+        "label" : "standard",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "changes",
+        "codeColumn" : "change_kind",
+        "labelColumn" : "change_kind"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values" ],
+        "score" : 0.6,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606148Z"
+      }
+    }, {
+      "key" : "change_risk",
+      "name" : "Change risk",
+      "concepts" : [ {
+        "code" : "high",
+        "label" : "high",
+        "altLabels" : [ ]
+      }, {
+        "code" : "low",
+        "label" : "low",
+        "altLabels" : [ ]
+      }, {
+        "code" : "medium",
+        "label" : "medium",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "changes",
+        "codeColumn" : "risk",
+        "labelColumn" : "risk"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values" ],
+        "score" : 0.6,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606154Z"
+      }
+    }, {
+      "key" : "change_status",
+      "name" : "Change status",
+      "concepts" : [ {
+        "code" : "approved",
+        "label" : "approved",
+        "altLabels" : [ ]
+      }, {
+        "code" : "cancelled",
+        "label" : "cancelled",
+        "altLabels" : [ ]
+      }, {
+        "code" : "completed",
+        "label" : "completed",
+        "altLabels" : [ ]
+      }, {
+        "code" : "failed",
+        "label" : "failed",
+        "altLabels" : [ ]
+      }, {
+        "code" : "in_progress",
+        "label" : "in_progress",
+        "altLabels" : [ ]
+      }, {
+        "code" : "rejected",
+        "label" : "rejected",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "changes",
+        "codeColumn" : "status",
+        "labelColumn" : "status"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values" ],
+        "score" : 0.6,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606158Z"
+      }
+    }, {
+      "key" : "configuration_item_status",
+      "name" : "Configuration item status",
+      "concepts" : [ {
+        "code" : "degraded",
+        "label" : "degraded",
+        "altLabels" : [ ]
+      }, {
+        "code" : "down",
+        "label" : "down",
+        "altLabels" : [ ]
+      }, {
+        "code" : "maintenance",
+        "label" : "maintenance",
+        "altLabels" : [ ]
+      }, {
+        "code" : "operational",
+        "label" : "operational",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "configuration_items",
+        "codeColumn" : "status",
+        "labelColumn" : "status"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values" ],
+        "score" : 0.6,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606162Z"
+      }
+    }, {
+      "key" : "problem_status",
+      "name" : "Problem status",
+      "concepts" : [ {
+        "code" : "known_error",
+        "label" : "known_error",
+        "altLabels" : [ ]
+      }, {
+        "code" : "open",
+        "label" : "open",
+        "altLabels" : [ ]
+      }, {
+        "code" : "resolved",
+        "label" : "resolved",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "problems",
+        "codeColumn" : "status",
+        "labelColumn" : "status"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values" ],
+        "score" : 0.6,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606170Z"
+      }
+    }, {
+      "key" : "ticket_kind",
+      "name" : "Ticket kind",
+      "concepts" : [ {
+        "code" : "incident",
+        "label" : "incident",
+        "altLabels" : [ ]
+      }, {
+        "code" : "request",
+        "label" : "request",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "tickets",
+        "codeColumn" : "kind",
+        "labelColumn" : "kind"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values" ],
+        "score" : 0.6,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606175Z"
+      }
+    }, {
+      "key" : "ticket_status",
+      "name" : "Ticket status",
+      "concepts" : [ {
+        "code" : "closed",
+        "label" : "closed",
+        "altLabels" : [ ]
+      }, {
+        "code" : "resolved",
+        "label" : "resolved",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "tickets",
+        "codeColumn" : "status",
+        "labelColumn" : "status"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values" ],
+        "score" : 0.6,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606180Z"
+      }
+    }, {
+      "key" : "ticket_channel",
+      "name" : "Ticket channel",
+      "concepts" : [ {
+        "code" : "email",
+        "label" : "email",
+        "altLabels" : [ ]
+      }, {
+        "code" : "monitoring",
+        "label" : "monitoring",
+        "altLabels" : [ ]
+      }, {
+        "code" : "phone",
+        "label" : "phone",
+        "altLabels" : [ ]
+      }, {
+        "code" : "portal",
+        "label" : "portal",
+        "altLabels" : [ ]
+      }, {
+        "code" : "walk-in",
+        "label" : "walk-in",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "tickets",
+        "codeColumn" : "channel",
+        "labelColumn" : "channel"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values" ],
+        "score" : 0.6,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606184Z"
+      }
+    }, {
+      "key" : "change_backout_plan",
+      "name" : "Change backout plan",
+      "concepts" : [ {
+        "code" : "Detach the new disk; nothing else changes.",
+        "label" : "Detach the new disk; nothing else changes.",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Reinstall 3.7 from the package kept on pay-gw-01 and pay-gw-02.",
+        "label" : "Reinstall 3.7 from the package kept on pay-gw-01 and pay-gw-02.",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Restore the previous version from the snapshot taken before the change.",
+        "label" : "Restore the previous version from the snapshot taken before the change.",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "changes",
+        "codeColumn" : "backout_plan",
+        "labelColumn" : "backout_plan"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values-unnamed" ],
+        "score" : 0.4,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606188Z"
+      }
+    }, {
+      "key" : "requester_department",
+      "name" : "Requester department",
+      "concepts" : [ {
+        "code" : "Customer care",
+        "label" : "Customer care",
+        "altLabels" : [ ]
+      }, {
+        "code" : "E-commerce",
+        "label" : "E-commerce",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Finance",
+        "label" : "Finance",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Human resources",
+        "label" : "Human resources",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Management",
+        "label" : "Management",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Marketing",
+        "label" : "Marketing",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Purchasing",
+        "label" : "Purchasing",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Store team",
+        "label" : "Store team",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Transport",
+        "label" : "Transport",
+        "altLabels" : [ ]
+      }, {
+        "code" : "Warehouse",
+        "label" : "Warehouse",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "requesters",
+        "codeColumn" : "department",
+        "labelColumn" : "department"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values-unnamed" ],
+        "score" : 0.4,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606192Z"
+      }
+    }, {
+      "key" : "server_hosting",
+      "name" : "Server hosting",
+      "concepts" : [ {
+        "code" : "cloud",
+        "label" : "cloud",
+        "altLabels" : [ ]
+      }, {
+        "code" : "on premises",
+        "label" : "on premises",
+        "altLabels" : [ ]
+      }, {
+        "code" : "virtual",
+        "label" : "virtual",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "servers",
+        "codeColumn" : "hosting",
+        "labelColumn" : "hosting"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values-unnamed" ],
+        "score" : 0.4,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606196Z"
+      }
+    }, {
+      "key" : "ticket_priority",
+      "name" : "Ticket priority",
+      "concepts" : [ {
+        "code" : "P1",
+        "label" : "P1",
+        "altLabels" : [ ]
+      }, {
+        "code" : "P2",
+        "label" : "P2",
+        "altLabels" : [ ]
+      }, {
+        "code" : "P3",
+        "label" : "P3",
+        "altLabels" : [ ]
+      }, {
+        "code" : "P4",
+        "label" : "P4",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "tickets",
+        "codeColumn" : "priority",
+        "labelColumn" : "priority"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values-unnamed" ],
+        "score" : 0.4,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606200Z"
+      }
+    }, {
+      "key" : "ticket_resolution_code",
+      "name" : "Ticket resolution code",
+      "concepts" : [ {
+        "code" : "advice",
+        "label" : "advice",
+        "altLabels" : [ ]
+      }, {
+        "code" : "duplicate",
+        "label" : "duplicate",
+        "altLabels" : [ ]
+      }, {
+        "code" : "fixed",
+        "label" : "fixed",
+        "altLabels" : [ ]
+      }, {
+        "code" : "fulfilled",
+        "label" : "fulfilled",
+        "altLabels" : [ ]
+      }, {
+        "code" : "no_fault",
+        "label" : "no_fault",
+        "altLabels" : [ ]
+      } ],
+      "source" : {
+        "kind" : "VALUES",
+        "dataSourceName" : "Service desk data (demo)",
+        "table" : "tickets",
+        "codeColumn" : "resolution_code",
+        "labelColumn" : "resolution_code"
+      },
+      "status" : "REJECTED",
+      "provenance" : {
+        "signals" : [ "few-values-unnamed" ],
+        "score" : 0.4,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.606204Z"
+      }
+    }, {
+      "key" : "business_impact",
+      "name" : "Business impact",
+      "concepts" : [ {
+        "code" : "store_down",
+        "label" : "A store cannot sell",
+        "altLabels" : [ "store down" ]
+      }, {
+        "code" : "several",
+        "label" : "Several people or tills",
+        "altLabels" : [ ]
+      }, {
+        "code" : "one",
+        "label" : "One person",
+        "altLabels" : [ ]
+      }, {
+        "code" : "none",
+        "label" : "No business impact",
+        "altLabels" : [ ]
+      } ],
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "manual" ],
+        "score" : 1.0,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.591893Z"
+      }
+    } ],
+    "specializations" : [ {
+      "key" : "application_is_configuration_item",
+      "subType" : "application",
+      "superType" : "configuration_item",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "shared-key" ],
+        "score" : 0.9,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.621428Z"
+      }
+    }, {
+      "key" : "database_is_configuration_item",
+      "subType" : "database",
+      "superType" : "configuration_item",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "shared-key" ],
+        "score" : 0.9,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.621480Z"
+      }
+    }, {
+      "key" : "network_device_is_configuration_item",
+      "subType" : "network_device",
+      "superType" : "configuration_item",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "shared-key" ],
+        "score" : 0.9,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.621488Z"
+      }
+    }, {
+      "key" : "server_is_configuration_item",
+      "subType" : "server",
+      "superType" : "configuration_item",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "shared-key" ],
+        "score" : 0.9,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.621494Z"
+      }
+    }, {
+      "key" : "service_is_configuration_item",
+      "subType" : "service",
+      "superType" : "configuration_item",
+      "status" : "ACCEPTED",
+      "provenance" : {
+        "signals" : [ "shared-key" ],
+        "score" : 0.9,
+        "confirmedBy" : "admin",
+        "confirmedAt" : "2026-12-07T23:10:00.621499Z"
+      }
+    } ]
+  },
+  "ownerWorkspace" : "service-desk",
+  "workspace" : "service-desk"
+}

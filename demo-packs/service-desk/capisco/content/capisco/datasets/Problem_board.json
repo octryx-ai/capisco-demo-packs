@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Problems with root cause, workaround and their linked incidents.",
+  "name" : "Problem board",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT * FROM servicedesk_cockpit.problem_board",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "fd895cc7-4213-418a-9761-1171a675859b"
+}
