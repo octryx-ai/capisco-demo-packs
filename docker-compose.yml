@@ -30,5 +30,25 @@ services:
     ports:
       - "127.0.0.1:${DESK_MAIL_SMTP_PORT:-55443}:3025"
       - "127.0.0.1:${DESK_MAIL_IMAP_PORT:-55444}:3143"
+  # Telemetry store of the observability pack: ClickHouse (Apache 2.0) with the OpenTelemetry tables ClickStack uses.
+  # Local credentials on 127.0.0.1 only, never use for real data. Started only with the profile "observability".
+  telemetry-db:
+    image: clickhouse/clickhouse-server:26.3
+    profiles: ["observability"]
+    environment:
+      CLICKHOUSE_DB: otel
+      CLICKHOUSE_USER: demo
+      CLICKHOUSE_PASSWORD: demo
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    ports:
+      - "127.0.0.1:${TELEMETRY_DB_HTTP_PORT:-55446}:8123"
+    volumes:
+      - telemetry-db-data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8123/ping || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
 volumes:
   demo-db-data:
+  telemetry-db-data:

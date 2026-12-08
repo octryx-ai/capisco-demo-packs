@@ -1,0 +1,36 @@
+id: observability
+version: 0.1.0
+name: Observability
+status: active
+description: >
+  Monitoring of a fictional online bookshop with two shops (tenants) and six services, in Capisco instead of a
+  separate monitoring tool: OpenTelemetry logs, traces and metrics in ClickHouse (the ClickStack table layout),
+  an operations overview with request rate, failed calls and latency per service, CPU, a service map and the latest
+  errors; log search with facets and a side window per line; trace points and waterfalls; one time range for the
+  whole page with zoom by dragging. A live feed keeps the data current and can play a payment outage; a user of one
+  shop sees only that shop; an error line opens an incident through a workflow.
+datasets:
+  - id: fernhill-telemetry
+    source: pipelines/generate.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
+    seed: 42
+profiles:
+  quickstart: {hours: 24, peak_shoppers_per_minute: 6}
+  standard: {hours: 168, peak_shoppers_per_minute: 24}
+components:
+  datasets: datasets/sources.yaml
+  pipelines:
+    - pipelines/schema.sql
+    - pipelines/generate.py
+    - pipelines/load.py
+    - pipelines/live.py
+    - pipelines/validate.py
+  capisco:
+    - capisco/install.py
+    - capisco/pages.py
+    - capisco/capisco_api.py
+  tests: tests/
