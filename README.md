@@ -20,6 +20,37 @@ Each pack is a different kind of application, built only from Capisco's widgets,
 README walks from an empty Capisco to the finished pages and explains where every piece of data comes from. The packs
 need [Capisco 0.0.3](https://github.com/octryx-ai/capisco/releases/tag/v0.0.3) or newer; service-desk needs [Capisco 0.0.5](https://github.com/octryx-ai/capisco/releases/tag/v0.0.5) and the mail module of [capisco-modules 0.0.4](https://github.com/octryx-ai/capisco-modules/releases/tag/v0.0.4); observability needs [Capisco 0.0.6](https://github.com/octryx-ai/capisco/releases/tag/v0.0.6), and its open-source stack the telemetry modules of [capisco-modules 0.0.5](https://github.com/octryx-ai/capisco-modules/releases/tag/v0.0.5).
 
+## Releases and versions
+
+The current release is [v0.4.0](https://github.com/octryx-ai/capisco-demo-packs/releases/tag/v0.4.0) (changes:
+[CHANGELOG.md](CHANGELOG.md)). Each pack names the Capisco and module releases it was checked with:
+
+| Pack | Pack version | Capisco | capisco-modules |
+| --- | --- | --- | --- |
+| observability | 0.2.0 | [v0.0.6](https://github.com/octryx-ai/capisco/releases/tag/v0.0.6) | [v0.0.5](https://github.com/octryx-ai/capisco-modules/releases/tag/v0.0.5) (`loki`, `tempo`, `search`, `prometheus`), only for the open-source stack |
+| service-desk | 0.1.0 | v0.0.5 or newer | v0.0.4 or newer (`mail`) |
+| industrial-iot, retail-intelligence, digital-banking | see their manifests | v0.0.3 or newer | - |
+
+The Capisco release offers the backend jar and the module API; the modules release offers one jar per module. Put
+module jars into Capisco's `plugins/` folder (`java -Dloader.path=plugins/ -jar capisco-<version>.jar`).
+
+## Compare sources side by side
+
+The observability pack shows the same pages on two stacks: the application **Operations** reads ClickHouse with the
+OpenTelemetry tables, the application **Operations (open source stack)** reads Loki, Tempo, Prometheus and
+OpenSearch through the Capisco modules. Both get the same data and stay current with one live feed:
+
+```sh
+cd demo-packs/observability
+make quickstart sources-up sources-load
+make live SOURCES=1 INCIDENT=20 &          # both stacks current, an outage in the EU shop for 20 minutes
+make capisco-install SOURCES=1             # both applications (needs CAPISCO_URL and the passwords)
+```
+
+Open both applications in two tabs, choose the same time range and watch the outage arrive in each. Sign in as
+`ops.eu` to see that each source answers only for its shop. Settings for the modules: the pack's README, "The
+open-source stack".
+
 ## Pack layout
 
 ```
