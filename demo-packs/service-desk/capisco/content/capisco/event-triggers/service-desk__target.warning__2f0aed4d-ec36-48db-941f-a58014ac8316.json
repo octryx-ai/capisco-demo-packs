@@ -1,0 +1,8 @@
+{
+  "enabled" : true,
+  "ownerWorkspace" : "service-desk",
+  "triggerType" : "target.warning",
+  "workflowName" : "Target at risk",
+  "workflowUuid" : "2f0aed4d-ec36-48db-941f-a58014ac8316",
+  "workspace" : "service-desk"
+}

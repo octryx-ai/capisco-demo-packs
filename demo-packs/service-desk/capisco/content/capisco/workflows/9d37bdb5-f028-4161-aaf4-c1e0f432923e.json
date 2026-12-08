@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Answers the requester by mail from the desk's mailbox (signature, ticket number and conversation reference in the subject, threaded to the message answered) or adds an internal note, which is never mailed. An agent's first answer is the first response.",
+  "entry_point" : "start",
+  "name" : "Reply to ticket",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "9d37bdb5-f028-4161-aaf4-c1e0f432923e"
+}

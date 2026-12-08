@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Milestones of every ticket from its own times: opened, first answer, escalated, resolved, closed.",
+  "name" : "Ticket timeline",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT * FROM servicedesk_cockpit.ticket_timeline",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "cb8f5f69-60c2-4745-8733-080900ae2f67"
+}

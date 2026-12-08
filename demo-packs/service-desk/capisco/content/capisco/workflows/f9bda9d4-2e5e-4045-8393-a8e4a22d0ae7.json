@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Assigns the most urgent new ticket of the caller's team to the caller.",
+  "entry_point" : "start",
+  "name" : "Take next ticket",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "f9bda9d4-2e5e-4045-8393-a8e4a22d0ae7"
+}

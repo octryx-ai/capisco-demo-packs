@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Changes with window in Bangkok time, CAB decision and the services they touch.",
+  "name" : "Change schedule",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT * FROM servicedesk_cockpit.change_board",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "f95fad2e-b88c-43da-bbdd-9aa501e383a4"
+}

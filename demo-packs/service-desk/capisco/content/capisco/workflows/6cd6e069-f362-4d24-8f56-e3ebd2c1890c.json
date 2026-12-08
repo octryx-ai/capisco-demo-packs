@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Gives an open ticket to an agent, moves it to the agent's team and makes the agent a watcher of its conversation.",
+  "entry_point" : "start",
+  "name" : "Assign ticket",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "6cd6e069-f362-4d24-8f56-e3ebd2c1890c"
+}

@@ -1,0 +1,23 @@
+Service Desk demo pack
+Part of Capisco Demo Packs. Copyright 2026 The Capisco Authors.
+The code, definitions and Capisco content in this pack are licensed under the Apache License, Version 2.0 (see the
+repository's LICENSE).
+
+Third-party data used
+---------------------
+
+None. The pack uses no external dataset and calls no public service.
+
+Third-party software run, not redistributed
+-------------------------------------------
+
+GreenMail (https://greenmail-mail-test.github.io/greenmail/, Apache License 2.0) runs as the container image
+greenmail/standalone from the repository's docker-compose.yml (profile "mail") as the local test mail server.
+
+Synthetic data
+--------------
+
+The company, its sites, people, configuration items, tickets, problems and changes are generated locally with a
+fixed seed. Names are built from syllables and refer to no real person or company. Host names, addresses and
+software versions are invented. The service levels, escalation rules and CAB decisions illustrate how a desk can
+work; they are no advice for running a real one.

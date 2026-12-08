@@ -1,0 +1,8 @@
+{
+  "body" : "Hello {{requester.name}},\n\nwe have passed this to the supplier; their case number is {{record.supplier_case}}. We follow up on {{record.follow_up_on}}.\n\n{{me.name}}",
+  "language" : "en",
+  "name" : "Supplier is on it",
+  "ownerWorkspace" : "service-desk",
+  "prompts" : [ ],
+  "workspace" : "service-desk"
+}

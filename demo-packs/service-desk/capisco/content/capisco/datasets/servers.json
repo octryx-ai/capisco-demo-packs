@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Created by the ontology for table servers",
+  "name" : "servers",
+  "ownerWorkspace" : "service-desk",
+  "query" : null,
+  "table_name" : "servers",
+  "type" : "STATIC",
+  "uuid" : "c24c8b18-d748-4c1a-b3df-0a4e07b7bd04"
+}

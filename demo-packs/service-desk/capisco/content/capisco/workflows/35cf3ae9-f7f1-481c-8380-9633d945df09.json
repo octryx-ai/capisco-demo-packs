@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Sets a ticket to waiting for the requester and pauses its service targets; the requester's answer by mail (Mail received) runs them again.",
+  "entry_point" : "start",
+  "name" : "Wait for requester",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "35cf3ae9-f7f1-481c-8380-9633d945df09"
+}

@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Created by the ontology for table ci_relations",
+  "name" : "ci_relations",
+  "ownerWorkspace" : "service-desk",
+  "query" : null,
+  "table_name" : "ci_relations",
+  "type" : "STATIC",
+  "uuid" : "823f11f4-7f0c-4ce6-8fa7-987e3695ef78"
+}

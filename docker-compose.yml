@@ -16,5 +16,19 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+  # Local test mail server of the service-desk pack: GreenMail (Apache 2.0), SMTP and IMAP without TLS on 127.0.0.1
+  # only. Mail never leaves it; every address gets a mailbox when mail arrives for it. Started only with the profile
+  # "mail" (make mail-up in demo-packs/service-desk), which also chooses the password of the desk's mailbox.
+  desk-mail:
+    image: greenmail/standalone:2.1.17
+    profiles: ["mail"]
+    environment:
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.smtp -Dgreenmail.setup.test.imap -Dgreenmail.hostname=0.0.0.0
+        -Dgreenmail.users=it-help:${DESK_MAIL_PASSWORD:-}@valunthi.example
+        -Dgreenmail.users.login=local_part
+    ports:
+      - "127.0.0.1:${DESK_MAIL_SMTP_PORT:-55443}:3025"
+      - "127.0.0.1:${DESK_MAIL_IMAP_PORT:-55444}:3143"
 volumes:
   demo-db-data:

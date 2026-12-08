@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Reopens a resolved ticket (requester or IT staff).",
+  "entry_point" : "start",
+  "name" : "Reopen ticket",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "dfe1474b-b637-4bbc-a5ef-bfd9e756581c"
+}

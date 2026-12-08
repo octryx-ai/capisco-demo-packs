@@ -1,0 +1,6 @@
+{
+  "_valueTravels" : false,
+  "description" : "Read-only role for the service desk (SELECT on schemas servicedesk, servicedesk_cockpit)",
+  "name" : "DESK_READER_USER",
+  "secret" : false
+}

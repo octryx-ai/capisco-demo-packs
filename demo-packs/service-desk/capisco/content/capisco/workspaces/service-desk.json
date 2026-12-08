@@ -1,0 +1,10 @@
+{
+  "applications" : [ "IT Service Desk", "IT Help" ],
+  "color" : "#6b3fa0",
+  "description" : "Tickets, changes, the CMDB and service levels of Valunthi Home's IT department",
+  "icon" : "Headset",
+  "key" : "service-desk",
+  "name" : "Service Desk",
+  "sortOrder" : 50,
+  "startPath" : "/appbuilder/e953493a-8a9a-4e39-bde3-f5afc8277b08/view"
+}

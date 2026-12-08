@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "applications": 2,
+    "calendars": 1,
+    "datasets": 24,
+    "datasources": 2,
+    "environment": 5,
+    "event-triggers": 3,
+    "menu": 8,
+    "ontology": 1,
+    "pages": 7,
+    "pages/layout": 7,
+    "service-targets": 7,
+    "snippets": 3,
+    "workflows": 17,
+    "workflows/graph": 17,
+    "workspaces": 1
+  },
+  "exportedAt": "2026-12-08T00:10:02.942554",
+  "failed": [],
+  "kinds": [],
+  "scope": {
+    "applications": [
+      "IT Help",
+      "IT Service Desk"
+    ],
+    "workspace": "service-desk"
+  }
+}

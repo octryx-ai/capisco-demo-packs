@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Tickets opened, resolved and still open per day (Bangkok time).",
+  "name" : "Daily ticket flow",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT * FROM servicedesk_cockpit.daily_flow",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "5fcdaa8a-378b-43b9-9dc5-af19ba295061"
+}

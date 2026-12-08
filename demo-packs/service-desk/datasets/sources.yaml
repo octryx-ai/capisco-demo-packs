@@ -1,0 +1,22 @@
+# Data sources of the service-desk pack. Everything is generated locally from a seed; nothing is downloaded and
+# nothing listed here is bundled with the repository.
+datasets:
+  - id: desk-synthetic
+    name: Synthetic service desk
+    role: >-
+      the IT department of a fictional retailer (sites, teams, agents, staff), its CMDB (services, applications,
+      servers, databases, network devices and their dependencies, the CI class tree), 90 days of incidents and
+      requests with their timelines and service level targets, problems and changes with CAB decisions
+    source: deskworld/world.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
+    seed: 42
+    target: data/
+    boundaries:
+      - Person names come from a syllable generator and name no real person; the company Valunthi Home is invented.
+      - Thai provinces and cities are used only as the places of fictional stores; addresses do not exist.
+      - Host names, IP addresses (10.x private ranges), software names and versions are invented for the demo.
+      - Ticket texts are written for the pack; they describe no real outage of any real company.

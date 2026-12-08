@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Dependencies between CIs as graph edges, with kind, status and country of both ends.",
+  "name" : "CI dependencies",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT * FROM servicedesk_cockpit.cmdb_edges",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "2e51ddcc-7eb5-4a36-85c8-57721a4c4c2a"
+}

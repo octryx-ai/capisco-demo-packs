@@ -1,0 +1,15 @@
+{
+  "applicationName" : "IT Help",
+  "external" : null,
+  "icon" : "LifeBuoy",
+  "parentUuid" : "d462b0b8-07c0-40ce-8614-ff2ca1cd7097",
+  "path" : "/appbuilder/6238ceff-d52d-4c1b-9555-54a9fb42c907/view",
+  "position" : 10,
+  "roles" : [ ],
+  "stages" : null,
+  "title" : "Self-service portal",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "eb9aa481-f9b9-4ee3-8494-95c3a949945f",
+  "visible" : true
+}

@@ -1,0 +1,21 @@
+{
+  "active" : true,
+  "definition" : {
+    "targets" : [ {
+      "key" : "response",
+      "label" : "First response",
+      "minutes" : 15,
+      "warnPercent" : 75,
+      "onReopen" : "KEEP"
+    }, {
+      "key" : "resolution",
+      "label" : "Resolution",
+      "minutes" : 240,
+      "warnPercent" : 80,
+      "onReopen" : "CONTINUE"
+    } ]
+  },
+  "name" : "Incident P1",
+  "ownerWorkspace" : "service-desk",
+  "workspace" : "service-desk"
+}

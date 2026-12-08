@@ -1,0 +1,15 @@
+{
+  "applicationName" : "IT Service Desk",
+  "external" : null,
+  "icon" : "ListChecks",
+  "parentUuid" : "daa7fbd1-35c1-42c4-8983-edd4bfd98e6d",
+  "path" : "/appbuilder/be135190-5f45-428a-9fec-c64e9b2d8eb6/view",
+  "position" : 20,
+  "roles" : [ "IT_AGENT" ],
+  "stages" : null,
+  "title" : "Service desk",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "ffddbfd0-bf41-47e4-8000-c678edc95864",
+  "visible" : true
+}

@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Starts an approved change or records how it ended.",
+  "entry_point" : "start",
+  "name" : "Record change outcome",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "03d289fa-d079-4e2a-8d22-4b08a7a7fb1b"
+}

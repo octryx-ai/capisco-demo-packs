@@ -1,0 +1,22 @@
+{
+  "active" : true,
+  "definition" : {
+    "calendar" : "Valunthi IT desk hours",
+    "targets" : [ {
+      "key" : "response",
+      "label" : "First response",
+      "minutes" : 60,
+      "warnPercent" : 75,
+      "onReopen" : "KEEP"
+    }, {
+      "key" : "resolution",
+      "label" : "Resolution",
+      "minutes" : 480,
+      "warnPercent" : 80,
+      "onReopen" : "CONTINUE"
+    } ]
+  },
+  "name" : "Incident P2",
+  "ownerWorkspace" : "service-desk",
+  "workspace" : "service-desk"
+}

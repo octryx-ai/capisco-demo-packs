@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Share of tickets resolved within target and MTTR per week and team.",
+  "name" : "Service levels by week",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT * FROM servicedesk_cockpit.sla_weekly",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "5282d481-22d1-42f7-846e-0fefcf3c1536"
+}

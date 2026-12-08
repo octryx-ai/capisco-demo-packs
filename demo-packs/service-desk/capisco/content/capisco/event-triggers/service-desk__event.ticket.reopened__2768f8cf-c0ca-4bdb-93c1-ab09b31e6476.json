@@ -1,0 +1,8 @@
+{
+  "enabled" : true,
+  "ownerWorkspace" : "service-desk",
+  "triggerType" : "event.ticket.reopened",
+  "workflowName" : "Ticket reopened",
+  "workflowUuid" : "2768f8cf-c0ca-4bdb-93c1-ab09b31e6476",
+  "workspace" : "service-desk"
+}

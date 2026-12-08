@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Opens a ticket for a new mail to the desk (category, priority and CI from the subject, team from the database), ties the conversation to it, starts its service targets in Capisco, notes the triage and confirms by an automatic mail. An answer to a waiting ticket runs the clocks again, one to a resolved ticket opens it again; automatic mail never gets here.",
+  "entry_point" : "start",
+  "name" : "Mail received",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "ce656990-5b52-43d9-9ca6-f990d2292eaa"
+}

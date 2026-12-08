@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Last 30 days per team: resolution within target, response, MTTR, satisfaction, open backlog.",
+  "name" : "Team service levels",
+  "ownerWorkspace" : "service-desk",
+  "query" : "SELECT * FROM servicedesk_cockpit.team_service_levels",
+  "table_name" : null,
+  "type" : "VIRTUAL",
+  "uuid" : "ea19de6c-d21c-4c17-99ac-7fcf32e07076"
+}

@@ -1,0 +1,62 @@
+id: service-desk
+version: 0.1.0
+name: Service Desk
+status: active
+description: >
+  The IT department of a fictional home-goods retailer in Thailand runs its service desk on Capisco instead of a
+  licensed service-management suite: tickets come in by mail (IMAP, a local GreenMail for the demo), agents answer
+  by mail with signature and ticket number from the ticket page's conversation (Capisco's conversation store),
+  customer replies thread back, internal notes stay internal and absence notices reopen nothing; a work queue with
+  service level countdowns, changes with a four-eyes CAB approval, a CMDB with an ontology (types, is-a,
+  dependencies, the CI class taxonomy) published through the staging import, service level reporting, and a
+  portal where staff follow their tickets. Every button runs a workflow; a recurring workflow escalates missed
+  targets.
+datasets:
+  - id: desk-synthetic
+    source: deskworld/world.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
+    seed: 42
+profiles:
+  quickstart: {tickets: 1980, seed_mails: 54, configuration_items: 150, changes: 135, problems: 40}
+  standard: {tickets_per_day: 233, configuration_items: 150}
+components:
+  datasets: datasets/sources.yaml
+  pipelines:
+    - deskworld/world.py
+    - deskworld/org.py
+    - deskworld/cmdb.py
+    - deskworld/tickets.py
+    - deskworld/talk.py
+    - deskworld/inbox.py
+    - pipelines/schema.sql
+    - pipelines/generate.py
+    - pipelines/load.py
+    - pipelines/desk_rules.sql
+    - pipelines/cockpit.sql
+    - pipelines/mail_server.py
+    - pipelines/send_mail.py
+  ontology:
+    - capisco/authoring/ontology.py
+    - capisco/content/capisco/ontology/service-desk.json
+  dashboards:
+    - capisco/authoring/page_work.py
+    - capisco/authoring/page_ticket.py
+    - capisco/authoring/page_changes.py
+    - capisco/authoring/page_cmdb.py
+    - capisco/authoring/page_levels.py
+    - capisco/authoring/page_portal.py
+  workflows:
+    - capisco/authoring/workflows.py
+    - capisco/authoring/mail_flows.py
+    - capisco/authoring/change_flows.py
+  capisco:
+    - capisco/README.md
+    - capisco/install.py
+    - capisco/install_mail.py
+    - capisco/service-desk.zip
+    - capisco/content/capisco/manifest.json
+  tests: tests/

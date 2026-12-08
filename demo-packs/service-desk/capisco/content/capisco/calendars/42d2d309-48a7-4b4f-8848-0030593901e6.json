@@ -1,0 +1,11 @@
+{
+  "active" : true,
+  "description" : null,
+  "holidays" : "[]",
+  "name" : "Valunthi IT desk hours",
+  "tenant_id" : null,
+  "time_zone" : "Asia/Bangkok",
+  "uuid" : "42d2d309-48a7-4b4f-8848-0030593901e6",
+  "weekend_days" : "",
+  "working_hours" : "{\"FRIDAY\": [\"07:00-22:00\"], \"MONDAY\": [\"07:00-22:00\"], \"SUNDAY\": [\"07:00-22:00\"], \"TUESDAY\": [\"07:00-22:00\"], \"SATURDAY\": [\"07:00-22:00\"], \"THURSDAY\": [\"07:00-22:00\"], \"WEDNESDAY\": [\"07:00-22:00\"]}"
+}

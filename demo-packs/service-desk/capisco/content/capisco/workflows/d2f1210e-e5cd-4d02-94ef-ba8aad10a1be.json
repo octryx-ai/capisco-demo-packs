@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Resolves an open ticket with a resolution code and note and mails the note to the requester; an answer within three days opens the ticket again.",
+  "entry_point" : "start",
+  "name" : "Resolve ticket",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "d2f1210e-e5cd-4d02-94ef-ba8aad10a1be"
+}

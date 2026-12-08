@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pack: [industrial-iot, retail-intelligence, digital-banking]
+        pack: [industrial-iot, retail-intelligence, digital-banking, service-desk]
     env:
       DEMO_DB_PORT: "55440"
       # CI never downloads datasets: every pack runs on its synthetic data.

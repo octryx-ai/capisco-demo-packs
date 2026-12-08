@@ -1,0 +1,15 @@
+{
+  "applicationName" : "IT Service Desk",
+  "external" : null,
+  "icon" : "Network",
+  "parentUuid" : "daa7fbd1-35c1-42c4-8983-edd4bfd98e6d",
+  "path" : "/appbuilder/93182ed0-7eae-4ae3-ba33-45ace6fee37a/view",
+  "position" : 40,
+  "roles" : [ "IT_AGENT" ],
+  "stages" : null,
+  "title" : "CMDB",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "28fb55ba-bb68-432d-ae1f-83edd2561956",
+  "visible" : true
+}

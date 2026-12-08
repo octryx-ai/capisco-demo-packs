@@ -1,0 +1,8 @@
+{
+  "body" : "Hello {{requester.name}},\n\nuntil your device is back, please use {{record.loan_device}}. Give it back at the store office when we close {{conversation.reference}}.\n\n{{me.name}}",
+  "language" : "en",
+  "name" : "Loan device",
+  "ownerWorkspace" : "service-desk",
+  "prompts" : [ ],
+  "workspace" : "service-desk"
+}

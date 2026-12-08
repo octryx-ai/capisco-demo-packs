@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "Adds the caller as a watcher of the ticket's conversation, or removes them.",
+  "entry_point" : "start",
+  "name" : "Watch ticket",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "0760b843-bfa8-41ad-bda4-4d0e7926bb2c"
+}

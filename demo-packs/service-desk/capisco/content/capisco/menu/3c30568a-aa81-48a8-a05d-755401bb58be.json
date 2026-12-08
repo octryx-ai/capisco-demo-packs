@@ -1,0 +1,15 @@
+{
+  "applicationName" : "IT Service Desk",
+  "external" : null,
+  "icon" : "CalendarRange",
+  "parentUuid" : "daa7fbd1-35c1-42c4-8983-edd4bfd98e6d",
+  "path" : "/appbuilder/cfddbe34-fe86-4d5e-8d44-bb5050573e9f/view",
+  "position" : 30,
+  "roles" : [ "IT_AGENT" ],
+  "stages" : null,
+  "title" : "Changes",
+  "translation_key" : null,
+  "type" : "item",
+  "uuid" : "3c30568a-aa81-48a8-a05d-755401bb58be",
+  "visible" : true
+}

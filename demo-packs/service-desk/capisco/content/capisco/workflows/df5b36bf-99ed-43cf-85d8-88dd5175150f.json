@@ -1,0 +1,10 @@
+{
+  "active" : true,
+  "current_version" : 2,
+  "description" : "The requester rates a resolved ticket.",
+  "entry_point" : "start",
+  "name" : "Rate ticket",
+  "ownerWorkspace" : "service-desk",
+  "stages" : null,
+  "uuid" : "df5b36bf-99ed-43cf-85d8-88dd5175150f"
+}

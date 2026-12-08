@@ -1,0 +1,10 @@
+{
+  "datasourceName" : "Service desk data (demo)",
+  "description" : "Created by the ontology for table network_devices",
+  "name" : "network_devices",
+  "ownerWorkspace" : "service-desk",
+  "query" : null,
+  "table_name" : "network_devices",
+  "type" : "STATIC",
+  "uuid" : "3c8002c8-9aac-43dc-b0f4-6d8978a31fa1"
+}

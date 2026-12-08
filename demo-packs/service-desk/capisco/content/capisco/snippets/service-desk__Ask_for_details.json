@@ -1,0 +1,8 @@
+{
+  "body" : "Hello {{requester.name}},\n\nto go on with this we need {{prompt.what}}. Just answer this mail; the ticket waits for you until then.\n\n{{me.name}}",
+  "language" : "en",
+  "name" : "Ask for details",
+  "ownerWorkspace" : "service-desk",
+  "prompts" : [ "what" ],
+  "workspace" : "service-desk"
+}

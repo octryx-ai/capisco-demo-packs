@@ -1,0 +1,16 @@
+{
+  "active" : true,
+  "color" : "#6b3fa0",
+  "description" : "Ask IT for help or for something new, and follow your own tickets",
+  "external_url" : null,
+  "icon" : "LifeBuoy",
+  "module_enabled" : null,
+  "module_roles_applied" : null,
+  "name" : "IT Help",
+  "roles" : [ ],
+  "slug" : "it-help",
+  "sort_order" : 11,
+  "stages" : null,
+  "start_path" : "/appbuilder/6238ceff-d52d-4c1b-9555-54a9fb42c907/view",
+  "type" : "BUILDER"
+}

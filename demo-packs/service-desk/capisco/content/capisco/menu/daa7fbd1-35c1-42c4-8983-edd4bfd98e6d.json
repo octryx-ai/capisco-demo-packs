@@ -1,0 +1,15 @@
+{
+  "applicationName" : "IT Service Desk",
+  "external" : null,
+  "icon" : "Headset",
+  "parentUuid" : null,
+  "path" : null,
+  "position" : 10,
+  "roles" : [ "IT_AGENT" ],
+  "stages" : null,
+  "title" : "Service desk",
+  "translation_key" : null,
+  "type" : "section",
+  "uuid" : "daa7fbd1-35c1-42c4-8983-edd4bfd98e6d",
+  "visible" : true
+}
