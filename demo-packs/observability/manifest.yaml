@@ -1,5 +1,5 @@
 id: observability
-version: 0.1.0
+version: 0.2.0
 name: Observability
 status: active
 description: >
@@ -29,8 +29,14 @@ components:
     - pipelines/load.py
     - pipelines/live.py
     - pipelines/validate.py
+    - pipelines/sources.py
+    - sources/loki.yaml
+    - sources/tempo.yaml
+    - sources/prometheus.yml
   capisco:
     - capisco/install.py
     - capisco/pages.py
     - capisco/capisco_api.py
+    - capisco/install_sources.py
+    - capisco/pages_sources.py
   tests: tests/

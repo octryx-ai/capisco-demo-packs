@@ -4,14 +4,22 @@ from __future__ import annotations
 import json
 
 import pages
+import pages_sources
 
 DATASETS = {"logs": "dataset:otel_logs", "spans": "dataset:otel_traces", "sums": "dataset:otel_metrics_sum",
             "gauges": "dataset:otel_metrics_gauge"}
 IDS = {name: i + 1 for i, name in enumerate(pages.PAGES)}
 
 
+SOURCES = {"logs": "connector:fernhill-loki", "search": "connector:fernhill-search", "traces": "connector:fernhill-tempo",
+           "metrics": "connector:fernhill-prometheus"}
+SOURCE_IDS = {name: i + 10 for i, name in enumerate(pages_sources.PAGES)}
+
+
 def layouts():
-    return {name: build(DATASETS, IDS) for name, build in pages.LAYOUTS.items()}
+    out = {name: build(DATASETS, IDS) for name, build in pages.LAYOUTS.items()}
+    out.update({f"oss {name}": build(SOURCES, SOURCE_IDS) for name, build in pages_sources.LAYOUTS.items()})
+    return out
 
 
 def widgets(layout):
@@ -34,7 +42,7 @@ def test_telemetry_queries_name_their_source_and_a_known_view():
              "telemetry.traces": {None, "list", "trace", "edges", "rates"}, "telemetry.metrics": {None, "series", "names"}}
     for layout in layouts().values():
         for q in layout["queries"]:
-            assert q["kind"] == "provider" and q["params"]["source"].startswith("dataset:otel_")
+            assert q["kind"] == "provider" and q["params"]["source"].startswith(("dataset:otel_", "connector:fernhill-"))
             assert q["params"].get("view") in views[q["providerId"]], q["name"]
             for key in ("include", "exclude"):
                 if key in q["params"]:
@@ -44,7 +52,7 @@ def test_telemetry_queries_name_their_source_and_a_known_view():
 def test_pages_with_a_time_range_offer_the_service_filter():
     for name, layout in layouts().items():
         header = layout["settings"].get("pageFilters")
-        if name == "Trace":
+        if name.endswith("Trace"):
             assert header is None
             continue
         assert header["time"]["name"] == "range" and header["filters"][0]["optionsQuery"] == "services"
