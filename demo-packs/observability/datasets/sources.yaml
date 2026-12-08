@@ -1,0 +1,9 @@
+# The observability pack has no external dataset: every row is generated locally.
+datasets:
+  - id: fernhill-telemetry
+    source: pipelines/generate.py
+    license_expected: Apache-2.0 (generator); output is produced locally by the user
+    license_status: not_applicable
+    redistribution: disabled
+    acquisition: generated
+    synthetic: true
