@@ -1,6 +1,6 @@
 """Where the desk's mail server is: GreenMail from `make mail-up` by default, or a real server from the environment.
 
-    python pipelines/mail_server.py password   # prints the GreenMail password of it-help@ (creates it once)
+    python pipelines/mail_server.py ensure-password   # creates the GreenMail password of it-help@ once; prints where it is
     python pipelines/mail_server.py wait       # waits until SMTP and IMAP of the mail server answer
 
 The GreenMail password is DESK_MAIL_PASSWORD, or a random one kept in data/mail/password (git-ignored, mode 600).
@@ -62,8 +62,10 @@ def wait(seconds: int = 60) -> None:
 
 
 def main(argv: list) -> int:
-    if argv[:1] == ["password"]:
-        print(password())
+    if argv[:1] == ["ensure-password"]:
+        # Creates the password file when needed; never prints the password itself.
+        password()
+        print("DESK_MAIL_PASSWORD" if os.environ.get("DESK_MAIL_PASSWORD") else PASSWORD_FILE)
     elif argv[:1] == ["wait"]:
         wait()
         print("mail server ready: SMTP %s:%d, IMAP %s:%d" % (*smtp(), *imap()))

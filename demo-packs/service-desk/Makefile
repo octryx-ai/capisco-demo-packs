@@ -40,7 +40,8 @@ down:  ## stop the demo PostgreSQL (and GreenMail); add VOLUMES=1 to delete the 
 # Mail (capisco/README.md, "Mail"). GreenMail keeps mail in memory only; the password of it-help@ is
 # DESK_MAIL_PASSWORD or a random one kept in data/mail/password.
 mail-up:  ## start GreenMail with the mailbox it-help@valunthi.example and wait until it answers
-	DESK_MAIL_PASSWORD="$$($(PYTHON) pipelines/mail_server.py password)" $(COMPOSE) --profile mail up -d desk-mail
+	$(PYTHON) pipelines/mail_server.py ensure-password >/dev/null
+	DESK_MAIL_PASSWORD="$${DESK_MAIL_PASSWORD:-$$(cat data/mail/password)}" $(COMPOSE) --profile mail up -d desk-mail
 	$(PYTHON) pipelines/mail_server.py wait
 
 mail-down:  ## stop GreenMail (the mail in it is gone)
