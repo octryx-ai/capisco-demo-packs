@@ -1,0 +1,7 @@
+# Prometheus for the demo: scrapes the shop's metrics from the live feed (pipelines/live.py --sources).
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: fernhill
+    static_configs:
+      - targets: ["host.docker.internal:55452"]

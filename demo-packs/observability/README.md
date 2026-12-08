@@ -76,6 +76,42 @@ local only). Open the application **Operations**:
    workflow answers with the incident it opened.
 4. On **Traces**, click a red point to see the slow trace as a waterfall, then open the tab with its log lines.
 
+## The open-source stack
+
+The same telemetry also lives in Loki, Tempo, Prometheus and OpenSearch, and a second application, **Operations
+(open source stack)**, shows it with the same widgets through the Capisco modules of
+[capisco-modules 0.0.5](https://github.com/octryx-ai/capisco-modules) (`loki`, `tempo`, `prometheus`, `search`).
+The page queries name `connector:fernhill-loki` instead of a dataset; nothing else changes. That is the point of
+the demo: one set of pages, any source, side by side.
+
+| Store | Port | What it holds | Capisco reads it with |
+| --- | --- | --- | --- |
+| Loki 3.5 | 55447 | log lines, labels `tenant`, `service_name`, `level`, `host`, the rest as structured metadata | module `loki` (tenant label) |
+| Tempo 2.8 | 55448 (OTLP 55449) | spans over OTLP, the shop in `resource.tenant.id` | module `tempo` (tenant attribute) |
+| Prometheus 3.5 | 55450 | `http_server_requests_total` and `process_cpu_utilization` per shop and service | module `prometheus` (tenant label) |
+| OpenSearch 2.19 | 55451 | log documents in ECS names, the shop in `tenant.id` | module `search` (tenant filter) |
+
+```bash
+make quickstart                 # ClickHouse and one day of data, as above
+make sources-up sources-load    # the four stores with the same day (Prometheus through promtool backfill)
+make live SOURCES=1             # keep ClickHouse and the stores current; Prometheus scrapes 127.0.0.1:55452
+make capisco-install SOURCES=1  # also the connectors and the application Operations (open source stack)
+```
+
+The four module jars go into Capisco's plugins folder (`-Dloader.path=plugins/`), and Capisco needs these settings
+(environment of the Capisco process):
+
+```bash
+CONNECTOR_POLICY_JSON='{"loopbackHosts":["127.0.0.1:55447","127.0.0.1:55448","127.0.0.1:55450","127.0.0.1:55451"]}'
+SPRING_APPLICATION_JSON='{"app":{"connectors":{"prometheus":{"tenant-metrics":"http_server_requests_total,process_cpu_utilization","labels":"service,outcome,job,instance"},"loki":{"severity-label":"level","stream-labels":"service_name,level,host"},"search":{"index":"logs-fernhill"}}}}'
+```
+
+Tempo does not answer service edges or rates, so this application has no service map; Prometheus counts requests,
+so it shows request and failure rates instead of latency percentiles. On Linux, Prometheus reaches the live feed's
+metrics only when `host.docker.internal` resolves inside the container (Docker Desktop does that); otherwise add
+`extra_hosts: ["host.docker.internal:host-gateway"]` to the `prometheus` service. OpenSearch runs without its
+security plugin and without disk watermarks: a local demo only.
+
 ## Reference
 
 ### Commands
@@ -90,6 +126,7 @@ local only). Open the application **Operations**:
 | `make test` | tests; the database tests run when ClickHouse answers |
 | `make capisco-install` | install the Capisco content (safe to repeat) |
 | `make down` | stop ClickHouse (`VOLUMES=1` also deletes its data) |
+| `make sources-up` / `sources-load` / `sources-down` | the open-source stack: start, fill with the same data, stop |
 
 ### Expected counts (quickstart, seed 42)
 

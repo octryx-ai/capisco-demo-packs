@@ -54,3 +54,25 @@ Signed in as `ops.eu`: only the EU shop, with the outage running live at the rig
 ![The EU user's overview](docs/screenshots/07-eu-user.webp)
 
 ![Dark mode](docs/screenshots/08-dark.webp)
+
+## Operations (open source stack)
+
+The same widgets on Loki, Tempo, Prometheus and OpenSearch: rates and CPU from Prometheus, errors from Loki.
+
+![Overview on the open-source stack](docs/screenshots/12-oss-overview.webp)
+
+A Loki error line with its trace from Tempo in the side window: two modules, one click.
+
+![A Loki line with its Tempo trace](docs/screenshots/13-loki-line-tempo-trace.webp)
+
+A Tempo trace with its log lines from Loki.
+
+![A Tempo trace with its Loki lines](docs/screenshots/15-tempo-trace-loki-logs.webp)
+
+Log search on OpenSearch: facets from aggregations, the same search line.
+
+![Log search on OpenSearch](docs/screenshots/14-opensearch-search.webp)
+
+Signed in as `ops.eu`: Prometheus, Loki and OpenSearch answer only for the EU shop.
+
+![The EU user on the open-source stack](docs/screenshots/16-oss-eu-user.webp)

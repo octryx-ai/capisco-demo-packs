@@ -49,6 +49,64 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+  # The open-source stack of the observability pack (profile observability-sources): the same telemetry in Loki,
+  # Tempo, Prometheus and OpenSearch, each read by its Capisco module.
+  loki:
+    image: grafana/loki:3.5.3
+    profiles: ["observability-sources"]
+    command: ["-config.file=/etc/loki/demo.yaml"]
+    ports:
+      - "127.0.0.1:${LOKI_PORT:-55447}:3100"
+    volumes:
+      - ./demo-packs/observability/sources/loki.yaml:/etc/loki/demo.yaml:ro
+      - loki-data:/loki
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3100/ready | grep -q ready || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  tempo:
+    image: grafana/tempo:2.8.2
+    profiles: ["observability-sources"]
+    command: ["-config.file=/etc/tempo/demo.yaml"]
+    ports:
+      - "127.0.0.1:${TEMPO_PORT:-55448}:3200"
+      - "127.0.0.1:${TEMPO_OTLP_PORT:-55449}:4318"
+    volumes:
+      - ./demo-packs/observability/sources/tempo.yaml:/etc/tempo/demo.yaml:ro
+      - tempo-data:/var/tempo
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: ["observability-sources"]
+    command: ["--config.file=/etc/prometheus/demo.yml", "--storage.tsdb.path=/prometheus"]
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-55450}:9090"
+    volumes:
+      - ./demo-packs/observability/sources/prometheus.yml:/etc/prometheus/demo.yml:ro
+      - prometheus-data:/prometheus
+  opensearch:
+    image: opensearchproject/opensearch:2.19.3
+    profiles: ["observability-sources"]
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+      # a local demo: no index blocks when the Docker disk runs full
+      cluster.routing.allocation.disk.threshold_enabled: "false"
+    ports:
+      - "127.0.0.1:${OPENSEARCH_PORT:-55451}:9200"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:9200/_cluster/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
 volumes:
   demo-db-data:
   telemetry-db-data:
+  loki-data:
+  tempo-data:
+  prometheus-data:
+  opensearch-data:

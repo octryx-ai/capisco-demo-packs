@@ -1,6 +1,6 @@
 """Installs the observability pack into a running Capisco (0.0.6 or later): one command, safe to repeat.
 
-    CAPISCO_URL=... CAPISCO_ADMIN_PASSWORD=... python capisco/install.py
+    CAPISCO_URL=... CAPISCO_ADMIN_PASSWORD=... python capisco/install.py [--with-sources]
 
 Creates the two shops as tenants, the workspace Operations, the ClickHouse data source with its tenant column, one
 dataset per OpenTelemetry table with its telemetry shape, a group and a demo user per shop, the workflow behind
@@ -136,16 +136,17 @@ def ensure_workflow(api: Capisco, workspace: int) -> None:
         api.post(f"/api/workflows/{saved['id']}/publish", {"comment": "observability pack"})
 
 
-def ensure_pages(api: Capisco, workspace: int, datasets: dict) -> dict:
-    found = api.find("/api/applications", name=APP["name"])
-    app = found["id"] if found else api.post(f"/api/applications?workspaceId={workspace}", APP)["id"]
+def ensure_pages(api: Capisco, workspace: int, datasets: dict, app_def: dict = APP, layouts=pages) -> dict:
+    found = api.find("/api/applications", name=app_def["name"])
+    app = found["id"] if found else api.post(f"/api/applications?workspaceId={workspace}", app_def)["id"]
     present = {p["name"]: p["id"] for p in api.get(f"/api/appbuilder/v2/applications/{app}/pages")}
     ids = {}
-    for name in pages.PAGES:
+    for name in layouts.PAGES:
         ids[name] = present.get(name) or api.post(f"/api/appbuilder/v2/design/{DESIGN}/pages",
                                                    {"name": name, "applicationId": app})["id"]
-        api.put(f"/api/appbuilder/v2/pages/{ids[name]}", {"name": name, "applicationId": app, "slug": name.lower()})
-    for name, build in pages.LAYOUTS.items():
+        api.put(f"/api/appbuilder/v2/pages/{ids[name]}", {"name": name, "applicationId": app,
+                                                          "slug": name.lower().replace(" ", "-")})
+    for name, build in layouts.LAYOUTS.items():
         api.post_raw_json(f"/api/appbuilder/v2/pages/{ids[name]}/layout?comment=observability%20pack",
                           json.dumps(build(datasets, ids)))
         api.post(f"/api/appbuilder/v2/pages/{ids[name]}/publish")
@@ -163,6 +164,12 @@ def main() -> None:
     ids = ensure_pages(api, workspace, datasets)
     base = os.environ.get("CAPISCO_URL", "")
     print(f"[observability] done: {base}/appbuilder/{ids['Overview']}/view (workspace {WORKSPACE['name']})")
+    if "--with-sources" in sys.argv:
+        import install_sources
+        import pages_sources
+
+        oss = ensure_pages(api, workspace, install_sources.ensure_connectors(api), install_sources.APP, pages_sources)
+        print(f"[observability] open source stack: {base}/appbuilder/{oss['Overview']}/view")
 
 
 if __name__ == "__main__":
