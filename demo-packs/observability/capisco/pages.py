@@ -10,13 +10,35 @@ def as_json(value) -> str:
     return json.dumps(value, separators=(",", ":"))
 
 
-def page(title: str, containers: list, queries: list) -> dict:
-    return {"version": 1, "settings": {"title": title}, "containers": containers, "queries": queries}
+def page(title: str, containers: list, queries: list, filters: dict | None = None) -> dict:
+    settings = {"title": title}
+    if filters:
+        settings["pageFilters"] = filters
+    return {"version": 1, "settings": settings, "containers": containers, "queries": queries}
 
 
-def provider(query_name: str, provider_id: str, source: str, description: str, limit: int = 1000, **params) -> dict:
+def header(default: str) -> dict:
+    """Time range, auto refresh and a service filter for the whole page; every telemetry panel follows it."""
+    return {"time": {"name": "range", "defaultValue": default, "ranges": ["15m", "1h", "6h", "24h", "7d"]},
+            "live": {"name": "live", "options": ["off", "15s", "30s", "1m", "5m"]},
+            "filters": [{"name": "service", "label": "Service", "type": "select", "optionsQuery": "services",
+                         "valueField": "value", "labelField": "value", "allowAll": True}]}
+
+
+# page query params bound to the header's range, for widgets that read the page query itself (graph, filter options)
+IN_RANGE = {"from": "${filter.range.from}", "to": "${filter.range.to}"}
+
+
+def provider(query_name: str, provider_id: str, source: str, description: str, limit: int = 1000, run: bool = False,
+             **params) -> dict:
+    """A telemetry page query. Telemetry panels call it themselves with their window; `run` loads it with the page."""
     return {"name": query_name, "kind": "provider", "providerId": provider_id, "params": {"source": source, **params},
-            "description": description, "runOnLoad": True, "datasetId": "", "sql": "", "limit": limit}
+            "description": description, "runOnLoad": run, "datasetId": "", "sql": "", "limit": limit}
+
+
+def services(datasets: dict) -> dict:
+    return provider("services", "telemetry.logs", datasets["logs"], "Services for the page filter", limit=50, run=True,
+                    view="facets", fields="service", top="30", **IN_RANGE)
 
 
 def row(container_id: str, components: list, **extra) -> dict:
@@ -34,71 +56,97 @@ def widget(widget_id: str, kind: str, column: int, span: int, content: str = "",
     return item
 
 
-def metric_chart(widget_id, title, query_name, column, span, unit):
-    return widget(widget_id, "chart", column, span, title, chartType="line", chartHeight="260", queryName=query_name, xField="time",
-                  seriesField="series", valueField="value", xValueType="timestamp", xFormat="datetime",
-                  yAxisLabel=unit, showLegend="true", showGrid="true", lineInterpolation="linear")
+def series(widget_id, title, query_name, column, span, value, unit, **extra):
+    return widget(widget_id, "timeseries", column, span, title, queryName=query_name, timeField="time",
+                  seriesField=extra.pop("seriesField", "service"), valueField=value, unit=unit, **extra)
+
+
+def stat(widget_id, title, query_name, column, value, unit, reduce="avg", **extra):
+    return widget(widget_id, "telemetrystat", column, 3, title, height=128, queryName=query_name, valueField=value,
+                  unit=unit, reduce=reduce, **extra)
 
 
 INCIDENT = [{"label": "Open incident", "icon": "Siren", "workflow": {"workflowName": "Open incident from log line"}}]
 
 
 def overview(datasets: dict, ids: dict) -> dict:
+    trace_link = f"/appbuilder/{ids['Trace']}/view?trace={{trace_id}}"
     return page("Overview", [
         row("ov-head", [widget("ov-title", "heading", 0, 12, "Fernhill Books - operations", level="h2", icon="Activity")]),
+        row("ov-stats", [
+            stat("ov-rps", "Requests per second", "rates", 0, "per_second", "reqps", caption="mean over the range"),
+            stat("ov-err", "Failed requests", "rates", 3, "errors/calls", "percent", thresholds="1:warning, 5:critical",
+                 caption="share of all calls"),
+            stat("ov-p95", "Slowest p95 latency", "rates", 6, "p95_ms", "ms", reduce="max", thresholds="1000:warning, 3000:critical",
+                 caption="worst bucket and service"),
+            stat("ov-errlines", "Error log lines", "volume", 9, "count", "short", reduce="sum", decimals="0", caption="severity ERROR"),
+        ]),
+        row("ov-red", [
+            series("ov-rate", "Requests per second", "rates", 0, 6, "per_second", "reqps", display="area", stacked=True),
+            series("ov-errrate", "Failed requests (%)", "rates", 6, 6, "error_rate", "percent", thresholds="5:critical"),
+        ]),
+        row("ov-res", [
+            series("ov-latency", "p95 latency", "rates", 0, 6, "p95_ms", "ms", legend="table"),
+            series("ov-cpu", "CPU used", "cpu", 6, 6, "value", "percentunit", seriesField="series", legend="table"),
+        ]),
         row("ov-map", [
-            widget("ov-graph", "graph", 0, 7, "Service map (last hour)", height=440, queryName="edges",
+            widget("ov-graph", "graph", 0, 6, "Service map", height=460, queryName="edges",
                    sourceField="source", targetField="target", edgeLabelField="calls", weightField="calls",
                    edgeColorField="status", edgeColors=as_json({"ok": "#238551", "warning": "#c87619", "critical": "#cd4246"}),
                    targetHighlightField="target_status",
                    highlightColors=as_json({"warning": "#c87619", "critical": "#cd4246"}),
                    edgeTooltipFields="calls,errors,error_rate,p95_ms", layout="dagre", showEdgeLabels="true"),
-            widget("ov-errors", "logview", 7, 5, "Errors and warnings", height=440, queryName="logs",
-                   facetFields="", defaultRange="-24h", limit=100, liveSeconds=10,
-                   initialSearch="", initialFilters=as_json({"severity": ["ERROR", "WARN"]}), traceId="", traceLink=f"/appbuilder/{ids['Trace']}/view?trace={{trace_id}}",
-                   lineActions=as_json(INCIDENT)),
+            widget("ov-errors", "logview", 6, 6, "Errors and warnings", height=460, queryName="logs",
+                   facetFields="", limit=100, initialFilters=as_json({"severity": ["ERROR", "WARN"]}), showHistogram=False,
+                   traceLink=trace_link, traceQueryName="traces", lineActions=as_json(INCIDENT)),
         ]),
-        row("ov-metrics", [
-            metric_chart("ov-requests", "Failed requests per service (per 10 minutes)", "failed", 0, 6, "requests"),
-            metric_chart("ov-cpu", "CPU used per service", "cpu", 6, 6, "share"),
+        row("ov-failed", [
+            series("ov-failed-metric", "Failed requests (metric http.server.requests)", "failed", 0, 12, "value", "short",
+                   display="bars", stacked=True, seriesField="series", legend="table", chartHeight=180),
         ]),
     ], [
-        provider("edges", "telemetry.traces", datasets["spans"], "Calls between services", view="edges", **{"from": "-1h"}),
-        provider("logs", "telemetry.logs", datasets["logs"], "Error and warning lines"),
+        services(datasets),
+        provider("edges", "telemetry.traces", datasets["spans"], "Calls between services", run=True, view="edges", **IN_RANGE),
+        provider("rates", "telemetry.traces", datasets["spans"], "Calls, errors and latency per service", limit=5000, view="rates"),
+        provider("volume", "telemetry.logs", datasets["logs"], "Error lines over time", limit=5000, view="histogram",
+                 include=as_json({"severity": ["ERROR"]})),
+        provider("logs", "telemetry.logs", datasets["logs"], "Log lines"),
+        provider("traces", "telemetry.traces", datasets["spans"], "Traces"),
         provider("failed", "telemetry.metrics", datasets["sums"], "Failed requests per service", limit=5000,
-                 name="http.server.requests", aggregation="sum", step="10m",
-                 include=as_json({"attr.outcome": ["error"]}), **{"from": "-24h"}),
+                 name="http.server.requests", aggregation="sum", include=as_json({"attr.outcome": ["error"]})),
         provider("cpu", "telemetry.metrics", datasets["gauges"], "CPU per service", limit=5000, name="process.cpu.utilization",
-                 aggregation="avg", step="10m", **{"from": "-24h"}),
-    ])
+                 aggregation="avg"),
+    ], header("24h"))
 
 
 def logs(datasets: dict, ids: dict) -> dict:
     return page("Logs", [
-        row("lg-main", [widget("lg-view", "logview", 0, 12, "Logs", height=760, queryName="logs",
+        row("lg-main", [widget("lg-view", "logview", 0, 12, "Logs", height=820, queryName="logs",
                                facetFields="severity,service,host,attr.http.route,attr.payment.provider",
-                               defaultRange="-1h", limit=500, liveSeconds=5, initialSearch="", traceId="${param.trace}",
-                               traceLink=f"/appbuilder/{ids['Trace']}/view?trace={{trace_id}}",
+                               limit=500, initialSearch="", traceId="${param.trace}", columns="attr.http.route",
+                               traceLink=f"/appbuilder/{ids['Trace']}/view?trace={{trace_id}}", traceQueryName="traces",
                                lineActions=as_json(INCIDENT))]),
-    ], [provider("logs", "telemetry.logs", datasets["logs"], "Log lines of the shop")])
+    ], [services(datasets), provider("logs", "telemetry.logs", datasets["logs"], "Log lines of the shop"),
+        provider("traces", "telemetry.traces", datasets["spans"], "Traces of the shop")], header("1h"))
 
 
 def traces(datasets: dict, ids: dict) -> dict:
     return page("Traces", [
-        row("tr-main", [widget("tr-view", "traceview", 0, 12, "Traces", height=760, queryName="traces",
-                               traceId="", defaultRange="-1h", limit=200,
+        row("tr-main", [widget("tr-view", "traceview", 0, 12, "Traces", height=820, queryName="traces",
+                               traceId="", limit=500, logQueryName="logs",
                                logLink=f"/appbuilder/{ids['Logs']}/view?trace={{trace_id}}", spanActions="")]),
-    ], [provider("traces", "telemetry.traces", datasets["spans"], "Traces of the shop")])
+    ], [services(datasets), provider("traces", "telemetry.traces", datasets["spans"], "Traces of the shop"),
+        provider("logs", "telemetry.logs", datasets["logs"], "Log lines of the shop")], header("1h"))
 
 
 def trace(datasets: dict, ids: dict) -> dict:
     return page("Trace", [
-        row("tc-main", [widget("tc-view", "traceview", 0, 12, "Trace", height=640, queryName="traces",
-                               traceId="${param.trace}", defaultRange="-24h", limit=100,
+        row("tc-main", [widget("tc-view", "traceview", 0, 12, "Trace", height=700, queryName="traces",
+                               traceId="${param.trace}", logQueryName="logs",
                                logLink=f"/appbuilder/{ids['Logs']}/view?trace={{trace_id}}",
-                               spanActions=as_json([{"label": "Open incident", "icon": "Siren",
-                                                     "workflow": {"workflowName": "Open incident from log line"}}]))]),
-    ], [provider("traces", "telemetry.traces", datasets["spans"], "One trace")])
+                               spanActions=as_json(INCIDENT))]),
+    ], [provider("traces", "telemetry.traces", datasets["spans"], "One trace"),
+        provider("logs", "telemetry.logs", datasets["logs"], "Log lines of the trace")])
 
 
 LAYOUTS = {"Overview": overview, "Logs": logs, "Traces": traces, "Trace": trace}

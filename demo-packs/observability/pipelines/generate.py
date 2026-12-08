@@ -195,18 +195,8 @@ def metrics(w: Writer, rnd: random.Random, tenant: str, t: datetime, requests: d
                                                "IsMonotonic": False})
 
 
-def generate(seed: int, profile: str, out: Path, end: datetime | None = None) -> dict:
-    hours, peak = PROFILES[profile]
-    end = (end or datetime.now(timezone.utc)).replace(second=0, microsecond=0, tzinfo=None)
-    start = end - timedelta(hours=hours)
-    rnd = random.Random(seed)
-    w = Writer(out)
-    # The payment provider times out for the EU shop for 40 minutes at the evening peak (17:40 UTC), the last one
-    # that ended at least an hour before the end.
-    incident_start = (end - timedelta(hours=1, minutes=40)).replace(hour=17, minute=40)
-    if incident_start + timedelta(minutes=40) > end - timedelta(hours=1):
-        incident_start -= timedelta(days=1)
-    shop = Shop(rnd, w, (incident_start, incident_start + timedelta(minutes=40), "fernhill-eu"))
+def simulate(shop: "Shop", rnd: random.Random, w: Writer, start: datetime, end: datetime, peak: float) -> None:
+    """Shoppers of both shops minute by minute from start to end: traces, logs and the minute's metrics."""
     t = start
     while t < end:
         for tenant, share in TENANTS.items():
@@ -236,6 +226,21 @@ def generate(seed: int, profile: str, out: Path, end: datetime | None = None) ->
                 shop.log(tenant, "inventory", host, t, "DEBUG", "Stock cache refreshed",
                          attrs={"cache.entries": str(rnd.randint(4000, 5200))})
         t += timedelta(minutes=1)
+
+
+def generate(seed: int, profile: str, out: Path, end: datetime | None = None) -> dict:
+    hours, peak = PROFILES[profile]
+    end = (end or datetime.now(timezone.utc)).replace(second=0, microsecond=0, tzinfo=None)
+    start = end - timedelta(hours=hours)
+    rnd = random.Random(seed)
+    w = Writer(out)
+    # The payment provider times out for the EU shop for 40 minutes at the evening peak (17:40 UTC), the last one
+    # that ended at least an hour before the end.
+    incident_start = (end - timedelta(hours=1, minutes=40)).replace(hour=17, minute=40)
+    if incident_start + timedelta(minutes=40) > end - timedelta(hours=1):
+        incident_start -= timedelta(days=1)
+    shop = Shop(rnd, w, (incident_start, incident_start + timedelta(minutes=40), "fernhill-eu"))
+    simulate(shop, rnd, w, start, end, peak)
     return w.write()
 
 
